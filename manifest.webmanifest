@@ -1,10 +1,10 @@
 {
-  "name": "CET-4 随身全科实训台",
-  "short_name": "四级精听",
+  "name": "CET-4 独立精修总台",
+  "short_name": "四级精修",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fafaf8",
-  "theme_color": "#0f766e",
+  "background_color": "#f8f6f1",
+  "theme_color": "#0f5c4d",
   "icons": [
     {
       "src": "./icon.svg",
