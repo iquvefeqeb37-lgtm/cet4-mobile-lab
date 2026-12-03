@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="四级精听" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<title>CET-4 随身全科实训台（免电脑 24h 可听）</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --surface-soft: #f4f5f7;
+    --border: #e5e7eb;
+    --border-strong: #cbd5e1;
+    --ink: #1e293b;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --blue-bd: #bfdbfe;
+    --green: #0f766e;
+    --green-bg: #ecfdf5;
+    --green-bd: #a7f3d0;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-bd: #fde68a;
+    --red: #be123c;
+    --red-bg: #fff1f2;
+    --red-bd: #fecdd3;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 15.5px; line-height: 1.7;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  header.topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 14px;
+  }
+  .top-row {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .logo {
+    width: 32px; height: 32px; border-radius: 8px; background: var(--green); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; font-family: var(--mono);
+    flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 15.5px; line-height: 1.2; }
+  .brand-sub { font-size: 11.5px; color: var(--ink-3); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd);
+  }
+
+  main.wrap { max-width: 1120px; margin: 0 auto; padding: 12px 12px 24px; }
+
+  /* Sticky Paper + Subtab bar */
+  .toolbar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 10px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  select, input, textarea {
+    font-size: 16px; /* Prevents iOS Safari zoom on focus */
+    font-family: var(--sans);
+  }
+  .toolbar select, .ctrl-bar select {
+    padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); font-weight: 600; max-width: 100%;
+    font-size: 14px;
+  }
+  @media (max-width: 640px) {
+    .toolbar select, .ctrl-bar select { font-size: 16px; width: 100%; }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); font-size: 13.2px; font-weight: 600;
+    cursor: pointer; font-family: var(--sans); transition: all 0.12s; white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.sm { padding: 5px 9px; font-size: 12.6px; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.active-pill { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .subtabs-desktop { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  @media (max-width: 760px) { .subtabs-desktop { display: none; } }
+
+  /* Mobile Bottom Nav Bar */
+  nav.bottom-nav {
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(6, 1fr); gap: 2px;
+  }
+  @media (max-width: 760px) { nav.bottom-nav { display: grid; } }
+  .bnav-btn {
+    border: none; background: transparent; padding: 4px 2px; border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    font-size: 10.5px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+  }
+  .bnav-btn .ico { font-size: 17px; line-height: 1.1; }
+  .bnav-btn.active { color: var(--green); background: var(--green-bg); font-weight: 800; }
+
+  /* Sticky TTS Dock */
+  .tts-dock {
+    position: sticky; top: 52px; z-index: 50;
+    background: #ffffff; border: 1.5px solid var(--blue-bd); border-radius: 11px;
+    padding: 8px 11px; margin-bottom: 11px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.09);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  }
+  .tts-dock audio { height: 34px; flex: 1 1 180px; min-width: 150px; max-width: 340px; }
+  .tts-label { font-size: 12.6px; font-weight: 700; color: var(--blue); flex: 1 1 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .callout {
+    border-radius: 10px; padding: 10px 13px; margin-bottom: 11px; font-size: 13.4px;
+    background: var(--blue-bg); border: 1px solid var(--blue-bd); border-left: 4px solid var(--blue);
+  }
+  .callout.c-green { background: var(--green-bg); border-color: var(--green-bd); border-left-color: var(--green); }
+  .callout.c-amber { background: var(--amber-bg); border-color: var(--amber-bd); border-left-color: var(--amber); }
+  .callout-title { font-weight: 800; margin-bottom: 3px; font-size: 13.8px; }
+
+  .ctrl-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 11px; }
+
+  /* EN Above / ZH Below Cards */
+  .drill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 11px; }
+  @media (max-width: 640px) { .drill-grid { grid-template-columns: 1fr; } }
+  .sent-list { display: flex; flex-direction: column; gap: 11px; }
+  .drill-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
+    background: var(--surface); display: flex; flex-direction: column; gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .drill-card.mastered { background: #f2fdf7; border-color: var(--green-bd); }
+  .drill-card.hardword { background: #fff5f6; border-color: var(--red-bd); }
+  .drill-card.playing-card { border-color: var(--blue); box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.24); }
+  .en-zone {
+    padding: 9px 11px; border-radius: 9px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-left: 3.5px solid var(--blue);
+  }
+  .en-word-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-bottom: 4px; }
+  .en-word { font-size: 18px; font-weight: 800; color: #0f172a; }
+  .en-ipa { font-size: 12px; color: var(--blue); font-family: var(--mono); }
+  .en-sent { font-size: 15.8px; line-height: 1.62; color: #0f172a; font-weight: 500; }
+  .en-hl { background: #dbeafe; color: #1d4ed8; padding: 0 3px; border-radius: 4px; font-weight: 700; }
+  .zh-zone {
+    padding: 9px 11px; border-radius: 9px; background: #fffefb;
+    border: 1px dashed var(--border-strong); border-left: 3.5px solid var(--green);
+  }
+  .zh-sent { font-size: 14.3px; line-height: 1.58; color: #1e293b; font-weight: 600; }
+  .zh-meaning { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin-top: 4px; }
+  .blind-mask { filter: blur(7px); user-select: none; cursor: pointer; transition: filter 0.14s; }
+  .blind-mask.revealed { filter: none; }
+
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+    background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bd);
+  }
+  .badge.b-red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+  .badge.b-green { background: var(--green-bg); color: var(--green); border-color: var(--green-bd); }
+  .mono { font-family: var(--mono); }
+  .muted { color: var(--ink-3); font-size: 12.5px; }
+
+  /* Full Exam Audio Dock */
+  .audio-dock {
+    position: sticky; top: 52px; z-index: 50;
+    background: #ffffff; border: 1.5px solid var(--green-bd); border-radius: 12px;
+    padding: 11px 13px; margin-bottom: 13px; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08);
+  }
+  .audio-dock audio { width: 100%; height: 38px; margin: 6px 0 8px; }
+  .seg-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .seg-btn {
+    padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-strong);
+    background: var(--bg); font-size: 12px; font-family: var(--mono); cursor: pointer; font-weight: 600;
+  }
+  .seg-btn.playing { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* Questions / Reading / Writing */
+  .q-card {
+    border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px;
+    margin-bottom: 11px; background: var(--surface);
+  }
+  .q-card.q-right { border-color: var(--green-bd); background: #f6fef9; }
+  .q-card.q-wrong { border-color: var(--red-bd); background: #fff8f9; }
+  .q-stem { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .opt-list { display: grid; gap: 6px; }
+  .opt-btn {
+    text-align: left; padding: 9px 11px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg);
+    cursor: pointer; font-size: 14px; color: var(--ink);
+  }
+  .opt-btn.picked { border-color: var(--blue); background: var(--blue-bg); font-weight: 700; box-shadow: inset 3px 0 0 var(--blue); }
+  .opt-btn.ans-ok { border-color: var(--green); background: var(--green-bg); color: #064e3b; font-weight: 700; }
+  .opt-btn.ans-bad { border-color: var(--red); background: var(--red-bg); color: #881337; }
+  .explain-box {
+    margin-top: 9px; padding: 10px 12px; border-radius: 8px;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3.5px solid var(--blue);
+    font-size: 13.2px; line-height: 1.65;
+  }
+  .split-pane { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .split-pane { grid-template-columns: 1fr; } }
+  .passage-box {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 15px;
+    background: #fffefb; font-size: 15px; line-height: 1.85;
+  }
+  .wordbank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 5px; margin: 9px 0 12px; }
+  .wb-chip { padding: 4px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-family: var(--mono); font-size: 12.5px; }
+  .para-btn-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .para-btn {
+    width: 34px; height: 32px; border-radius: 6px; border: 1px solid var(--border-strong);
+    background: var(--bg); font-family: var(--mono); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .para-btn.picked { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .para-btn.ans-ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .para-btn.ans-bad { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .draft-area {
+    width: 100%; min-height: 150px; padding: 11px 12px; border-radius: 9px;
+    border: 1px solid var(--border-strong); line-height: 1.65; resize: vertical; background: var(--surface);
+  }
+  details { border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; background: var(--bg); margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 13.5px; }
+  .toast {
+    position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(10px); z-index: 999;
+    background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 999px;
+    font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.2s; max-width: 92vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-row">
+    <div class="brand">
+      <div class="logo">CET4</div>
+      <div>
+        <div class="brand-title">CET-4 随身全科实训台</div>
+        <div class="brand-sub" id="statusLine">正在加载 18 套真题 · 450 句真题语音 · 850 高频词...</div>
+      </div>
+    </div>
+    <span class="pill" id="mp3Badge">☁ 免电脑 24h 在线</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <label style="font-weight:700;font-size:13px">真题卷：</label>
+    <select id="paperSelect"></select>
+    <div class="subtabs-desktop" id="desktopSubTabs">
+      <button class="btn sm active-pill" data-sub="vocab">⚡ ① 词句精听</button>
+      <button class="btn sm" data-sub="sentences">🎯 ② 真题450句</button>
+      <button class="btn sm" data-sub="listening">🎧 ③ 整卷原声</button>
+      <button class="btn sm" data-sub="reading">📖 ④ 阅读30题</button>
+      <button class="btn sm" data-sub="writing">✍ ⑤ 写译2篇</button>
+      <button class="btn sm" data-sub="mistakes">📕 ⑥ 错题/需求 (<span class="m-cnt">0</span>)</button>
+    </div>
+  </div>
+
+  <!-- SHARED NEURAL TTS BAR (Sub ① & ②) -->
+  <div class="tts-dock" id="ttsDock">
+    <span class="tts-label" id="ttsNowLabel">🔊 点任意「读词 / 听整句」直接发声</span>
+    <audio id="ttsAudio" controls playsinline preload="none"></audio>
+    <select id="ttsRate" style="padding:5px 7px;border-radius:7px;border:1px solid var(--border-strong);font-family:var(--mono);font-size:13px">
+      <option value="0.75">0.75×</option>
+      <option value="0.85">0.85×</option>
+      <option value="1.0" selected>1.0×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.25">1.25×</option>
+    </select>
+    <button class="btn sm" id="btnStopTts">⏹ 停止</button>
+  </div>
+
+  <!-- ① VOCAB + LINKING (EN ABOVE / ZH BELOW) -->
+  <section id="sub-vocab">
+    <div class="callout">
+      <div class="callout-title">先认清词 → 听懂整句 → 再进真题450句与整卷实战</div>
+      <div>上方蓝框为<strong>英语词 + 完整真题例句</strong>，下方绿框为<strong>中文翻译 + 词义考点</strong>。点「添加到主屏幕」可像独立 App 一样全屏磨耳朵！</div>
+    </div>
+    <div class="ctrl-bar">
+      <select id="vocabGroupSelect"></select>
+      <button class="btn sm green" id="btnToggleBlind">👁 全显（上英下中）</button>
+      <button class="btn sm primary" id="btnAutoPlay">▶ 连播(词→句)</button>
+      <button class="btn sm" id="btnAutoSentOnly">▶ 只连播整句</button>
+      <button class="btn sm" id="btnFilterHard">只看标红</button>
+      <span class="mono muted" id="vocabProgText" style="margin-left:auto"></span>
+    </div>
+    <div class="drill-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- ② 450 REAL CET-4 SENTENCES -->
+  <section id="sub-sentences" style="display:none">
+    <div class="callout c-green">
+      <div class="callout-title">18 套真题听力逐句剥壳（450 句全配真实美音神经语音 · 上英下中）</div>
+      <div>把每一套真题的 25 句出题原句先逐句听透，再点「🎧 跳原声MP3该篇」衔接考场真实录音！</div>
+    </div>
+    <div class="ctrl-bar">
+      <div style="display:flex;gap:5px;flex-wrap:wrap" id="sentSecFilter">
+        <button class="btn sm active-pill" data-ssec="all">全卷(25句)</button>
+        <button class="btn sm" data-ssec="Section A 新闻">新闻(7)</button>
+        <button class="btn sm" data-ssec="Section B 长对话">长对话(8)</button>
+        <button class="btn sm" data-ssec="Section C 篇章">篇章(10)</button>
+      </div>
+      <button class="btn sm green" id="btnSentBlind">👁 全显（上英下中）</button>
+      <button class="btn sm primary" id="btnSentAuto">▶ 连播本卷25句</button>
+      <button class="btn sm" id="btnSentHardOnly">只看没听懂</button>
+      <span class="mono muted" id="sentProgText" style="margin-left:auto"></span>
+    </div>
+    <div class="sent-list" id="sentContainer"></div>
+  </section>
+
+  <!-- ③ FULL REAL-EXAM LISTENING (12 HD MP3 via CDN) -->
+  <section id="sub-listening" style="display:none">
+    <div class="audio-dock">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+        <strong style="font-size:13.8px;color:var(--green)" id="audioTitle">原生真题高清 MP3 播放器</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <button class="btn sm" id="btnBack3">⏪-3s</button>
+          <button class="btn sm" id="btnBack5">⏪-5s</button>
+          <button class="btn sm" id="btnSegLoop">🔁单篇循环:关</button>
+        </div>
+      </div>
+      <audio id="mainAudio" controls playsinline preload="metadata"></audio>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+        <div style="display:flex;gap:4px;flex-wrap:wrap" id="speedBtns">
+          <button class="btn sm" data-spd="0.75">0.75×</button>
+          <button class="btn sm" data-spd="0.85">0.85×</button>
+          <button class="btn sm active-pill" data-spd="1.0">1.0×</button>
+          <button class="btn sm" data-spd="1.15">1.15×</button>
+          <button class="btn sm" data-spd="1.25">1.25×</button>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn sm" id="btnToggleZhL">译文:隐藏</button>
+          <button class="btn sm green" id="btnGradeListen">✓ 批改25题</button>
+          <button class="btn sm" id="btnResetListen">重做</button>
+        </div>
+      </div>
+      <div class="seg-bar" id="segBar"></div>
+    </div>
+    <div id="listenResultBanner"></div>
+    <div id="listenQuestions"></div>
+  </section>
+
+  <!-- ④ READING -->
+  <section id="sub-reading" style="display:none">
+    <div class="ctrl-bar">
+      <div style="display:flex;gap:5px;flex-wrap:wrap" id="readPartTabs">
+        <button class="btn sm active-pill" data-rpart="cloze">选词(26–35)</button>
+        <button class="btn sm" data-rpart="matching">匹配(36–45)</button>
+        <button class="btn sm" data-rpart="read1">精读1(46–50)</button>
+        <button class="btn sm" data-rpart="read2">精读2(51–55)</button>
+      </div>
+      <span class="badge mono" id="readTimerDisp">40:00</span>
+      <button class="btn sm" id="btnReadTimer">▶ 计时</button>
+      <button class="btn sm green" id="btnGradeRead">✓ 批改30题</button>
+    </div>
+    <div id="readResultBanner"></div>
+    <div id="readContainer"></div>
+  </section>
+
+  <!-- ⑤ WRITING & TRANSLATION -->
+  <section id="sub-writing" style="display:none">
+    <div id="writingContainer"></div>
+  </section>
+
+  <!-- ⑥ MISTAKES & MOBILE FEEDBACK / REQUIREMENT BOX -->
+  <section id="sub-mistakes" style="display:none">
+    <div class="q-card" style="border-left:4px solid var(--blue)">
+      <div style="font-weight:800;font-size:15px;margin-bottom:4px">💬 手机端随手记改版需求（一键复制发回改版）</div>
+      <div class="muted" style="margin-bottom:8px">你在外面用手机听的时候，想到任何想改的地方（比如加某种题型、改按钮、补某组词句），直接写在这里存着；回到对话窗口一键粘贴发送，我改完推送后手机刷新立即生效！</div>
+      <textarea class="draft-area" id="reqInput" style="min-height:92px" placeholder="例如：把连读组默认改成 0.85 倍速；增加 2025-12 第1套的逐句跟读..."></textarea>
+      <div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn sm primary" id="btnCopyReq">📋 一键复制改版指令</button>
+        <button class="btn sm" id="btnClearReq">清空草稿</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 9px;flex-wrap:wrap;gap:8px">
+      <strong style="font-size:15px">📕 永久错题本（做错自动收录）</strong>
+      <button class="btn sm" id="btnClearMistakes">清空全部错题</button>
+    </div>
+    <div id="mistakesContainer"></div>
+  </section>
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" id="mobileBottomNav">
+  <button class="bnav-btn active" data-sub="vocab"><span class="ico">⚡</span>词句</button>
+  <button class="bnav-btn" data-sub="sentences"><span class="ico">🎯</span>450句</button>
+  <button class="bnav-btn" data-sub="listening"><span class="ico">🎧</span>原声</button>
+  <button class="bnav-btn" data-sub="reading"><span class="ico">📖</span>阅读</button>
+  <button class="bnav-btn" data-sub="writing"><span class="ico">✍</span>写译</button>
+  <button class="bnav-btn" data-sub="mistakes"><span class="ico">📕</span>错题</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LINKING_DRILLS = [{"id": "d1", "cat": "连读弱读", "word": "not at all", "ipa": "[nɑ-də-dɔːl]", "meaning": "一点也不（t 在元音间浊化近 d，长对话高频）", "example": "Not at all, I'd be glad to help you.", "exampleZh": "一点也不麻烦，我很乐意帮你。", "wHash": "51bdb225bf13188aed34", "sHash": "9eb84ea4c8649828db31"}, {"id": "d2", "cat": "连读弱读", "word": "kind of / sort of", "ipa": "[ˈkaɪndə / ˈsɔːrdə]", "meaning": "有点儿，某种程度上（f 音几乎吞掉）", "example": "It's kind of pricey for a student budget.", "exampleZh": "按学生预算来说，这个有点贵。", "wHash": "f195e8e3a768a4d234e3", "sHash": "9c86da8fe9699edddc77"}, {"id": "d3", "cat": "连读弱读", "word": "used to be", "ipa": "[ˈjuːstə biː]", "meaning": "过去曾经是（暗示今昔对比，必出题！）", "example": "This neighborhood used to be a quiet factory district.", "exampleZh": "这片街区过去曾是个安静的工厂区。", "wHash": "a68d25e81c2513db1b26", "sHash": "889586aa36a5fab698cf"}, {"id": "d4", "cat": "连读弱读", "word": "should have told you", "ipa": "[ˈʃʊdəv toʊldʒu]", "meaning": "本该告诉你的（虚拟：实际没说！高频陷阱）", "example": "I should have told you about the schedule change earlier.", "exampleZh": "我本该早点告诉你日程变动的事。", "wHash": "4d82d76543bd0d717c40", "sHash": "81b7f78f09391326d870"}, {"id": "d5", "cat": "连读弱读", "word": "what did you do", "ipa": "[wʌdʒə duː]", "meaning": "你做了什么（did you 缩成 dʒə）", "example": "What did you do when the system crashed?", "exampleZh": "系统崩溃的时候你做了什么？", "wHash": "12953cfb5d03cfe48c0c", "sHash": "084f96940024b592179f"}, {"id": "d6", "cat": "连读弱读", "word": "out of stock", "ipa": "[aʊdə stɑːk]", "meaning": "缺货，卖光了（of 弱化近 ə）", "example": "Sorry, that model is currently out of stock.", "exampleZh": "抱歉，那个型号目前缺货。", "wHash": "94c6b348f340051bc247", "sHash": "0ebe5ba190d6c61b5156"}, {"id": "d7", "cat": "连读弱读", "word": "a lot of work", "ipa": "[ə ˈlɑːdə wɜːrk]", "meaning": "大量工作（lot of 连读吞 f）", "example": "We still have a lot of work to wrap up before Friday.", "exampleZh": "周五之前我们还有大量工作要收尾。", "wHash": "fe74b2b5cb7242214081", "sHash": "8419b03bce7eb191a022"}, {"id": "d8", "cat": "连读弱读", "word": "going to / want to", "ipa": "[ˈɡʌnə / ˈwɑːnə]", "meaning": "打算 / 想要（后面动词才是真考点）", "example": "Are you going to apply for the internship?", "exampleZh": "你打算申请这份实习吗？", "wHash": "e77611dceef7f0bca940", "sHash": "b2fdd6d90a5baf3ca981"}, {"id": "d9", "cat": "连读弱读", "word": "check it out", "ipa": "[ˈtʃekɪdaʊt]", "meaning": "去看看，核实一下（三词完全连成一串）", "example": "You should definitely check it out this weekend.", "exampleZh": "你这周末一定要去看看。", "wHash": "66e22fc7547ab3e48e08", "sHash": "db0b12f7824fcc4eee3d"}, {"id": "d10", "cat": "连读弱读", "word": "as a matter of fact", "ipa": "[æz ə ˈmædərəv fækt]", "meaning": "事实上（反转信号！后接真答案）", "example": "As a matter of fact, the flight was delayed twice.", "exampleZh": "事实上，那趟航班延误了两次。", "wHash": "95a3b919281be1e57848", "sHash": "b0954c60dce651a244eb"}, {"id": "d11", "cat": "转折陷阱", "word": "However, it turned out that", "ipa": "/haʊˈevər ɪt tɜːrnd aʊt ðæt/", "meaning": "然而结果却证明……（听力第一杀手信号）", "example": "However, it turned out that the older method worked better.", "exampleZh": "然而结果却证明，旧方法效果更好。", "wHash": "0b12f12fe0913d8f9414", "sHash": "63b53346ca902a09bddd"}, {"id": "d12", "cat": "转折陷阱", "word": "Actually, I'd rather", "ipa": "/ˈæktʃuəli aɪd ˈræðər/", "meaning": "其实我宁愿……（拒绝前议，真意图在后）", "example": "Actually, I'd rather take the train than drive.", "exampleZh": "其实我宁愿坐火车，也不愿开车。", "wHash": "f9618027b445945725d0", "sHash": "64175e293c5ee27df82d"}, {"id": "d13", "cat": "转折陷阱", "word": "On the contrary", "ipa": "/ɒn ðə ˈkɒntrəri/", "meaning": "恰恰相反（篇章 14.2 分题否定常识信号）", "example": "On the contrary, moderate stress can boost focus.", "exampleZh": "恰恰相反，适度的压力能提升专注力。", "wHash": "e568e7201ec120e2e8eb", "sHash": "df06554b0c3a8e39046c"}, {"id": "d14", "cat": "转折陷阱", "word": "Despite the initial setback", "ipa": "/dɪˈspaɪt ði ɪˈnɪʃl ˈsetbæk/", "meaning": "尽管最初受挫（逗号后主句才是答案）", "example": "Despite the initial setback, the team launched on time.", "exampleZh": "尽管起初受挫，团队还是按时上线了。", "wHash": "60ba5d89e909191c754f", "sHash": "9a9ae5901461d2f701a7"}, {"id": "d15", "cat": "转折陷阱", "word": "While many people assume", "ipa": "/waɪl ˈmeni ˈpiːpl əˈsjuːm/", "meaning": "虽然许多人以为……（先破后立，后半句必考）", "example": "While many people assume sleep loss only causes fatigue, it also harms memory.", "exampleZh": "虽然很多人以为缺觉只会让人犯困，但它同样会损害记忆力。", "wHash": "0f0a83e1b7b57cf0fbce", "sHash": "473028579cf452bc0434"}, {"id": "d16", "cat": "转折陷阱", "word": "Instead of cutting costs", "ipa": "/ɪnˈsted əv ˈkʌtɪŋ kɒsts/", "meaning": "没有削减成本，而是……（instead of 后是干扰项）", "example": "Instead of cutting costs, they invested in better training.", "exampleZh": "他们没有削减成本，而是把钱投在了更好的培训上。", "wHash": "453848271376a5f8f909", "sHash": "430ac6af3cad5047e077"}, {"id": "d17", "cat": "转折陷阱", "word": "Far from being solved", "ipa": "/fɑːr frəm ˈbiːɪŋ sɒlvd/", "meaning": "远未被解决（强烈否定！极易反选）", "example": "The housing shortage is far from being solved.", "exampleZh": "住房短缺问题远未得到解决。", "wHash": "e8e02bfbe2a8cde3a2e6", "sHash": "f648f7b709519f6c73d1"}, {"id": "d18", "cat": "建议因果", "word": "Why don't you / Why not", "ipa": "/waɪ doʊntʃu / waɪ nɑːt/", "meaning": "何不……（长对话 What does sb suggest 直接定位）", "example": "Why don't you ask the professor for an extension?", "exampleZh": "你何不找教授申请延期提交呢？", "wHash": "d8f49d0d03b6fc926cc8", "sHash": "e9fc42e641a3e7ee36f6"}, {"id": "d19", "cat": "建议因果", "word": "You might as well", "ipa": "/juː maɪt æz wel/", "meaning": "你不妨 / 还是……好（常同义替换 recommend）", "example": "You might as well book the ticket tonight.", "exampleZh": "你不妨今晚就把票订了。", "wHash": "b85ff119ac48dcee418e", "sHash": "87044f1cc2cc5bd46053"}, {"id": "d20", "cat": "建议因果", "word": "It is attributed to", "ipa": "/ɪt ɪz əˈtrɪbjuːtɪd tuː/", "meaning": "归因于……（篇章考 Why 核弹信号词）", "example": "The decline is mainly attributed to climate change.", "exampleZh": "这一下降主要归因于气候变化。", "wHash": "6d44a7955669d5f678c2", "sHash": "ebd2528dcd75e41ec135"}, {"id": "d21", "cat": "建议因果", "word": "led to a sharp decline", "ipa": "/led tuː ə ʃɑːrp dɪˈklaɪn/", "meaning": "导致急剧下降（因果 + 变化方向高频考点）", "example": "Higher fuel prices led to a sharp decline in sales.", "exampleZh": "油价上涨导致销量急剧下滑。", "wHash": "d6764014f18c6f7add48", "sHash": "79b60dd73e2917120d07"}, {"id": "d22", "cat": "建议因果", "word": "The key takeaway is that", "ipa": "/ðə kiː ˈteɪkəweɪ ɪz ðæt/", "meaning": "核心结论是……（收尾 14.2 分主旨题）", "example": "The key takeaway is that consistency beats intensity.", "exampleZh": "核心结论是：持续推进胜过一时猛冲。", "wHash": "55d5df03d44688401b9c", "sHash": "22ac97dc773f303d1f1e"}, {"id": "d23", "cat": "建议因果", "word": "can't afford to miss it", "ipa": "/kænt əˈfɔːrd tə mɪs ɪt/", "meaning": "承担不起错过的后果（绝不能错过）", "example": "We simply can't afford to miss this deadline.", "exampleZh": "我们绝对承担不起错过这个截止日期的后果。", "wHash": "c59306676f9e058e2a7f", "sHash": "3b4ba1f0e2c4a829200e"}, {"id": "d24", "cat": "新闻导语", "word": "A new study reveals that", "ipa": "/ə njuː ˈstʌdi rɪˈviːlz ðæt/", "meaning": "新研究揭示……（前 10 秒 80% 出第 1 题）", "example": "A new study reveals that urban trees cut summer heat significantly.", "exampleZh": "一项新研究揭示，城市树木能显著降低夏季高温。", "wHash": "9d558404de3dcee1fed6", "sHash": "6b0df79aa8a8fabf6d08"}, {"id": "d25", "cat": "新闻导语", "word": "Officials announced on Monday", "ipa": "/əˈfɪʃlz əˈnaʊnst ɒn ˈmʌndeɪ/", "meaning": "官方周一宣布……（新闻主体与事件定位）", "example": "Officials announced on Monday a new subsidy for electric buses.", "exampleZh": "官方周一宣布了一项针对电动公交车的新补贴。", "wHash": "89b6bd2528222a0d3416", "sHash": "c830b6a2507ffe54b97a"}, {"id": "d26", "cat": "新闻导语", "word": "authorities urged residents", "ipa": "/ɔːˈθɒrətiz ɜːrdʒd ˈrezɪdənts/", "meaning": "当局敦促居民……（新闻极高频耳生词对）", "example": "Local authorities urged residents to stay indoors during the storm.", "exampleZh": "当地政府敦促居民在暴风雨期间待在室内。", "wHash": "95b6cd39e2107195a148", "sHash": "51b3c6e484b82a9e076e"}, {"id": "d27", "cat": "新闻导语", "word": "Severe weather disrupted flights", "ipa": "/sɪˈvɪər ˈweðər dɪsˈrʌptɪd flaɪts/", "meaning": "恶劣天气导致航班中断（灾难交通三件套）", "example": "Severe weather disrupted hundreds of flights across the region.", "exampleZh": "恶劣天气导致该地区数百架次航班中断。", "wHash": "0c3b651b1e272c72d400", "sHash": "998e35e5f8af931fb248"}, {"id": "d28", "cat": "新闻导语", "word": "launch a campaign to tackle", "ipa": "/lɔːntʃ ə kæmˈpeɪn tə ˈtækl/", "meaning": "发起运动应对……（tackle 常替换为 deal with）", "example": "The city launched a campaign to tackle plastic waste.", "exampleZh": "这座城市发起了一场应对塑料垃圾的行动。", "wHash": "8bb1b69c3ce5d43d21d0", "sHash": "64cde9bb4c2e94e707d3"}, {"id": "d29", "cat": "新闻导语", "word": "Revenue surged by 20 percent", "ipa": "/ˈrevənjuː sɜːrdʒd baɪ ˈtwenti pərˈsent/", "meaning": "营收飙升 20%（经济新闻核心涨跌+数字）", "example": "Annual revenue surged by 20 percent after the redesign.", "exampleZh": "改版之后，年营收飙升了 20%。", "wHash": "b9a79b0511ae4296573a", "sHash": "85edde87015e02ec7534"}, {"id": "d30", "cat": "新闻导语", "word": "Volunteers rescued the stranded", "ipa": "/ˌvɒlənˈtɪərz ˈreskjuːd ðə ˈstrændɪd/", "meaning": "志愿者救出被困者（stranded = trapped/stuck）", "example": "Volunteers rescued dozens of stranded hikers before nightfall.", "exampleZh": "志愿者在天黑前救出了数十名被困的徒步者。", "wHash": "dc4fea2a5cfdc4d328b7", "sHash": "3d4dcb03bdf6488e5e96"}];
+const LS_KEY = 'cet4_mobile_lab_v1';
+const STATE = Object.assign({
+  vocabOk: {}, vocabHard: {}, sentOk: {}, sentHard: {},
+  answers: {}, graded: {}, drafts: {}, mistakes: {}, reqDraft: ''
+}, (() => { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch { return {}; } })());
+function saveState() { try { localStorage.setItem(LS_KEY, JSON.stringify(STATE)); } catch {} }
+
+let PAPERS_INDEX = [], CUR_PAPER = null, CUR_META = null;
+let VOCAB_850 = [], EXAM_SENTS = [], TTS_SET = new Set();
+let blindModeV = 0, onlyHardVocab = false;
+let blindModeS = 0, onlyHardSent = false, curSentSec = 'all';
+let showZhL = false, curReadPart = 'cloze', segLoopOn = false, activeSeg = null;
+let readTimerSec = 2400, readTimerId = null;
+
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function updateMistakeBadges() {
+  const n = Object.keys(STATE.mistakes || {}).length;
+  document.querySelectorAll('.m-cnt').forEach(el => el.textContent = n);
+}
+updateMistakeBadges();
+
+// --- Navigation ---
+function switchSub(sub) {
+  document.querySelectorAll('#desktopSubTabs .btn').forEach(b => b.classList.toggle('active-pill', b.dataset.sub === sub));
+  document.querySelectorAll('#mobileBottomNav .bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  ['vocab','sentences','listening','reading','writing','mistakes'].forEach(s => {
+    document.getElementById('sub-' + s).style.display = (s === sub) ? 'block' : 'none';
+  });
+  document.getElementById('ttsDock').style.display = (sub === 'vocab' || sub === 'sentences') ? 'flex' : 'none';
+  if (sub === 'vocab') renderVocabGrid();
+  if (sub === 'sentences') renderSentences();
+  if (sub === 'mistakes') renderMistakes();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => switchSub(b.dataset.sub)));
+
+// --- 3-Tier Mobile Audio Engine (Bundled Neural MP3 -> Youdao Word -> Native Mobile Speech) ---
+const ttsAudio = document.getElementById('ttsAudio');
+const ttsNowLabel = document.getElementById('ttsNowLabel');
+let ttsLoopId = null, ttsAutoToken = 0, ttsActiveCardId = null;
+
+function setPlayingCard(cardId) {
+  ttsActiveCardId = cardId;
+  document.querySelectorAll('.drill-card.playing-card').forEach(el => el.classList.remove('playing-card'));
+  if (cardId) {
+    const el = document.querySelector(`[data-card-id="${cardId}"]`);
+    if (el) el.classList.add('playing-card');
+  }
+}
+
+function stopAllTts(resetUi = true) {
+  ttsAutoToken++;
+  ttsLoopId = null;
+  ttsAudio.loop = false;
+  ttsAudio.onended = null;
+  ttsAudio.onerror = null;
+  try { ttsAudio.pause(); } catch {}
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+  setPlayingCard(null);
+  if (resetUi) {
+    ttsNowLabel.textContent = '🔊 点任意「读词 / 听整句」直接发声';
+    ['btnAutoPlay','btnAutoSentOnly','btnSentAuto'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) {
+        b.dataset.on = '0';
+        if (id === 'btnAutoPlay') b.textContent = '▶ 连播(词→句)';
+        if (id === 'btnAutoSentOnly') b.textContent = '▶ 只连播整句';
+        if (id === 'btnSentAuto') b.textContent = '▶ 连播本卷25句';
+      }
+    });
+    document.querySelectorAll('[data-vloop],[data-sloop]').forEach(b => {
+      b.classList.remove('active-pill'); b.textContent = '🔁 循环';
+    });
+  }
+}
+document.getElementById('btnStopTts').addEventListener('click', () => { stopAllTts(true); showToast('已停止播放'); });
+document.getElementById('ttsRate').addEventListener('change', e => {
+  ttsAudio.playbackRate = Number(e.target.value || 1.0);
+  showToast(`语速 ${e.target.value}×`);
+});
+
+function playMobileSpeech(text, { hash = '', isWord = false, cardId = null, loop = false, label = '', onEnd = null } = {}) {
+  const clean = String(text || '').replace(/\s*\/\s*/g, ', ').replace(/\s+/g, ' ').trim();
+  if (!clean) return;
+  try { mainAudio.pause(); } catch {}
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+  const rate = Number(document.getElementById('ttsRate').value || 1.0);
+  setPlayingCard(cardId);
+  ttsNowLabel.textContent = (loop ? '🔁 循环：' : '🔊 ') + (label || clean).slice(0, 46);
+
+  // Tier 1: Bundled real neural MP3 right inside this GitHub Pages site!
+  // Tier 2: For unbundled single words (#351-850), Youdao dictvoice MP3 (verified direct in China!)
+  let url = '';
+  if (hash && TTS_SET.has(hash)) {
+    url = `./tts/${hash}.mp3`;
+  } else if (isWord && clean.split(' ').length <= 3) {
+    url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`;
+  }
+
+  if (url) {
+    ttsAudio.onended = null;
+    ttsAudio.onerror = null;
+    ttsAudio.loop = !!loop;
+    if (ttsAudio.getAttribute('data-src') !== url) {
+      ttsAudio.setAttribute('data-src', url);
+      ttsAudio.src = url;
+    } else {
+      ttsAudio.currentTime = 0;
+    }
+    ttsAudio.playbackRate = rate;
+    ttsAudio.onloadedmetadata = () => { ttsAudio.playbackRate = Number(document.getElementById('ttsRate').value || 1.0); };
+    if (onEnd && !loop) ttsAudio.onended = () => onEnd();
+    ttsAudio.onerror = () => fallbackBrowserSpeak(clean, rate, loop, cardId, onEnd);
+    const pr = ttsAudio.play();
+    if (pr && pr.catch) pr.catch(() => fallbackBrowserSpeak(clean, rate, loop, cardId, onEnd));
+  } else {
+    fallbackBrowserSpeak(clean, rate, loop, cardId, onEnd);
+  }
+}
+
+function fallbackBrowserSpeak(clean, rate, loop, cardId, onEnd) {
+  if (!('speechSynthesis' in window)) {
+    showToast('当前音频暂不可用');
+    if (onEnd) onEnd();
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'en-US'; u.rate = rate;
+  const vs = window.speechSynthesis.getVoices();
+  const enV = vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+  if (enV) u.voice = enV;
+  u.onend = () => {
+    if (loop && ttsLoopId === cardId) {
+      setTimeout(() => { if (ttsLoopId === cardId) fallbackBrowserSpeak(clean, rate, true, cardId, null); }, 450);
+    } else if (onEnd) onEnd();
+  };
+  window.speechSynthesis.speak(u);
+}
+
+function highlightTargetInSent(sent, word) {
+  const safeSent = esc(sent || '');
+  const firstWord = String(word || '').split('/')[0].trim();
+  if (!firstWord || firstWord.length < 2) return safeSent;
+  try {
+    const re = new RegExp(`(${firstWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i');
+    return safeSent.replace(re, '<span class="en-hl">$1</span>');
+  } catch { return safeSent; }
+}
+
+const BLIND_LABELS = ['👁 全显（上英下中）', '🙈 隐藏翻译（看英听音）', '🎧 纯盲听（英中全遮）'];
+
+// --- ① VOCAB + LINKING ---
+function initVocabSelector() {
+  const sel = document.getElementById('vocabGroupSelect');
+  let opts = `<option value="0">先修组：30 组连读吞音 & 信号词（全神经语音）</option>`;
+  const groups = Math.ceil(VOCAB_850.length / 50);
+  for (let g = 1; g <= groups; g++) {
+    const s = (g - 1) * 50 + 1, e = Math.min(g * 50, VOCAB_850.length);
+    const tag = g <= 7 ? '🔥神经MP3' : '🔊语音';
+    opts += `<option value="${g}">第 ${g} 组：高频实词 TOP ${s}–${e} (${tag})</option>`;
+  }
+  sel.innerHTML = opts;
+}
+
+function getCurrentVocabList() {
+  const g = Number(document.getElementById('vocabGroupSelect').value || 0);
+  let list = g === 0
+    ? LINKING_DRILLS.map(d => ({
+        id: d.id, cat: d.cat, word: d.word, ipa: d.ipa, meaning: d.meaning,
+        exEn: d.example, exZh: d.exampleZh, wHash: d.wHash, sHash: d.sHash
+      }))
+    : VOCAB_850.slice((g - 1) * 50, g * 50).map(v => ({
+        id: 'v_' + v.rank, cat: `${v.df}/31套 · ${v.tf}次`,
+        word: v.word, ipa: v.ipa, meaning: v.meaning,
+        exEn: v.exampleEn || v.example || '', exZh: v.exampleZh || '',
+        wHash: v.wHash || '', sHash: v.sHash || ''
+      }));
+  if (onlyHardVocab) list = list.filter(x => STATE.vocabHard[x.id]);
+  return list;
+}
+
+function renderVocabGrid() {
+  const list = getCurrentVocabList();
+  const okAll = Object.values(STATE.vocabOk).filter(Boolean).length;
+  const hardAll = Object.values(STATE.vocabHard).filter(Boolean).length;
+  document.getElementById('vocabProgText').textContent = `已懂 ${okAll} ｜ 标红 ${hardAll}`;
+  const grid = document.getElementById('vocabGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="muted">当前筛选下暂无词条。</div>`; return;
+  }
+  const enMask = blindModeV === 2 ? 'blind-mask' : '';
+  const zhMask = blindModeV >= 1 ? 'blind-mask' : '';
+  grid.innerHTML = list.map(d => {
+    const ok = !!STATE.vocabOk[d.id], hard = !!STATE.vocabHard[d.id];
+    const isLoop = ttsLoopId === d.id, isPlay = ttsActiveCardId === d.id;
+    return `<div class="drill-card ${hard?'hardword':ok?'mastered':''} ${isPlay?'playing-card':''}" data-card-id="${d.id}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap">
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn sm" data-vword="${esc(d.word)}" data-wh="${d.wHash}" data-cid="${d.id}">🔊 读词</button>
+          <button class="btn sm primary" data-vsent="${esc(d.exEn || d.word)}" data-sh="${d.sHash}" data-cid="${d.id}">🔊 听整句</button>
+          <button class="btn sm ${isLoop?'active-pill':''}" data-vloop="${d.id}" data-ltext="${esc(d.exEn || d.word)}" data-sh="${d.sHash}">${isLoop?'⏹ 停':'🔁 循环'}</button>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center">
+          <span class="mono muted" style="font-size:11px">${esc(d.cat)}</span>
+          <button class="btn sm" data-vhard="${d.id}">${hard?'★':'☆'}</button>
+          <button class="btn sm ${ok?'green':''}" data-vok="${d.id}">${ok?'✓':'懂'}</button>
+        </div>
+      </div>
+      <div class="en-zone ${enMask}">
+        <div class="en-word-row">
+          <span class="en-word">${esc(d.word)}</span>
+          <span class="en-ipa">${esc(d.ipa)}</span>
+        </div>
+        <div class="en-sent">${highlightTargetInSent(d.exEn, d.word)}</div>
+      </div>
+      <div class="zh-zone ${zhMask}">
+        <div class="zh-sent">${esc(d.exZh || d.meaning)}</div>
+        <div class="zh-meaning"><strong>词义：</strong>${esc(d.meaning)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('[data-vword]').forEach(b => b.addEventListener('click', () => {
+    stopAllTts(true);
+    playMobileSpeech(b.dataset.vword, { hash: b.dataset.wh, isWord: true, cardId: b.dataset.cid, label: '词 · ' + b.dataset.vword });
+  }));
+  grid.querySelectorAll('[data-vsent]').forEach(b => b.addEventListener('click', () => {
+    stopAllTts(true);
+    playMobileSpeech(b.dataset.vsent, { hash: b.dataset.sh, cardId: b.dataset.cid, label: '句 · ' + b.dataset.vsent });
+  }));
+  grid.querySelectorAll('[data-vloop]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.vloop;
+    if (ttsLoopId === id) { stopAllTts(true); return; }
+    stopAllTts(true);
+    ttsLoopId = id;
+    b.classList.add('active-pill'); b.textContent = '⏹ 停';
+    playMobileSpeech(b.dataset.ltext, { hash: b.dataset.sh, cardId: id, loop: true, label: b.dataset.ltext });
+  }));
+  grid.querySelectorAll('[data-vok]').forEach(b => b.addEventListener('click', () => {
+    STATE.vocabOk[b.dataset.vok] = !STATE.vocabOk[b.dataset.vok];
+    if (STATE.vocabOk[b.dataset.vok]) delete STATE.vocabHard[b.dataset.vok];
+    saveState(); renderVocabGrid();
+  }));
+  grid.querySelectorAll('[data-vhard]').forEach(b => b.addEventListener('click', () => {
+    STATE.vocabHard[b.dataset.vhard] = !STATE.vocabHard[b.dataset.vhard];
+    saveState(); renderVocabGrid();
+  }));
+  grid.querySelectorAll('.blind-mask').forEach(el => el.addEventListener('click', () => el.classList.toggle('revealed')));
+}
+
+document.getElementById('vocabGroupSelect').addEventListener('change', () => { stopAllTts(true); renderVocabGrid(); });
+document.getElementById('btnToggleBlind').addEventListener('click', e => {
+  blindModeV = (blindModeV + 1) % 3; e.target.textContent = BLIND_LABELS[blindModeV]; renderVocabGrid();
+});
+document.getElementById('btnFilterHard').addEventListener('click', e => {
+  onlyHardVocab = !onlyHardVocab; e.target.classList.toggle('active-pill', onlyHardVocab); renderVocabGrid();
+});
+
+function startVocabAuto(mode, btnEl) {
+  if (btnEl.dataset.on === '1') { stopAllTts(true); return; }
+  stopAllTts(true);
+  const list = getCurrentVocabList();
+  if (!list.length) return;
+  const myToken = ++ttsAutoToken;
+  btnEl.dataset.on = '1'; btnEl.textContent = '⏹ 停止连播';
+  let idx = 0;
+  function runItem() {
+    if (myToken !== ttsAutoToken || idx >= list.length) { if (myToken === ttsAutoToken) stopAllTts(true); return; }
+    const item = list[idx++];
+    const cardEl = document.querySelector(`[data-card-id="${item.id}"]`);
+    if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (mode === 'both') {
+      playMobileSpeech(item.word, {
+        hash: item.wHash, isWord: true, cardId: item.id, label: `[${idx}/${list.length}] ${item.word}`,
+        onEnd: () => {
+          if (myToken !== ttsAutoToken) return;
+          setTimeout(() => {
+            if (myToken !== ttsAutoToken) return;
+            playMobileSpeech(item.exEn || item.word, {
+              hash: item.sHash, cardId: item.id, label: `[${idx}/${list.length}] ${item.exEn}`,
+              onEnd: () => { if (myToken === ttsAutoToken) setTimeout(runItem, 850); }
+            });
+          }, 400);
+        }
+      });
+    } else {
+      playMobileSpeech(item.exEn || item.word, {
+        hash: item.sHash, cardId: item.id, label: `[${idx}/${list.length}] ${item.exEn}`,
+        onEnd: () => { if (myToken === ttsAutoToken) setTimeout(runItem, 850); }
+      });
+    }
+  }
+  runItem();
+}
+document.getElementById('btnAutoPlay').addEventListener('click', e => startVocabAuto('both', e.target));
+document.getElementById('btnAutoSentOnly').addEventListener('click', e => startVocabAuto('sent', e.target));
+
+// --- ② 450 REAL CET-4 SENTENCES ---
+function getCurrentPaperSentences() {
+  const pid = CUR_PAPER ? CUR_PAPER.id : '2026-06-1';
+  let list = EXAM_SENTS.filter(s => s.paperId === pid);
+  if (curSentSec !== 'all') list = list.filter(s => s.sec === curSentSec);
+  if (onlyHardSent) list = list.filter(s => STATE.sentHard[s.id]);
+  return list;
+}
+
+function renderSentences() {
+  const box = document.getElementById('sentContainer');
+  if (!EXAM_SENTS.length) { box.innerHTML = `<div class="muted">加载中...</div>`; return; }
+  const pid = CUR_PAPER ? CUR_PAPER.id : '2026-06-1';
+  const paperAll = EXAM_SENTS.filter(s => s.paperId === pid);
+  const paperOk = paperAll.filter(s => STATE.sentOk[s.id]).length;
+  const totalOk = Object.values(STATE.sentOk).filter(Boolean).length;
+  document.getElementById('sentProgText').textContent = `本卷 ${paperOk}/${paperAll.length} ｜ 总计 ${totalOk}/${EXAM_SENTS.length}`;
+
+  const list = getCurrentPaperSentences();
+  if (!list.length) { box.innerHTML = `<div class="muted">当前筛选下暂无句子。</div>`; return; }
+  const enMask = blindModeS === 2 ? 'blind-mask' : '';
+  const zhMask = blindModeS >= 1 ? 'blind-mask' : '';
+  box.innerHTML = list.map(s => {
+    const ok = !!STATE.sentOk[s.id], hard = !!STATE.sentHard[s.id];
+    const isLoop = ttsLoopId === s.id, isPlay = ttsActiveCardId === s.id;
+    return `<div class="drill-card ${hard?'hardword':ok?'mastered':''} ${isPlay?'playing-card':''}" data-card-id="${s.id}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap">
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <span class="badge">Q${s.qNo}·${esc(s.sec.split(' ')[1]||s.sec)}</span>
+          <button class="btn sm primary" data-splay="${esc(s.en)}" data-eh="${s.enHash}" data-cid="${s.id}">🔊 听这句</button>
+          <button class="btn sm ${isLoop?'active-pill':''}" data-sloop="${s.id}" data-ltext="${esc(s.en)}" data-eh="${s.enHash}">${isLoop?'⏹ 停':'🔁 循环'}</button>
+          ${s.hasAudio ? `<button class="btn sm" data-jmpseg="${s.segIdx}">🎧 原声该篇</button>` : ''}
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="btn sm" data-shard="${s.id}">${hard?'★':'☆'}</button>
+          <button class="btn sm ${ok?'green':''}" data-sok="${s.id}">${ok?'✓懂':'懂'}</button>
+        </div>
+      </div>
+      <div class="en-zone ${enMask}"><div class="en-sent">${esc(s.en)}</div></div>
+      <div class="zh-zone ${zhMask}"><div class="zh-sent">${esc(s.zh)}</div></div>
+      <details style="margin:0;padding:5px 9px">
+        <summary style="font-size:12.4px;color:var(--ink-2)">对应考题、命题信号与同义替换</summary>
+        <div style="font-size:12.8px;margin-top:5px;line-height:1.6">
+          <div><strong>Q${s.qNo}：</strong>${esc(s.stem)} <span class="muted">(${esc(s.stemZh)})</span></div>
+          <div style="color:var(--green);font-weight:700"><strong>正解：</strong>${esc(s.ansText)}</div>
+          ${s.swap ? `<div><strong>替换：</strong>${esc(s.swap)}</div>` : ''}
+          ${s.signal ? `<div><strong>信号：</strong>${esc(s.signal)}</div>` : ''}
+        </div>
+      </details>
+    </div>`;
+  }).join('');
+
+  box.querySelectorAll('[data-splay]').forEach(b => b.addEventListener('click', () => {
+    stopAllTts(true);
+    playMobileSpeech(b.dataset.splay, { hash: b.dataset.eh, cardId: b.dataset.cid, label: b.dataset.splay });
+  }));
+  box.querySelectorAll('[data-sloop]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.sloop;
+    if (ttsLoopId === id) { stopAllTts(true); return; }
+    stopAllTts(true);
+    ttsLoopId = id; b.classList.add('active-pill'); b.textContent = '⏹ 停';
+    playMobileSpeech(b.dataset.ltext, { hash: b.dataset.eh, cardId: id, loop: true, label: b.dataset.ltext });
+  }));
+  box.querySelectorAll('[data-jmpseg]').forEach(b => b.addEventListener('click', () => {
+    stopAllTts(true);
+    const segIdx = Number(b.dataset.jmpseg);
+    switchSub('listening');
+    if (CUR_META && CUR_META.segments && CUR_META.segments[segIdx]) {
+      const seg = CUR_META.segments[segIdx];
+      activeSeg = seg;
+      mainAudio.currentTime = seg.start;
+      mainAudio.play().catch(() => {});
+      document.querySelectorAll('#segBar .seg-btn').forEach((sb, i) => sb.classList.toggle('playing', i === segIdx));
+      showToast(`跳转原声 ${seg.name}`);
+    }
+  }));
+  box.querySelectorAll('[data-sok]').forEach(b => b.addEventListener('click', () => {
+    STATE.sentOk[b.dataset.sok] = !STATE.sentOk[b.dataset.sok];
+    if (STATE.sentOk[b.dataset.sok]) delete STATE.sentHard[b.dataset.sok];
+    saveState(); renderSentences();
+  }));
+  box.querySelectorAll('[data-shard]').forEach(b => b.addEventListener('click', () => {
+    STATE.sentHard[b.dataset.shard] = !STATE.sentHard[b.dataset.shard];
+    saveState(); renderSentences();
+  }));
+  box.querySelectorAll('.blind-mask').forEach(el => el.addEventListener('click', () => el.classList.toggle('revealed')));
+}
+document.querySelectorAll('#sentSecFilter [data-ssec]').forEach(b => b.addEventListener('click', () => {
+  curSentSec = b.dataset.ssec;
+  document.querySelectorAll('#sentSecFilter [data-ssec]').forEach(x => x.classList.toggle('active-pill', x === b));
+  renderSentences();
+}));
+document.getElementById('btnSentBlind').addEventListener('click', e => {
+  blindModeS = (blindModeS + 1) % 3; e.target.textContent = BLIND_LABELS[blindModeS]; renderSentences();
+});
+document.getElementById('btnSentHardOnly').addEventListener('click', e => {
+  onlyHardSent = !onlyHardSent; e.target.classList.toggle('active-pill', onlyHardSent); renderSentences();
+});
+document.getElementById('btnSentAuto').addEventListener('click', e => {
+  const btnEl = e.target;
+  if (btnEl.dataset.on === '1') { stopAllTts(true); return; }
+  stopAllTts(true);
+  const list = getCurrentPaperSentences();
+  if (!list.length) return;
+  const myToken = ++ttsAutoToken;
+  btnEl.dataset.on = '1'; btnEl.textContent = '⏹ 停止连播';
+  let idx = 0;
+  function nextS() {
+    if (myToken !== ttsAutoToken || idx >= list.length) { if (myToken === ttsAutoToken) stopAllTts(true); return; }
+    const s = list[idx++];
+    const cardEl = document.querySelector(`[data-card-id="${s.id}"]`);
+    if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    playMobileSpeech(s.en, {
+      hash: s.enHash, cardId: s.id, label: `[Q${s.qNo}] ${s.en}`,
+      onEnd: () => { if (myToken === ttsAutoToken) setTimeout(nextS, 900); }
+    });
+  }
+  nextS();
+});
+
+// --- ③ FULL REAL-EXAM LISTENING (jsDelivr China CDN MP3) ---
+const mainAudio = document.getElementById('mainAudio');
+mainAudio.addEventListener('timeupdate', () => {
+  if (segLoopOn && activeSeg && mainAudio.currentTime >= activeSeg.end) mainAudio.currentTime = activeSeg.start;
+});
+document.querySelectorAll('#speedBtns [data-spd]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#speedBtns [data-spd]').forEach(x => x.classList.toggle('active-pill', x === b));
+  mainAudio.playbackRate = Number(b.dataset.spd);
+}));
+document.getElementById('btnBack3').addEventListener('click', () => { mainAudio.currentTime = Math.max(0, mainAudio.currentTime - 3); });
+document.getElementById('btnBack5').addEventListener('click', () => { mainAudio.currentTime = Math.max(0, mainAudio.currentTime - 5); });
+document.getElementById('btnSegLoop').addEventListener('click', e => {
+  segLoopOn = !segLoopOn;
+  e.target.textContent = segLoopOn ? '🔁单篇循环:开' : '🔁单篇循环:关';
+  e.target.classList.toggle('active-pill', segLoopOn);
+});
+document.getElementById('btnToggleZhL').addEventListener('click', e => {
+  showZhL = !showZhL; e.target.textContent = showZhL ? '译文:显示' : '译文:隐藏'; renderListeningQuestions();
+});
+
+function renderExplainHTML(exp) {
+  if (!exp) return '';
+  if (typeof exp === 'string') return `<div class="explain-box">${esc(exp)}</div>`;
+  return `<div class="explain-box">` + Object.entries(exp).map(([k, v]) => `<div><strong>【${esc(k)}】</strong>${esc(v)}</div>`).join('') + `</div>`;
+}
+
+function renderListeningDock() {
+  if (!CUR_META) return;
+  activeSeg = null;
+  const titleEl = document.getElementById('audioTitle');
+  const segBar = document.getElementById('segBar');
+  if (CUR_META.hasAudio) {
+    titleEl.textContent = `🎧 ${CUR_META.label} ${CUR_META.set} 原声MP3 (${CUR_META.audioMB}MB)`;
+    const cdnUrl = `https://cdn.jsdelivr.net/gh/cet4listening/cet4-listening@main/audio/${CUR_META.id}.mp3`;
+    const rawUrl = `https://raw.githubusercontent.com/cet4listening/cet4-listening/main/audio/${CUR_META.id}.mp3`;
+    mainAudio.onerror = () => { if (mainAudio.src !== rawUrl) { mainAudio.src = rawUrl; mainAudio.load(); } };
+    mainAudio.src = cdnUrl;
+    mainAudio.style.display = 'block';
+    segBar.innerHTML = (CUR_META.segments || []).map((s, i) => {
+      const mm = Math.floor(s.start / 60), ss = String(Math.floor(s.start % 60)).padStart(2, '0');
+      return `<button class="seg-btn" data-seg="${i}">${esc(s.name)} ${mm}:${ss}</button>`;
+    }).join('');
+    segBar.querySelectorAll('[data-seg]').forEach(b => b.addEventListener('click', () => {
+      stopAllTts(true);
+      const seg = CUR_META.segments[Number(b.dataset.seg)];
+      activeSeg = seg; mainAudio.currentTime = seg.start; mainAudio.play().catch(() => {});
+      segBar.querySelectorAll('.seg-btn').forEach(x => x.classList.toggle('playing', x === b));
+    }));
+  } else {
+    titleEl.textContent = `📄 ${CUR_META.label} ${CUR_META.set}（第3套为阅读写译加练卷，无独立MP3）`;
+    mainAudio.removeAttribute('src'); mainAudio.style.display = 'none'; segBar.innerHTML = '';
+  }
+}
+
+function renderListeningQuestions() {
+  if (!CUR_PAPER) return;
+  const pid = CUR_PAPER.id;
+  const ans = STATE.answers[pid] || {};
+  const isGraded = !!STATE.graded[pid + '_listening'];
+  const qs = (CUR_PAPER.questions || []).filter(q => q.part === 'listening');
+  const box = document.getElementById('listenQuestions');
+  box.innerHTML = qs.map(q => {
+    const picked = ans[q.no];
+    const ok = isGraded && picked === q.answer;
+    const bad = isGraded && picked && picked !== q.answer;
+    const opts = (q.options || []).map((o, i) => {
+      const L = ['A','B','C','D'][i];
+      let cls = '';
+      if (isGraded) { if (L === q.answer) cls = 'ans-ok'; else if (L === picked) cls = 'ans-bad'; }
+      else if (L === picked) cls = 'picked';
+      const zh = showZhL && q.optionsZh && q.optionsZh[i] ? `<div class="muted">${esc(q.optionsZh[i])}</div>` : '';
+      return `<button class="opt-btn ${cls}" data-lq="${q.no}" data-opt="${L}"><b>${L})</b> ${esc(o)}${zh}</button>`;
+    }).join('');
+    return `<div class="q-card ${ok?'q-right':bad?'q-wrong':''}">
+      <div class="q-stem"><span class="badge">Q${q.no}</span> ${esc(q.stem)}${showZhL && q.stemZh ? `<div class="muted">${esc(q.stemZh)}</div>` : ''}</div>
+      <div class="opt-list">${opts}</div>
+      ${isGraded ? renderExplainHTML(q.explain) : ''}
+    </div>`;
+  }).join('');
+
+  box.querySelectorAll('[data-lq]').forEach(b => b.addEventListener('click', () => {
+    if (STATE.graded[pid + '_listening']) return;
+    STATE.answers[pid] = STATE.answers[pid] || {};
+    STATE.answers[pid][b.dataset.lq] = b.dataset.opt;
+    saveState(); renderListeningQuestions();
+  }));
+
+  const ban = document.getElementById('listenResultBanner');
+  if (isGraded) {
+    let raw = 0, cnt = 0;
+    qs.forEach(q => { if (ans[q.no] === q.answer) { cnt++; raw += (q.no >= 16 ? 2 : 1); } });
+    const est = Math.round(raw * 7.1);
+    ban.innerHTML = `<div class="callout c-green"><strong>批改结果：</strong>对 ${cnt}/25 题 · 折合听力约 <b>${est}/248.5</b> 分（错题已入错题本）</div>`;
+  } else ban.innerHTML = '';
+}
+
+document.getElementById('btnGradeListen').addEventListener('click', () => {
+  if (!CUR_PAPER) return;
+  const pid = CUR_PAPER.id, ans = STATE.answers[pid] || {};
+  STATE.graded[pid + '_listening'] = true;
+  (CUR_PAPER.questions || []).filter(q => q.part === 'listening').forEach(q => {
+    if (ans[q.no] !== q.answer) {
+      STATE.mistakes[`${pid}#${q.no}`] = {
+        paperLabel: `${CUR_PAPER.label} ${CUR_PAPER.set}`, partName: '听力', no: q.no,
+        stem: q.stem, answer: q.answer, picked: ans[q.no] || '未选', answerText: q.answerText, explain: q.explain
+      };
+    }
+  });
+  saveState(); updateMistakeBadges(); renderListeningQuestions(); showToast('听力已批改，错题已归档');
+});
+document.getElementById('btnResetListen').addEventListener('click', () => {
+  if (!CUR_PAPER) return;
+  const pid = CUR_PAPER.id;
+  delete STATE.graded[pid + '_listening'];
+  if (STATE.answers[pid]) { for (let i = 1; i <= 25; i++) delete STATE.answers[pid][i]; }
+  saveState(); renderListeningQuestions();
+});
+
+// --- ④ READING ---
+document.querySelectorAll('#readPartTabs [data-rpart]').forEach(b => b.addEventListener('click', () => {
+  curReadPart = b.dataset.rpart;
+  document.querySelectorAll('#readPartTabs [data-rpart]').forEach(x => x.classList.toggle('active-pill', x === b));
+  renderReadingArea();
+}));
+document.getElementById('btnReadTimer').addEventListener('click', e => {
+  if (readTimerId) { clearInterval(readTimerId); readTimerId = null; e.target.textContent = '▶ 继续'; return; }
+  e.target.textContent = '⏸ 暂停';
+  readTimerId = setInterval(() => {
+    readTimerSec = Math.max(0, readTimerSec - 1);
+    const m = String(Math.floor(readTimerSec / 60)).padStart(2, '0'), s = String(readTimerSec % 60).padStart(2, '0');
+    document.getElementById('readTimerDisp').textContent = `${m}:${s}`;
+    if (readTimerSec === 0) { clearInterval(readTimerId); readTimerId = null; }
+  }, 1000);
+});
+
+function renderReadingArea() {
+  if (!CUR_PAPER) return;
+  const pid = CUR_PAPER.id, ans = STATE.answers[pid] || {}, isGraded = !!STATE.graded[pid + '_reading'];
+  const qs = (CUR_PAPER.questions || []).filter(q => q.part !== 'listening');
+  const box = document.getElementById('readContainer');
+  const rMap = { cloze: [26, 35], matching: [36, 45], read1: [46, 50], read2: [51, 55] };
+  const [lo, hi] = rMap[curReadPart];
+  const subQs = qs.filter(q => q.no >= lo && q.no <= hi);
+  if (!subQs.length) { box.innerHTML = `<div class="muted">本卷该板块暂无数据。</div>`; return; }
+
+  const passage = (subQs[0].passage || '').replace(/\n/g, '<br><br>');
+  let wbHTML = '';
+  if (curReadPart === 'cloze' && subQs[0].wordBank) {
+    wbHTML = `<div class="wordbank-grid">` + Object.entries(subQs[0].wordBank).map(([k, v]) => `<div class="wb-chip"><b>${k})</b> ${esc(v)}</div>`).join('') + `</div>`;
+  }
+
+  const qHtml = subQs.map(q => {
+    const picked = ans[q.no];
+    const ok = isGraded && picked === q.answer, bad = isGraded && picked && picked !== q.answer;
+    let ctrl = '';
+    if (curReadPart === 'cloze' || curReadPart === 'matching') {
+      const letters = curReadPart === 'cloze' ? Object.keys(subQs[0].wordBank || {}) : 'ABCDEFGHIJKLMNO'.split('').slice(0, 12);
+      ctrl = `<div class="para-btn-row">` + letters.map(L => {
+        let cls = '';
+        if (isGraded) { if (L === q.answer) cls = 'ans-ok'; else if (L === picked) cls = 'ans-bad'; }
+        else if (L === picked) cls = 'picked';
+        return `<button class="para-btn ${cls}" data-rq="${q.no}" data-opt="${L}">${L}</button>`;
+      }).join('') + `</div>`;
+    } else {
+      ctrl = `<div class="opt-list">` + (q.options || []).map((o, i) => {
+        const L = ['A','B','C','D'][i];
+        let cls = '';
+        if (isGraded) { if (L === q.answer) cls = 'ans-ok'; else if (L === picked) cls = 'ans-bad'; }
+        else if (L === picked) cls = 'picked';
+        return `<button class="opt-btn ${cls}" data-rq="${q.no}" data-opt="${L}"><b>${L})</b> ${esc(o)}</button>`;
+      }).join('') + `</div>`;
+    }
+    return `<div class="q-card ${ok?'q-right':bad?'q-wrong':''}">
+      <div class="q-stem"><span class="badge">Q${q.no}</span> ${esc(q.stem || '选词/匹配第 ' + q.no + ' 题')}</div>
+      ${ctrl}
+      ${isGraded ? renderExplainHTML(q.explain) : ''}
+    </div>`;
+  }).join('');
+
+  box.innerHTML = `<div class="split-pane"><div class="passage-box">${wbHTML}${passage}</div><div>${qHtml}</div></div>`;
+  box.querySelectorAll('[data-rq]').forEach(b => b.addEventListener('click', () => {
+    if (STATE.graded[pid + '_reading']) return;
+    STATE.answers[pid] = STATE.answers[pid] || {};
+    STATE.answers[pid][b.dataset.rq] = b.dataset.opt;
+    saveState(); renderReadingArea();
+  }));
+}
+
+document.getElementById('btnGradeRead').addEventListener('click', () => {
+  if (!CUR_PAPER) return;
+  const pid = CUR_PAPER.id, ans = STATE.answers[pid] || {};
+  STATE.graded[pid + '_reading'] = true;
+  let cnt = 0, raw = 0;
+  (CUR_PAPER.questions || []).filter(q => q.part !== 'listening').forEach(q => {
+    if (ans[q.no] === q.answer) {
+      cnt++; raw += (q.no <= 35 ? 0.5 : q.no <= 45 ? 1 : 2);
+    } else {
+      STATE.mistakes[`${pid}#${q.no}`] = {
+        paperLabel: `${CUR_PAPER.label} ${CUR_PAPER.set}`, partName: q.partName || '阅读', no: q.no,
+        stem: q.stem || ('第' + q.no + '题'), answer: q.answer, picked: ans[q.no] || '未选', answerText: q.answerText || '', explain: q.explain
+      };
+    }
+  });
+  document.getElementById('readResultBanner').innerHTML = `<div class="callout c-green"><strong>阅读批改：</strong>对 ${cnt}/30 题 · 约 <b>${Math.round(raw * 7.1)}/248.5</b> 分</div>`;
+  saveState(); updateMistakeBadges(); renderReadingArea();
+});
+
+// --- ⑤ WRITING & TRANSLATION ---
+function renderWritingArea() {
+  if (!CUR_PAPER) return;
+  const pid = CUR_PAPER.id, sub = CUR_PAPER.subjective || {};
+  const w = sub.writing || {}, t = sub.translation || {};
+  const wc = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);
+  const wVal = STATE.drafts[pid + '_w'] || '', tVal = STATE.drafts[pid + '_t'] || '';
+  const transSents = (t.sentences || []).map((s, i) => `<div style="margin:6px 0;padding:7px 9px;background:#f8fafc;border-radius:7px"><div><b>句${i+1}：</b>${esc(s.zh||'')}</div><div style="color:var(--green)"><b>主干：</b>${esc(s.trunk||s.en||'')}</div>${s.downgrade?`<div class="muted">降级保底：${esc(s.downgrade)}</div>`:''}</div>`).join('');
+  document.getElementById('writingContainer').innerHTML = `
+    <div class="q-card">
+      <div class="q-stem"><span class="badge">写作 30min</span> ${esc(w.title || 'Part I Writing')}</div>
+      <div style="font-size:14px;margin-bottom:8px">${esc(w.prompt || '')}</div>
+      <textarea class="draft-area" id="wDraft" placeholder="在此练习英文作文（自动保存在本机）...">${esc(wVal)}</textarea>
+      <div class="muted" style="margin-top:4px">当前词数：<b id="wCnt">${wc(wVal)}</b>（目标 150–180 词）</div>
+      <details><summary>展开审题提纲 & 高分范文</summary>
+        ${w.outline ? `<div style="margin-top:6px"><strong>提纲：</strong>${esc(w.outline)}</div>` : ''}
+        <div style="margin-top:6px;white-space:pre-wrap;font-size:13.8px">${esc(w.model || '')}</div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-stem"><span class="badge b-green">翻译 30min</span> ${esc(t.title || 'Part IV Translation')}</div>
+      <div style="font-size:14.2px;margin-bottom:8px">${esc(t.prompt || '')}</div>
+      <textarea class="draft-area" id="tDraft" placeholder="在此练习汉译英（自动保存在本机）...">${esc(tVal)}</textarea>
+      <details><summary>展开逐句拆解（主干 + 降级保底）& 完整参考译文</summary>
+        ${transSents}
+        <div style="margin-top:8px;white-space:pre-wrap;font-size:13.8px;color:var(--green)"><strong>参考译文：</strong><br>${esc(t.model || '')}</div>
+      </details>
+    </div>`;
+  document.getElementById('wDraft').addEventListener('input', e => {
+    STATE.drafts[pid + '_w'] = e.target.value; document.getElementById('wCnt').textContent = wc(e.target.value); saveState();
+  });
+  document.getElementById('tDraft').addEventListener('input', e => { STATE.drafts[pid + '_t'] = e.target.value; saveState(); });
+}
+
+// --- ⑥ MISTAKES & FEEDBACK ---
+const reqInput = document.getElementById('reqInput');
+reqInput.value = STATE.reqDraft || '';
+reqInput.addEventListener('input', () => { STATE.reqDraft = reqInput.value; saveState(); });
+document.getElementById('btnCopyReq').addEventListener('click', async () => {
+  const txt = reqInput.value.trim();
+  if (!txt) { showToast('请先写一条改版需求'); return; }
+  const formatted = `【手机版四级实训台改版需求】\n${txt}\n（请同步更新 cet4-mobile-lab 并推送到 GitHub Pages）`;
+  try { await navigator.clipboard.writeText(formatted); showToast('已复制！粘贴到对话里我立刻改版上线'); }
+  catch { showToast('请长按输入框手动复制'); }
+});
+document.getElementById('btnClearReq').addEventListener('click', () => { reqInput.value = ''; STATE.reqDraft = ''; saveState(); });
+
+function renderMistakes() {
+  const entries = Object.entries(STATE.mistakes || {});
+  const box = document.getElementById('mistakesContainer');
+  if (!entries.length) { box.innerHTML = `<div class="callout c-green">错题本目前干干净净！</div>`; return; }
+  box.innerHTML = entries.map(([key, m]) => `
+    <div class="q-card q-wrong">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">
+        <div><span class="badge b-red">${esc(m.paperLabel)}·Q${m.no}</span> <span class="mono" style="font-size:12px">选 <b>${esc(m.picked)}</b> / 正解 <b style="color:var(--green)">${esc(m.answer)}</b></span></div>
+        <button class="btn sm green" data-delm="${esc(key)}">✓ 已懂移出</button>
+      </div>
+      <div class="q-stem">${esc(m.stem)}</div>
+      ${renderExplainHTML(m.explain)}
+    </div>`).join('');
+  box.querySelectorAll('[data-delm]').forEach(b => b.addEventListener('click', () => {
+    delete STATE.mistakes[b.dataset.delm]; saveState(); updateMistakeBadges(); renderMistakes();
+  }));
+}
+document.getElementById('btnClearMistakes').addEventListener('click', () => {
+  STATE.mistakes = {}; saveState(); updateMistakeBadges(); renderMistakes();
+});
+
+// --- Bootstrap ---
+async function loadPaper(id) {
+  CUR_META = PAPERS_INDEX.find(p => p.id === id) || null;
+  const res = await fetch(`./data/papers/${encodeURIComponent(id)}.json`);
+  CUR_PAPER = await res.json();
+  renderListeningDock(); renderListeningQuestions(); renderReadingArea(); renderWritingArea(); renderSentences();
+}
+
+async function bootstrap() {
+  initVocabSelector();
+  renderVocabGrid();
+  try {
+    const [pRes, vRes, sRes, tRes] = await Promise.all([
+      fetch('./data/papers_index.json'),
+      fetch('./data/vocab_top850.json'),
+      fetch('./data/exam_sentences.json'),
+      fetch('./data/tts_manifest.json')
+    ]);
+    PAPERS_INDEX = await pRes.json();
+    VOCAB_850 = await vRes.json();
+    EXAM_SENTS = await sRes.json();
+    TTS_SET = new Set(await tRes.json());
+    initVocabSelector(); renderVocabGrid();
+    const sel = document.getElementById('paperSelect');
+    sel.innerHTML = PAPERS_INDEX.map(p =>
+      `<option value="${p.id}">${p.label} ${p.set} ${p.hasAudio ? '🎧MP3' : '📄加练'}</option>`
+    ).join('');
+    sel.addEventListener('change', () => { stopAllTts(true); loadPaper(sel.value); });
+    document.getElementById('statusLine').textContent = `${PAPERS_INDEX.length}套真题 · ${EXAM_SENTS.length}句原句 · ${VOCAB_850.length}词 · ${TTS_SET.size}条神经语音`;
+    await loadPaper('2026-06-1');
+    sel.value = '2026-06-1';
+  } catch (e) {
+    document.getElementById('statusLine').textContent = '数据加载异常：' + e.message;
+  }
+}
+bootstrap();
+</script>
+</body>
+</html>
