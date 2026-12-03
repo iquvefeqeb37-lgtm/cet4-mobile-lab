@@ -382,14 +382,14 @@
           <span class="wp-word">${esc(w)}</span>
           ${res.stem ? `<span class="badge" style="margin-left:5px">原形: ${esc(res.stem)}</span>` : ''}
           ${h && h.df ? `<span class="badge gold" style="margin-left:5px">真题 ${h.df}/31 套</span>` : ''}
-          <div class="wp-ipa">${esc(ipaTxt)}</div>
+          <div class="wp-ipa" id="wpIpaTxt">${esc(ipaTxt)}</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center">
           <button class="btn sm pri" id="wpSpeakBtn">🔊 读词</button>
           <button class="btn sm" id="wpCloseBtn">✕</button>
         </div>
       </div>
-      <div style="font-weight:700;color:var(--ink);margin-bottom:5px">${esc(meanTxt)}</div>
+      <div id="wpMeanTxt" style="font-weight:700;color:var(--ink);margin-bottom:5px">${esc(meanTxt)}</div>
       ${h && h.anchor ? `<div style="font-size:12.4px;color:var(--emerald);background:var(--emerald-soft);padding:6px 8px;border-radius:7px;margin-bottom:6px"><strong>记忆锚点：</strong>${esc(h.anchor)}</div>` : ''}
       ${h && h.ex ? `<div style="font-size:12.4px;color:var(--ink-2);background:#f8fafc;padding:6px 8px;border-radius:7px;margin-bottom:6px"><div style="font-family:Georgia,serif;color:var(--ink)">${esc(h.ex)}</div><div>${esc(h.exZh||'')}</div></div>` : ''}
       <div style="display:flex;gap:6px;margin-top:6px">
@@ -402,6 +402,24 @@
         <a class="wp-link" target="_blank" rel="noopener" href="https://youglish.com/pronounce/${enc}/english/us">🎬 YouGlish 真人发音 ↗</a>
         <a class="wp-link" target="_blank" rel="noopener" href="https://cn.bing.com/images/search?q=${enc}+illustration">🖼️ 搜图联想 ↗</a>
       </div>`;
+
+    // Live online IPA & definition fallback when offline dict has no IPA or no entry!
+    if (!h || !h.ipa) {
+      fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${enc}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(arr => {
+          if (!Array.isArray(arr) || !arr[0]) return;
+          const entry = arr[0];
+          const ph = entry.phonetic || (entry.phonetics || []).map(x => x.text).find(Boolean) || '';
+          const ipaEl = document.getElementById('wpIpaTxt');
+          if (ph && ipaEl && (!h || !h.ipa)) ipaEl.textContent = ph;
+          if (!h) {
+            const defs = (entry.meanings || []).slice(0, 2).map(m => `${m.partOfSpeech}. ${(m.definitions && m.definitions[0] && m.definitions[0].definition) || ''}`).join(' ｜ ');
+            const mEl = document.getElementById('wpMeanTxt');
+            if (defs && mEl) mEl.textContent = defs.slice(0, 220);
+          }
+        }).catch(() => {});
+    }
 
     wordPopover.classList.add('show');
     const pw = wordPopover.offsetWidth || 350, ph = wordPopover.offsetHeight || 220;
