@@ -37,25 +37,25 @@
   <aside class="rail">
     <div class="companion-card" id="railCompanion">
       <div class="comp-head">
-        <img id="eliraAvatar" class="comp-avatar" src="./assets/elira_brief.jpg" alt="艾莉娅" title="点击放大查看" />
-        <div class="public-emblem">EL</div>
+        <img id="sylviAvatar" class="comp-avatar" src="./assets/sylvi_idle.jpg" alt="西尔薇" title="点击放大查看" />
+        <div class="public-emblem">SY</div>
         <div style="min-width:0;flex:1">
-          <div class="comp-name">艾莉娅 · 银叶</div>
-          <div class="comp-rank" id="railRankText">Lv.1 星语初连 (0/60)</div>
+          <div class="comp-name">西尔薇 · 月见</div>
+          <div class="comp-rank" id="railRankText">Lv.1 星语初遇 (0/60)</div>
           <div class="xp-track"><div class="xp-fill" id="railXpFill" style="width:0%"></div></div>
         </div>
       </div>
-      <div class="comp-bubble" id="eliraSpeech">星语连接已就绪，队长！我们先热耳还是直接开一局博德/尖塔情景？</div>
+      <div class="comp-bubble" id="sylviSpeech">队长大人回来啦……我只是刚好整理完这几套真题的定位句，绝对不是一直盯着通讯频道等您哦。</div>
       <div style="display:flex;gap:6px;margin-top:8px">
-        <button class="btn sm pri" style="flex:1" data-sec-jump="camp">💬 星语对话 & 营地</button>
+        <button class="btn sm pri" style="flex:1" data-sec-jump="camp">💬 星语频道 & 小纸条</button>
       </div>
     </div>
 
     <div class="nav-group">一、做题前过量输入（婴儿认知 × 强制选择）</div>
-    <button class="nav-btn" data-sec="methods">🧠 00 科学记忆法总览 <span class="nbadge">5法</span></button>
+    <button class="nav-btn" data-sec="methods">🔍 00 记忆法与检索实录 <span class="nbadge">实证</span></button>
     <button class="nav-btn" data-sec="ipa">🎵 01 音标与最小对立体 <span class="nbadge">24组</span></button>
-    <button class="nav-btn active" data-sec="vocab">🎨 02 图文故事词 & 850词 <span class="nbadge">选择测</span></button>
-    <button class="nav-btn" data-sec="campaigns">⚔️ 03 异世界战役情景 <span class="nbadge">3战役</span></button>
+    <button class="nav-btn" data-sec="vocab">🎨 02 图文故事词 & 850词 <span class="nbadge">选择测</span></button>
+    <button class="nav-btn active" data-sec="campaigns">⚔️ 03 未知冒险战役 <span class="nbadge">实机图</span></button>
     <button class="nav-btn" data-sec="sentences">💬 04 真题 450 句精听 <span class="nbadge">上英下中</span></button>
 
     <div class="nav-group">二、四级考试全题型实战（18套真题）</div>
@@ -73,13 +73,19 @@
   <main class="stage">
     <!-- MOBILE COMPACT COMPANION STRIP -->
     <div class="mobile-comp-strip">
-      <img id="eliraAvatarMob" class="comp-avatar" style="width:44px;height:44px" src="./assets/elira_brief.jpg" alt="艾莉娅" />
-      <div class="public-emblem">EL</div>
+      <img id="sylviAvatarMob" class="comp-avatar" style="width:46px;height:46px" src="./assets/sylvi_idle.jpg" alt="西尔薇" />
+      <div class="public-emblem">SY</div>
       <div style="flex:1;min-width:0">
-        <div style="font-size:12px;font-weight:800;color:var(--emerald)">艾莉娅 <span id="mobRankText" style="color:var(--gold)">Lv.1</span></div>
-        <div id="eliraSpeechMob" style="font-size:12.4px;color:var(--ink-2);line-height:1.4">星语连接已就绪，队长！</div>
+        <div style="font-size:12px;font-weight:800;color:var(--emerald)">西尔薇 · 月见 <span id="mobRankText" style="color:var(--gold)">Lv.1</span></div>
+        <div id="sylviSpeechMob" style="font-size:12.4px;color:var(--ink-2);line-height:1.4">队长大人回来啦……星语频道一直为您开着呢。</div>
       </div>
       <button class="btn sm pri" data-sec-jump="camp">💬 营地</button>
+    </div>
+
+    <!-- TIP BANNER FOR LEFT-CLICK HIGHLIGHT LOOKUP -->
+    <div style="font-size:12.2px;color:var(--ink-2);background:var(--gold-soft);border:1px solid var(--gold-bd);border-radius:9px;padding:6px 11px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <span>🔎 <strong>全局划词查词已就绪：</strong>鼠标左键框选页面里<strong>任意英文单词</strong>，立刻弹出音标、真实发音、释义、记忆锚点与剑桥/有道/YouGlish 跳转链接！</span>
+      <button class="btn sm" data-sec-jump="methods">查看全平台检索实录 →</button>
     </div>
 
     <!-- UNIVERSAL AUDIO + PAPER BAR -->
@@ -109,10 +115,10 @@
     <section class="sec" id="sec-ipa"></section>
 
     <!-- 02 VISUAL STORY VOCAB + 850 VOCAB + ACTIVE QUIZ -->
-    <section class="sec active" id="sec-vocab"></section>
+    <section class="sec" id="sec-vocab"></section>
 
     <!-- 03 GAME CAMPAIGNS (BG3 / STS 1&2 / AC8) -->
-    <section class="sec" id="sec-campaigns"></section>
+    <section class="sec active" id="sec-campaigns"></section>
 
     <!-- 04 450 REAL EXAM SENTENCES -->
     <section class="sec" id="sec-sentences"></section>
@@ -139,9 +145,10 @@
 
 <!-- MOBILE SCROLLABLE BOTTOM DOCK -->
 <nav class="mobile-dock" id="mobileDock">
+  <button class="mdock-btn" data-sec="methods">🔍 实录</button>
   <button class="mdock-btn" data-sec="ipa">🎵 音标</button>
-  <button class="mdock-btn active" data-sec="vocab">🎨 词句测</button>
-  <button class="mdock-btn" data-sec="campaigns">⚔️ 战役</button>
+  <button class="mdock-btn" data-sec="vocab">🎨 词句测</button>
+  <button class="mdock-btn active" data-sec="campaigns">⚔️ 冒险</button>
   <button class="mdock-btn" data-sec="sentences">💬 450句</button>
   <button class="mdock-btn" data-sec="listening">🎧 听力</button>
   <button class="mdock-btn" data-sec="cloze">🧩 选词</button>
@@ -151,6 +158,8 @@
   <button class="mdock-btn" data-sec="camp">📕 营地</button>
 </nav>
 
+<!-- GLOBAL HIGHLIGHT-TO-LOOKUP POPOVER -->
+<div id="wordPopover" role="dialog" aria-label="划词查词浮窗"></div>
 <div id="lightbox"><img id="lbImg" src="" alt="" /></div>
 <div class="toast" id="toast"></div>
 

@@ -377,1175 +377,1087 @@
   "campaigns": [
     {
       "id": "bg3",
-      "title": "战役一：《博德之门 3》地精营地伏击战",
-      "subtitle": "从「一发油腻术 + 火球术」吃透 18 个四级核心动作与叙事高频词",
-      "heroImg": "./assets/scene_bg3_grease.jpg",
-      "badge": "BG3 战术情景 · 18词",
-      "eliraIntro": "队长！前方地精营地石院里挤满巡逻队。按我们的老套路：先占先攻、铺一滩油腻术让他们滑倒跳过回合，再一发火球引燃全场——每一步战术指令都藏着四级必考词，选对了算检定大成功！",
-      "words": [
+      "title": "未知冒险一：《博德之门 3》星界棱镜与下城区暗影调查",
+      "subtitle": "全 6 幕采用 Steam 官方 1080p 实机原图 · 拒绝炒冷饭，每幕自带真正分支抉择与四级硬核词",
+      "heroImg": "./assets/official/bg3_shot_3.jpg",
+      "badge": "BG3 未知地城 · 6幕官方原图",
+      "sylviIntro": "队长大人……前面就是幽暗峭壁和博德之门下城区了。这次可不是演习，每一幕都有两个完全不同的冒险分支——你选潜入还是正面交涉，我都会紧紧跟在你身后（才、才不是怕跟丢你呢）。",
+      "chapters": [
         {
-          "id": "bg1",
-          "word": "grease",
-          "ipa": "/ɡriːs/",
-          "pos": "n./v.",
-          "cn": "油脂；涂油脂（油腻术）",
-          "game": "【油腻术 Grease】一环控场神技！往地面泼一层粘滑黑油，敌人走进来敏捷豁免失败直接滑倒跳过回合，而且遇到火星瞬间全场爆燃！",
-          "cet4": "四级阅读/生活场景考「油脂、润滑脂、去油污（greasy 油腻的）」。",
-          "en": "Cast grease across the stone gate so the goblins slip and lose their turn.",
-          "zh": "往石门地面施放油腻术，让地精们滑倒并跳过回合。",
-          "q": "战斗回合 1：你想让冲过来的地精脚底打滑、顺便为后续火球铺路，该释放哪个词对应的法术？",
-          "opts": [
-            "grease（油腻术/油脂）",
-            "sanctuary（庇护术）",
-            "reputation（声望）",
-            "expedition（远征）"
+          "id": "bg_c1",
+          "sceneImg": "./assets/official/bg3_shot_3.jpg",
+          "imgSource": "Steam 官方实机截图 (AppID 1086940 · Shot 3)",
+          "title": "序幕 · 峭壁远眺与未知远征",
+          "story": "四人小队站上剑湾断崖，远处云雾里隐约露出被诅咒的古堡尖塔。你们必须决定补给路线：沿着险峻山脊强行军（节省两天），还是先绕路探查废弃哨塔寻找地图？",
+          "branchQ": "【未知分支抉择】面对峭壁前的岔路，队长下达哪条指令？",
+          "branches": [
+            {
+              "label": "A. Embark along the ridge（沿山脊立刻启程强行军）",
+              "result": "你们抢占了先机！在岩缝里顺手发现了一卷残缺侦察记录，解锁了前方伏击点坐标。",
+              "xp": 12
+            },
+            {
+              "label": "B. Investigate the ruined watchtower（先搜查废弃哨塔）",
+              "result": "明智的谨慎！你在石桌下找到了一瓶隐身药水与完整的城防换班表。",
+              "xp": 12
+            }
           ],
-          "ans": 0,
-          "why": "grease = 油脂/油腻术！记住「黑亮滑溜的油面 → 滑倒 → 可燃」，一辈子不会忘。",
-          "wHash": "215234b13a658989b52b",
-          "sHash": "a8e896e24ecc59d3e36d"
+          "words": [
+            {
+              "id": "nbg1",
+              "word": "embark",
+              "ipa": "/ɪmˈbɑːrk/",
+              "pos": "v.",
+              "cn": "启程；着手开展（新事业/远征）",
+              "anchor": "小队踏出峭壁第一步：embark on an unknown expedition（开启未知远征）。",
+              "cet4": "四级阅读/新闻高频：embark on a new career / journey / project（开启新征程/新项目）。",
+              "en": "The four companions embark on an uncertain expedition beyond the mist-covered ridge.",
+              "zh": "四位同伴迈向迷雾笼罩的山脊之外，开启了一场充满未知的远征。",
+              "q": "四级阅读中「She decided to embark on a completely different career」意为？",
+              "opts": [
+                "开启/着手一段全新的职业生涯",
+                "提前结束职业生涯",
+                "暂停手头所有工作",
+                "公开批评原行业"
+              ],
+              "ans": 0,
+              "why": "em(进入)+bark(帆船)= 登船出航 → 启程、着手开展！",
+              "wHash": "f458a98aac2f5764ddef",
+              "sHash": "5f5a98d9fd918ce63e4a"
+            },
+            {
+              "id": "nbg2",
+              "word": "uncertain",
+              "ipa": "/ʌnˈsɜːrtn/",
+              "pos": "adj.",
+              "cn": "未知的；不确定的",
+              "anchor": "前方迷雾里没有任何攻略剧透——每一步都面对 uncertain outcomes。",
+              "cet4": "四级高频同族词：uncertainty（不确定性，经济/心理阅读年年考）。",
+              "en": "Facing an uncertain path ahead, the captain checks every ally's supplies twice.",
+              "zh": "面对前方未知的道路，队长把每位队友的补给都仔细核对了两遍。",
+              "q": "四级社科文章高频词「economic uncertainty」意为？",
+              "opts": [
+                "经济不确定性",
+                "经济高速增长",
+                "经济完全停滞",
+                "经济补贴方案"
+              ],
+              "ans": 0,
+              "why": "un(不)+certain(确定) = 未知/不确定！",
+              "wHash": "a304cced57bc2abb281a",
+              "sHash": "ef6dd0d71080c65c70f1"
+            },
+            {
+              "id": "nbg3",
+              "word": "horizon",
+              "ipa": "/həˈraɪzn/",
+              "pos": "n.",
+              "cn": "地平线；眼界、视野",
+              "anchor": "站在峭壁望向云海尽头的地平线——也是四级写作金句 broaden one's horizons（拓宽视野）！",
+              "cet4": "四级写作与阅读必背：broaden one's horizons / on the horizon（即将来临）。",
+              "en": "Ancient towers rise dimly on the horizon as the squad prepares to descend.",
+              "zh": "小队准备下山时，古老的高塔在地平线上若隐若现。",
+              "q": "四级听力出现「Big changes are on the horizon」，意思是？",
+              "opts": [
+                "重大变革即将到来",
+                "变革已经遥遥无期",
+                "太阳刚刚落下地平线",
+                "天气预报显示有雾"
+              ],
+              "ans": 0,
+              "why": "已经出现在地平线上了（on the horizon）= 就在眼前、即将来临！",
+              "wHash": "dede989eb1199d7ea367",
+              "sHash": "e6a3876b123d1a50b9d9"
+            }
+          ]
         },
         {
-          "id": "bg2",
-          "word": "slip",
-          "ipa": "/slɪp/",
-          "pos": "v./n.",
-          "cn": "滑倒；溜走；失误",
-          "game": "地精一脚踩进你的油腻术区域，头顶跳出「豁免失败」，双脚一滑四仰八叉摔在地上！",
-          "cet4": "四级听力/阅读常考 slip on the ice（滑倒）、let an opportunity slip（错失良机）。",
-          "en": "Two armored goblins slip on the grease and drop their weapons.",
-          "zh": "两名披甲地精踩在油面上滑倒，兵器也甩飞了。",
-          "q": "敌人踩进油腻术范围后触发的动作 slip，在四级里最核心的本意是？",
-          "opts": [
-            "滑倒；悄然溜走",
-            "猛烈爆炸",
-            "签订条约",
-            "仔细评估"
+          "id": "bg_c2",
+          "sceneImg": "./assets/official/bg3_shot_4.jpg",
+          "imgSource": "Steam 官方实机截图 (AppID 1086940 · Shot 4 · 影心与星界棱镜)",
+          "title": "第一幕 · 营火微光下的神秘多面体",
+          "story": "夜色降临，火光映在同伴手中不断脉动的古老几何遗物上。她眼神闪烁、明显在隐瞒它的来历，而这东西似乎正挡住某种精神低语……",
+          "branchQ": "【未知分支抉择】发现同伴紧攥神秘遗物却欲言又止，你怎么做？",
+          "branches": [
+            {
+              "label": "A. Confront her directly（直接摊牌追问真相）",
+              "result": "气氛瞬间紧绷，但你凭直率压住了疑云——她低声承认自己奉命护送这件遗物，双方立下互不隐瞒的约定。",
+              "xp": 14
+            },
+            {
+              "label": "B. Respect her privacy and stand guard（暂不逼问，默默守夜）",
+              "result": "她愣了一下，眼神柔和下来。后半夜她主动坐到篝火旁，把遗物的防护秘密告诉了你。",
+              "xp": 14
+            }
           ],
-          "ans": 0,
-          "why": "slip = 滑倒/溜走。想象踩在 grease 上脚底一滑的画面！",
-          "wHash": "142c1be20d014db4daf8",
-          "sHash": "409618a60f6f54bd40cb"
+          "words": [
+            {
+              "id": "nbg4",
+              "word": "conceal",
+              "ipa": "/kənˈsiːl/",
+              "pos": "v.",
+              "cn": "隐瞒；隐藏（比 hide 更正式，四级高频！）",
+              "anchor": "火光下她把棱镜藏进斗篷阴影——conceal the truth（隐瞒真相）。",
+              "cet4": "四级阅读高频反义对：conceal（隐藏/隐瞒）↔ reveal（揭示/暴露）。",
+              "en": "Flickering firelight could not conceal the strange glow pulsing inside the artifact.",
+              "zh": "摇曳的火光掩盖不住那件遗物内部不断脉动的奇异光芒。",
+              "q": "四级阅读中与 reveal（揭示）正好意思相反的高频动词是？",
+              "opts": [
+                "conceal（隐藏/隐瞒）",
+                "confirm（确认）",
+                "display（展示）",
+                "announce（宣布）"
+              ],
+              "ans": 0,
+              "why": "con(完全)+ceal(盖住，同 ceiling 天花板)= 盖得严严实实 → 隐瞒/隐藏！",
+              "wHash": "61aa537a80d0c82ff6f6",
+              "sHash": "f375021f4e0c53f9d490"
+            },
+            {
+              "id": "nbg5",
+              "word": "confront",
+              "ipa": "/kənˈfrʌnt/",
+              "pos": "v.",
+              "cn": "直面；当面对质；对抗",
+              "anchor": "面对隐瞒或强敌不躲闪、迎面顶上去：confront the challenge / confront her。",
+              "cet4": "四级高频：be confronted with difficulties（面临困难）、confront a crisis。",
+              "en": "Sometimes a leader must calmly confront hidden tension before it splits the squad.",
+              "zh": "有时队长必须冷静地直面暗藏的隔阂，避免它撕裂整个小队。",
+              "q": "四级写作常用被动句「Young graduates are often confronted with fierce competition」意为？",
+              "opts": [
+                "年轻毕业生常面临激烈竞争",
+                "年轻毕业生主动放弃了竞争",
+                "年轻毕业生轻松赢得竞争",
+                "年轻毕业生很少遇到竞争"
+              ],
+              "ans": 0,
+              "why": "con(共同)+front(正面/额头)= 面对面顶上去 → 直面/对质！",
+              "wHash": "b50d1699947020606f44",
+              "sHash": "e1b7c3a8b65beb9c906b"
+            },
+            {
+              "id": "nbg6",
+              "word": "suspicious",
+              "ipa": "/səˈspɪʃəs/",
+              "pos": "adj.",
+              "cn": "可疑的；多疑起疑心的",
+              "anchor": "遗物在半夜突然低语，营地里每个人都投来 suspicious glances（怀疑的目光）。",
+              "cet4": "四级新闻/听力常客：suspicious activity / package（可疑活动/包裹）、suspect（怀疑/嫌疑人）。",
+              "en": "Her sudden silence made the rest of the party deeply suspicious of the relic.",
+              "zh": "她突如其来的沉默让小队其余人对这件遗物产生了深深怀疑。",
+              "q": "机场新闻听力「Security officers noticed a suspicious bag」意为？",
+              "opts": [
+                "安保人员注意到一个可疑行李包",
+                "安保人员找到旅客遗失的贵重包",
+                "安保人员推出了新安检政策",
+                "安保人员开放了快速通道"
+              ],
+              "ans": 0,
+              "why": "sus(在下面)+spic(看)= 偷偷从底下斜眼打量 → 起疑/可疑！",
+              "wHash": "653534d9f70ef8e6bf51",
+              "sHash": "30db625a491d623cc49e"
+            }
+          ]
         },
         {
-          "id": "bg3",
-          "word": "prone",
-          "ipa": "/proʊn/",
-          "pos": "adj.",
-          "cn": "伏地倒下的；易于……的",
-          "game": "BG3 里的「伏地 Prone」状态：倒在地上不仅直接跳过本回合行动，近战打他还有天然优势！",
-          "cet4": "四级阅读超高频词组 be prone to sth（易于遭受……的，如 be prone to errors / stress）！",
-          "en": "Once knocked prone, the enemy is prone to critical melee hits.",
-          "zh": "一旦被打入伏地状态，敌人就极易遭受近战重击。",
-          "q": "四级阅读里出现「People who lack sleep are prone to mistakes」，结合 BG3 伏地易被打的状态，prone to 意为？",
-          "opts": [
-            "易于……的；倾向于遭受……的",
-            "坚决反对的",
-            "完全免疫的",
-            "擅长修复的"
+          "id": "bg_c3",
+          "sceneImg": "./assets/official/bg3_shot_5.jpg",
+          "imgSource": "Steam 官方实机截图 (AppID 1086940 · Shot 5 · 幽暗地域牛头人突袭)",
+          "title": "第二幕 · 幽暗地域巨型牛头人遭遇战",
+          "story": "刚踏出蘑菇林，地面剧烈震颤——一头比城门还高的狂暴牛头人怒吼着踏碎石柱冲锋而来！它力量恐怖但转身笨重，你手中翠绿奥术能量正在汇聚……",
+          "branchQ": "【未知分支抉择】巨型牛头人直线冲锋，你的应对战术？",
+          "branches": [
+            {
+              "label": "A. Lure it into the unstable pillars（引诱它撞碎立柱自我瘫痪）",
+              "result": "轰隆巨响！牛头人撞塌钟乳石陷入眩晕，你零伤通关还捡到一枚精金碎片！",
+              "xp": 15
+            },
+            {
+              "label": "B. Cast Hold Monster to paralyze it（直接施法麻痹强杀）",
+              "result": "绿色法阵精准锁死巨兽双足！小队一回合集火秒杀，干净利落！",
+              "xp": 15
+            }
           ],
-          "ans": 0,
-          "why": "趴在地上（prone）= 毫无防备、容易中招 → 引申为 be prone to（容易发生不好之事）！",
-          "wHash": "222ff7555dc44935778c",
-          "sHash": "720d968a957e70430014"
+          "words": [
+            {
+              "id": "nbg7",
+              "word": "paralyze",
+              "ipa": "/ˈpærəlaɪz/",
+              "pos": "v.",
+              "cn": "使瘫痪；使呆若木鸡无法动弹",
+              "anchor": "定身术精准命中狂暴牛头人，它高举巨斧僵在半空（paralyze）！",
+              "cet4": "四级灾难新闻神词：A blizzard paralyzed the city's transport system（暴雪使城市交通瘫痪）。",
+              "en": "One arcane bolt can paralyze the charging giant before its axe hits the ground.",
+              "zh": "一道奥术雷光就能在巨斧落地前让冲锋的巨兽彻底瘫痪定身。",
+              "q": "四级新闻「The cyberattack paralyzed hospital networks for hours」意为？",
+              "opts": [
+                "网络攻击使医院网络瘫痪数小时",
+                "网络攻击被医院防火墙成功拦截",
+                "医院升级了全新网络系统",
+                "医院公布了年度诊疗数据"
+              ],
+              "ans": 0,
+              "why": "游戏里的麻痹定身术 → 现实里交通/网络完全动弹不得的「瘫痪」！",
+              "wHash": "8aea4ca90ec9032a34a8",
+              "sHash": "e77dcdd40b1f7ff0e933"
+            },
+            {
+              "id": "nbg8",
+              "word": "retaliate",
+              "ipa": "/rɪˈtælieɪt/",
+              "pos": "v.",
+              "cn": "反击；报复",
+              "anchor": "刚擦伤牛头人皮毛，它红眼暴怒准备凶猛反击（retaliate）！",
+              "cet4": "四级新闻/国际政治阅读高频：retaliate against tariffs / attacks（对关税/袭击采取报复反击）。",
+              "en": "If your opening strike misses, the wounded beast will retaliate with double fury.",
+              "zh": "如果先手一击落空，受伤的巨兽将以双倍怒火展开反击。",
+              "q": "贸易新闻里「threatened to retaliate with higher tariffs」意为？",
+              "opts": [
+                "威胁以更高关税进行反制报复",
+                "提议双方共同降低关税",
+                "宣布延长免税过渡期",
+                "取消了原定贸易会谈"
+              ],
+              "ans": 0,
+              "why": "re(回敬)+tali(同等代价)= 以牙还牙 → 反击/报复！",
+              "wHash": "72a1b186d370f4c026a6",
+              "sHash": "5e162bc1d12bda41565a"
+            },
+            {
+              "id": "nbg9",
+              "word": "vulnerable",
+              "ipa": "/ˈvʌlnərəbl/",
+              "pos": "adj.",
+              "cn": "脆弱的；有破绽易受打击的",
+              "anchor": "牛头人撞晕在石柱下，护甲裂开——此刻它完全暴露在破绽中（vulnerable）！",
+              "cet4": "四级全科第一梯队高频词：vulnerable to stress / diseases / scams。",
+              "en": "Stunned beneath the fallen stones, the giant's flank is completely vulnerable.",
+              "zh": "在塌落的巨石下陷入眩晕，巨兽的侧翼此刻毫无防备、破绽百出。",
+              "q": "四级听力「children are vulnerable to misleading online ads」意为？",
+              "opts": [
+                "儿童很容易受到误导性网络广告的影响",
+                "儿童对网络广告完全不感兴趣",
+                "网络广告禁止面向儿童投放",
+                "儿童更擅长识别虚假广告"
+              ],
+              "ans": 0,
+              "why": "露出弱点一打就掉大血 = vulnerable！",
+              "wHash": "df9233330079bd0c65e0",
+              "sHash": "65b0e25570efb8b95743"
+            }
+          ]
         },
         {
-          "id": "bg4",
-          "word": "ignite",
-          "ipa": "/ɪɡˈnaɪt/",
-          "pos": "v.",
-          "cn": "点燃；引燃；激起",
-          "game": "敌人全在油面伏地动弹不得——你嘴角一笑，甩出一发火球术直接「点燃 ignite」整片油池！",
-          "cet4": "四级新闻/科普高频：ignite a fire（起火）、ignite a heated debate（激起激烈争论）。",
-          "en": "One well-placed fireball will ignite the entire grease pool in seconds.",
-          "zh": "一发落点精准的火球术将在数秒内引燃整片油池。",
-          "q": "你对倒在油面上的敌人甩出火球，触发连锁火焰效果的动词是？",
-          "opts": [
-            "ignite（点燃/引燃）",
-            "retain（保留）",
-            "negotiate（谈判）",
-            "evade（规避）"
+          "id": "bg_c4",
+          "sceneImg": "./assets/official/bg3_shot_1.jpg",
+          "imgSource": "Steam 官方实机截图 (AppID 1086940 · Shot 1 · 博德之门下城区屋檐俯瞰)",
+          "title": "第三幕 · 博德之门城垣潜入与黑市情报",
+          "story": "历经苦战终于抵达宏伟的博德之门！城门戒备森严，你站在红瓦屋檐上俯瞰熙攘广场与钢铁卫士巡逻路线，必须拿到地下密会的通行凭证……",
+          "branchQ": "【未知分支抉择】城门被钢铁卫士封锁，如何进入下城区密室？",
+          "branches": [
+            {
+              "label": "A. Infiltrate via rooftops in disguise（伪装走屋檐潜入）",
+              "result": "你如夜枭般掠过红瓦飞檐，从阁楼天窗无声落入档案室，白嫖了整箱绝密信件！",
+              "xp": 15
+            },
+            {
+              "label": "B. Negotiate a pass with the guild（用声望与商会谈判换通行证）",
+              "result": "商会首领认出了你们拯救难民的声望，不仅签发正式通行令，还附赠了一笔悬赏金！",
+              "xp": 15
+            }
           ],
-          "ans": 0,
-          "why": "ignite（ign- = 火，同 igneous 火成岩）= 点燃，也能引申为“点燃辩论/热情”。",
-          "wHash": "c13df60901b6c6f61193",
-          "sHash": "6b9bd6a797a8b7b536c3"
-        },
-        {
-          "id": "bg5",
-          "word": "ambush",
-          "ipa": "/ˈæmbʊʃ/",
-          "pos": "n./v.",
-          "cn": "伏击；埋伏",
-          "game": "潜行上高台蹲在阴影里，等巡逻队走近开战触发「受惊 Surprised」，这就是完美 ambush！",
-          "cet4": "四级新闻与故事阅读常见，指突袭、埋伏。",
-          "en": "Our squad set up an ambush on the high ground before the patrol arrived.",
-          "zh": "我们小队在巡逻队抵达前，抢先在高地设下了伏击。",
-          "q": "全队潜行抢占高台打敌人一个措手不及，对应的战术词是？",
-          "opts": [
-            "ambush（伏击）",
-            "altitude（海拔）",
-            "budget（预算）",
-            "subsidy（补贴）"
-          ],
-          "ans": 0,
-          "why": "am(在……里) + bush(灌木丛) = 躲在灌木丛里埋伏！画面感拉满！",
-          "wHash": "2ece8094eff60b34a6ee",
-          "sHash": "ac4c201893bc77166e32"
-        },
-        {
-          "id": "bg6",
-          "word": "initiative",
-          "ipa": "/ɪˈnɪʃətɪv/",
-          "pos": "n.",
-          "cn": "先攻；主动权；新倡议",
-          "game": "开战头顶骰子一滚：高敏捷游侠抢到最高「先攻 Initiative」，全队先手清场不给对面出手！",
-          "cet4": "四级高频神词！take the initiative（掌握主动权）、a green initiative（环保倡议）。",
-          "en": "Rolling high initiative lets our captain strike before the enemy can react.",
-          "zh": "掷出高先攻值让我们的队长能在敌人反应前率先出击。",
-          "q": "四级新闻「The city launched a new initiative to cut waste」里的 initiative 引申义是？",
-          "opts": [
-            "新倡议；主动行动方案",
-            "失败撤退",
-            "临时障碍",
-            "财务亏损"
-          ],
-          "ans": 0,
-          "why": "先出手（先攻）→ 主动权 → 率先发起的倡议/计划！",
-          "wHash": "a19c2087c025c2e8c507",
-          "sHash": "e2c887b5c3eb19026c35"
-        },
-        {
-          "id": "bg7",
-          "word": "devastate",
-          "ipa": "/ˈdevəsteɪt/",
-          "pos": "v.",
-          "cn": "彻底摧毁；使震惊崩溃",
-          "game": "油腻术+火球术+炸药桶三连爆，整座地精防线被彻底轰平（devastate）！",
-          "cet4": "四级灾害新闻第一高频动词：Severe storms devastated coastal towns（暴雨摧毁沿海城镇）。",
-          "en": "The chain explosion devastated the wooden barricades in a single round.",
-          "zh": "连锁爆炸在一个回合内就彻底摧毁了木质路障。",
-          "q": "四级听力新闻提到一场飓风 devastated the region，意思是？",
-          "opts": [
-            "彻底摧毁了该地区",
-            "短暂路过了该地区",
-            "改善了当地交通",
-            "资助了当地重建"
-          ],
-          "ans": 0,
-          "why": "de(彻底) + vast(空旷荒芜) = 炸成一片荒芜 → 彻底摧毁！",
-          "wHash": "33a4584037832d2bf071",
-          "sHash": "eb025f27f0253b361fb0"
-        },
-        {
-          "id": "bg8",
-          "word": "concentration",
-          "ipa": "/ˌkɑːnsnˈtreɪʃn/",
-          "pos": "n.",
-          "cn": "专注；集中；浓度",
-          "game": "BG3 法师最怕的事：正维持加速术「专注 Concentration」，挨了一箭体质检定没过，全队直接昏睡跳过回合！",
-          "cet4": "四级阅读+化学双料核心词：注意力集中 / 溶液浓度。",
-          "en": "Protect the mage so an arrow does not break her concentration.",
-          "zh": "保护好法师，别让流箭打断她的法术专注。",
-          "q": "除了法术「专注」，concentration 在科普/化学阅读中还常考什么意思？",
-          "opts": [
-            "浓度；集中度",
-            "谈判；协商",
-            "海拔；高度",
-            "撤离；疏散"
-          ],
-          "ans": 0,
-          "why": "con(共同) + centr(中心) = 聚向中心 → 注意力集中 / 物质浓度！",
-          "wHash": "e835c686d87b007c15f7",
-          "sHash": "f83c502f2c8d87eecfee"
-        },
-        {
-          "id": "bg9",
-          "word": "sanctuary",
-          "ipa": "/ˈsæŋktʃueri/",
-          "pos": "n.",
-          "cn": "庇护所；保护区（庇护术）",
-          "game": "牧师给残血队友套一环「庇护术 Sanctuary」——敌人根本没法选中你攻击，稳稳保命！",
-          "cet4": "四级环保新闻高频：wildlife sanctuary（野生动物保护区 / 庇护所）。",
-          "en": "Elira casts sanctuary on the wounded scout to block incoming attacks.",
-          "zh": "艾莉娅给受伤的侦察兵套上庇护术，挡住了袭来的攻击。",
-          "q": "在四级环保听力里听到 bird sanctuary，指的是？",
-          "opts": [
-            "鸟类保护区/庇护所",
-            "鸟类捕猎场",
-            "鸟类展览馆",
-            "候鸟迁徙路线"
-          ],
-          "ans": 0,
-          "why": "庇护术让你不受伤害 → 保护动物不受伤害的地方就是 wildlife sanctuary！",
-          "wHash": "1b25caa9f769cfe04d23",
-          "sHash": "4c8610dfaeaae2fecd87"
-        },
-        {
-          "id": "bg10",
-          "word": "resistance",
-          "ipa": "/rɪˈzɪstəns/",
-          "pos": "n.",
-          "cn": "抗性；抵抗；阻力",
-          "game": "看敌人属性面板：Fire Resistance（火焰抗性）意味着火球伤害直接砍半，必须换冰霜或雷电！",
-          "cet4": "四级科普与医学高频：antibiotic resistance（抗生素耐药性）、resistance to change（对变革的抵触）。",
-          "en": "Check the boss for fire resistance before wasting your highest spell slot.",
-          "zh": "别浪费最高环位法术，先看一眼首领有没有火焰抗性。",
-          "q": "四级科技文章提到 resistance to new technology，意思是？",
-          "opts": [
-            "对新技术的抵触/抗拒",
-            "对新技术的狂热",
-            "新技术的研发成本",
-            "新技术的推广速度"
-          ],
-          "ans": 0,
-          "why": "抗性 = 顶住不让伤害进来 → 引申为抵抗、阻力、耐药性！",
-          "wHash": "2ff60ded8f83418f4380",
-          "sHash": "3a08c3f5e0f09eac1d97"
-        },
-        {
-          "id": "bg11",
-          "word": "constitution",
-          "ipa": "/ˌkɑːnstɪˈtjuːʃn/",
-          "pos": "n.",
-          "cn": "体质；宪法；构成",
-          "game": "创建角色加点：体质（Constitution）越高，血量越厚，维持法术专注的豁免检定也越稳！",
-          "cet4": "四级社科/历史高频考「宪法」，医学/科普考「体质、身体构造」。",
-          "en": "High constitution boosts maximum health and keeps spell concentration steady.",
-          "zh": "高体质能提升生命上限，并让法术专注更难被打断。",
-          "q": "Constitution 在 BG3 里是「体质」，在四级历史政治类阅读里最常考的意思是？",
-          "opts": [
-            "宪法；章程",
-            "补给品",
-            "建筑工地",
-            "消费习惯"
-          ],
-          "ans": 0,
-          "why": "身体最底层的构成 = 体质；国家最底层的构成 = 宪法！一词打通两义！",
-          "wHash": "6f55e0c63ad119b6a22a",
-          "sHash": "37479f93925e63b0226f"
-        },
-        {
-          "id": "bg12",
-          "word": "persuasion",
-          "ipa": "/pərˈsweɪʒn/",
-          "pos": "n.",
-          "cn": "说服；劝说（游说检定）",
-          "game": "高魅力队长不费一兵一卒，一个 20 点「游说 Persuasion」直接把 Boss 聊得自我破防！",
-          "cet4": "四级高频动词 persuade（说服）与形容词 persuasive（有说服力的）。",
-          "en": "With a lucky persuasion check, the captain talked the guards into opening the gate.",
-          "zh": "凭借一次漂亮的游说检定，队长说服守卫直接打开了大门。",
-          "q": "不靠硬打、靠嘴把守卫说服开门对应的检定属性是？",
-          "opts": [
-            "persuasion（游说/说服）",
-            "turbulence（湍流）",
-            "exhaustion（力竭）",
-            "altitude（高度）"
-          ],
-          "ans": 0,
-          "why": "persuade → persuasion，记住高魅力嘴炮过关的爽感！",
-          "wHash": "6a2215dd27900a661e23",
-          "sHash": "1b80e4f1c832f42f6c47"
-        },
-        {
-          "id": "bg13",
-          "word": "deception",
-          "ipa": "/dɪˈsepʃn/",
-          "pos": "n.",
-          "cn": "欺骗；诡计（欺瞒检定）",
-          "game": "假装自己是至上真神使者混进月出之塔，全靠「欺瞒 Deception」检定睁眼说瞎话！",
-          "cet4": "四级阅读高频：deceive（欺骗）、deceptive（具有欺骗性的，如广告/AI 虚假信息）。",
-          "en": "Deception lets you bluff past enemy checkpoints without drawing a blade.",
-          "zh": "欺瞒检定能让你不动刀兵就糊弄过敌人的哨卡。",
-          "q": "四级阅读出现 deceptive online reviews，意思是？",
-          "opts": [
-            "具有欺骗性的虚假网评",
-            "详尽客观的网评",
-            "过时的旧评论",
-            "免费的试用报告"
-          ],
-          "ans": 0,
-          "why": "deceive（欺骗）→ deception（欺瞒）→ deceptive（欺骗性的）。",
-          "wHash": "bff7d354e6cd0b716bd6",
-          "sHash": "299ec550d079ac226d90"
-        },
-        {
-          "id": "bg14",
-          "word": "expedition",
-          "ipa": "/ˌekspəˈdɪʃn/",
-          "pos": "n.",
-          "cn": "远征；探险队；考察",
-          "game": "带满补给从翠绿林地出发，深入幽暗地域展开一场史诗「远征 Expedition」！",
-          "cet4": "四级科普与新闻高频：scientific expedition（科学考察队）、Arctic expedition（北极探险）。",
-          "en": "Every long expedition into the Underdark requires careful planning and supplies.",
-          "zh": "每一次深入幽暗地域的漫长远征都需要周密的规划与补给。",
-          "q": "四级新闻听力里「a marine research expedition」指的是？",
-          "opts": [
-            "海洋科考远征队",
-            "海洋渔业禁令",
-            "海运港口罢工",
-            "海底电缆故障"
-          ],
-          "ans": 0,
-          "why": "ex(向外) + ped(脚) = 迈开脚步往外走 → 远征/科考探险！",
-          "wHash": "1181609473281a0697d8",
-          "sHash": "508ce61a1cf594097ff1"
-        },
-        {
-          "id": "bg15",
-          "word": "reputation",
-          "ipa": "/ˌrepjuˈteɪʃn/",
-          "pos": "n.",
-          "cn": "声望；名声",
-          "game": "救下提夫林难民后，你在博德之门的「声望 Reputation」飙升，商人直接给你打折！",
-          "cet4": "四级阅读/写作高频：build a good reputation（建立良好声誉）、damage one's reputation。",
-          "en": "Saving the camp earned the squad an unmatched reputation across the coast.",
-          "zh": "营救营地让这支小队在整片海岸赢得了无与伦比的声望。",
-          "q": "四级商务阅读里「protect the brand's reputation」意为？",
-          "opts": [
-            "维护品牌声誉",
-            "缩减品牌库存",
-            "更改品牌标志",
-            "提高出厂定价"
-          ],
-          "ans": 0,
-          "why": "做完支线救人涨声望 = build reputation！",
-          "wHash": "f1e404e7216bd6c43cc9",
-          "sHash": "0cc3ee9078d462f837e8"
-        },
-        {
-          "id": "bg16",
-          "word": "negotiate",
-          "ipa": "/nɪˈɡoʊʃieɪt/",
-          "pos": "v.",
-          "cn": "谈判；协商；顺利通过",
-          "game": "在营地和魔鬼拉斐尔签契约前，先逐条「谈判 Negotiate」底线，绝不吃暗亏！",
-          "cet4": "四级职场与新闻超高频：negotiate a contract / salary / peace deal。",
-          "en": "Never sign a devil's contract before you negotiate every single term.",
-          "zh": "在逐条谈妥每个条件之前，绝不要签下魔鬼的契约。",
-          "q": "求职对话里「negotiate a higher starting salary」指的是？",
-          "opts": [
-            "协商争取更高的起薪",
-            "放弃入职机会",
-            "延后发薪日期",
-            "核对个人税率"
-          ],
-          "ans": 0,
-          "why": "跟 NPC 砍价谈条件 = negotiate！",
-          "wHash": "1b8d9ab8e0eb5a91659f",
-          "sHash": "a99aaeae8349fd8ec1fe"
-        },
-        {
-          "id": "bg17",
-          "word": "betray",
-          "ipa": "/bɪˈtreɪ/",
-          "pos": "v.",
-          "cn": "背叛；出卖；无意流露",
-          "game": "最扎心的 RPG 剧情转折：关键时刻盟友反水「背叛 Betray」小队，全员直接进战斗！",
-          "cet4": "四级故事阅读与心理类文章高频：betray trust（辜负信任）、his voice betrayed his fear（声音暴露了恐惧）。",
-          "en": "True squadmates watch each other's backs and never betray their captain.",
-          "zh": "真正的战友会守护彼此的后背，绝不背叛他们的队长。",
-          "q": "句子「His trembling hands betrayed his nervousness」中 betrayed 的高级考义是？",
-          "opts": [
-            "无意中暴露/流露出",
-            "彻底消除了",
-            "成功掩饰了",
-            "刻意夸大了"
-          ],
-          "ans": 0,
-          "why": "出卖自己藏着的情绪 = 不自觉流露出来！四级 600 分必会熟词僻义！",
-          "wHash": "afb094303f9c8f19dcb6",
-          "sHash": "586f996ee765aea055e5"
-        },
-        {
-          "id": "bg18",
-          "word": "rescue",
-          "ipa": "/ˈreskjuː/",
-          "pos": "v./n.",
-          "cn": "营救；救援",
-          "game": "清完石院地精，打开牢门成功「营救 Rescue」被俘的德鲁伊哈尔辛，任务完美交差！",
-          "cet4": "四级新闻听力第一梯队词：rescue stranded hikers / rescue operations（救援行动）。",
-          "en": "After clearing the courtyard, the party rushed inside to rescue the prisoners.",
-          "zh": "清空庭院后，小队立刻冲入室内营救被俘人员。",
-          "q": "四级新闻里「Volunteers rescued dozens of stranded residents」意为？",
-          "opts": [
-            "志愿者营救了数十名被困居民",
-            "志愿者采访了数十名居民",
-            "志愿者统计了受灾房屋",
-            "志愿者发放了天气预警"
-          ],
-          "ans": 0,
-          "why": "地精营地救哈尔辛 = rescue！新闻灾难救援次次必考！",
-          "wHash": "71b36fd31896c2355e19",
-          "sHash": "5d9a31a39352b0d8d004"
+          "words": [
+            {
+              "id": "nbg10",
+              "word": "infiltrate",
+              "ipa": "/ˈɪnfɪltreɪt/",
+              "pos": "v.",
+              "cn": "潜入；渗透进入",
+              "anchor": "踩着博德之门红瓦屋顶绕过卫兵防线——infiltrate the fortress（潜入要塞）。",
+              "cet4": "四级科技/安全阅读常见：hackers infiltrate corporate databases（黑客渗透公司数据库）。",
+              "en": "From the sunlit rooftops, the scout spots a narrow gap to infiltrate the gated market.",
+              "zh": "从洒满阳光的屋檐上，侦察兵发现了一道可以潜入封锁集市的窄缝。",
+              "q": "安全科普中「malware can infiltrate your phone via fake links」意为？",
+              "opts": [
+                "恶意软件可通过假链接潜入渗透你的手机",
+                "手机自带软件会自动修复链接",
+                "假链接会直接关闭手机电源",
+                "恶意软件只影响桌面电脑"
+              ],
+              "ans": 0,
+              "why": "in(进入)+filtr(过滤渗透，同 filter 滤镜)= 像液体一样渗进去 → 潜入/渗透！",
+              "wHash": "b21cbc51e98c752e1d70",
+              "sHash": "2c69cec5e7acf5f58ac1"
+            },
+            {
+              "id": "nbg11",
+              "word": "disguise",
+              "ipa": "/dɪsˈɡaɪz/",
+              "pos": "n./v.",
+              "cn": "伪装；假扮；掩饰",
+              "anchor": "换上巡逻卫兵斗篷大摇大摆过岗哨——in disguise（伪装之下），四级习语 a blessing in disguise（塞翁失马）！",
+              "cet4": "四级阅读/听力超高频习语：a blessing in disguise（因祸得福 / 伪装起来的福气）！",
+              "en": "A clever disguise lets the captain walk past the city watch without raising alarm.",
+              "zh": "一套巧妙的伪装让队长得以大摇大摆穿过城卫军而不触发警报。",
+              "q": "四级阅读高频习语「Losing that job turned out to be a blessing in disguise」意为？",
+              "opts": [
+                "丢掉那份工作结果竟是因祸得福",
+                "丢掉工作让他彻底陷入伪装",
+                "那份工作本身就是个骗局",
+                "他假装自己从未失去工作"
+              ],
+              "ans": 0,
+              "why": "穿着伪装（disguise）的好运（blessing）= 表面看是坏事，实际因祸得福！",
+              "wHash": "326ff6f100c09d89d363",
+              "sHash": "dbb5f30eaf1e377835f7"
+            },
+            {
+              "id": "nbg12",
+              "word": "verdict",
+              "ipa": "/ˈvɜːrdɪkt/",
+              "pos": "n.",
+              "cn": "裁决；定论；最终评判",
+              "anchor": "掀翻黑幕递上证据，全城议会敲下最终「裁决 Verdict」——这章冒险大获全胜！",
+              "cet4": "四级新闻与学术高频：reach a verdict（达成裁决）、the final verdict on AI（最终定论）。",
+              "en": "Once the stolen ledger reached the council, the final verdict turned in the squad's favor.",
+              "zh": "被盗账本一送到议会手中，最终裁决立刻倒向了小队这边。",
+              "q": "四级评测文章标题「The Verdict on Smart Sleep Trackers」中 verdict 意为？",
+              "opts": [
+                "最终评判/结论",
+                "出厂零售价",
+                "内部硬件清单",
+                "历史演变过程"
+              ],
+              "ans": 0,
+              "why": "ver(真实，同 verify)+dict(说)= 说出真相定论 → 裁决/最终结论！",
+              "wHash": "fd0c035d68c511485afc",
+              "sHash": "19c8ad4aa74927b9baf1"
+            }
+          ]
         }
       ]
     },
     {
       "id": "sts",
-      "title": "战役二：《杀戮尖塔 1 & 2》高塔爬升牌局",
-      "subtitle": "铁甲战士 × 静默猎手 × 2代新职业死灵绑定者/摄政王，打穿 18 个四级核心词",
-      "heroImg": "./assets/scene_sts_spire.jpg",
-      "badge": "尖塔 1&2 卡牌 · 18词",
-      "eliraIntro": "欢迎踏入高塔，队长！这里的每一张手牌、Debuff 和遗物都是纯正四级高频词：从 1 代经典的易伤/消耗/保留，到 2026 年 2 代新职业的 Stars（持久星辰）与 Doom（厄运斩杀），打赢牌局就等于背穿词库！",
-      "words": [
+      "title": "未知冒险二：《杀戮尖塔 1 & 2》高塔未知事件与新职业破局",
+      "subtitle": "全 4 幕采用 Steam 尖塔 1&2 官方实机原图（含 2 代涅奥赐福 / 死灵绑定者 / 共生体原图英文真字！）",
+      "heroImg": "./assets/official/sts2_shot_1.jpg",
+      "badge": "尖塔 1&2 · 4幕官方原图",
+      "sylviIntro": "队长大人快看这些画面里的真实英文！尖塔 2 里的每一条事件选项（Precise Scissors、Corrupted、Apparition、Revenge）全都是正经英语原句，你甚至可以直接鼠标左键框选下面任何词立刻查音标！",
+      "chapters": [
         {
-          "id": "st1",
-          "word": "vulnerable",
-          "ipa": "/ˈvʌlnərəbl/",
-          "pos": "adj.",
-          "cn": "易伤的；脆弱易受攻击的",
-          "game": "铁甲战士起手一发「痛击 Bash」挂 2 层「易伤 Vulnerable」——目标承受伤害直接 +50%，爽感爆棚！",
-          "cet4": "四级阅读+听力顶级核心词！vulnerable groups（弱势群体）、vulnerable to cyberattacks（易受网络攻击）。",
-          "en": "Apply vulnerable first so every following attack deals fifty percent more damage.",
-          "zh": "先挂上易伤状态，这样后续每次攻击都能多打 50% 伤害。",
-          "q": "四级新闻说「elderly people are especially vulnerable to extreme heat」，意思是？",
-          "opts": [
-            "老年人尤其容易受极端高温伤害",
-            "老年人对高温有很强耐受力",
-            "老年人更喜欢温暖气候",
-            "老年人很少在夏天出门"
+          "id": "sts_c1",
+          "sceneImg": "./assets/official/sts2_shot_5.jpg",
+          "imgSource": "Steam 官方实机截图 (Slay the Spire 2 · AppID 2868840 · Shot 5 · 涅奥赐福)",
+          "title": "第 1 层 · 涅奥的三重赐福抉择",
+          "story": "巨鲸涅奥从幽蓝深渊醒来，在界面上直接亮出三项纯英文祝福：Precise Scissors（移除 1 张牌）/ Arcane Scroll（获得随机稀有牌）/ Silver Crucible（前 3 张获得的牌直接升级）！",
+          "branchQ": "【真实开局抉择】面对尖塔 2 涅奥亮出的真实三选一，队长选哪项？",
+          "branches": [
+            {
+              "label": "A. Precise Scissors — Remove 1 card（精简废牌，追求稳定抽牌）",
+              "result": "稳健大师流！卡组厚度 -1，每回合抽到核心牌的概率飙升，连艾莉娅都夸你思路老辣！",
+              "xp": 12
+            },
+            {
+              "label": "B. Silver Crucible — First 3 cards are Upgraded（赌前期爆发滚雪球）",
+              "result": "高风险高回报！接下来的三张新牌直接冒绿光升级，第一层精英怪根本扛不住！",
+              "xp": 12
+            }
           ],
-          "ans": 0,
-          "why": "挂了易伤 = 一碰就掉大血 → 极易受伤害的/脆弱的！",
-          "wHash": "df9233330079bd0c65e0",
-          "sHash": "73353c9992423415043f"
+          "words": [
+            {
+              "id": "nst1",
+              "word": "obtain",
+              "ipa": "/əbˈteɪn/",
+              "pos": "v.",
+              "cn": "获得；取得（看图：Obtain a random Rare Card！）",
+              "anchor": "直接盯住上面尖塔 2 截图里的第二行原字：Obtain a random Rare Card！",
+              "cet4": "四级阅读/写作高频正式词（替代 get）：obtain permission / data / a degree。",
+              "en": "Choosing the Arcane Scroll lets you obtain a random rare card on Floor One.",
+              "zh": "选择奥术卷轴能让你在第一层就获得一张随机稀有卡牌。",
+              "q": "四级正式表达中，下列哪个词是 get（获得）的高分书面替换？",
+              "opts": [
+                "obtain",
+                "discard",
+                "abandon",
+                "postpone"
+              ],
+              "ans": 0,
+              "why": "ob(朝向)+tain(握住)= 伸手拿到手里 → 获得！截图里亲眼见过就忘不掉！",
+              "wHash": "7f33e74c467c36170679",
+              "sHash": "df4baf888b5e94980394"
+            },
+            {
+              "id": "nst2",
+              "word": "precise",
+              "ipa": "/prɪˈsaɪs/",
+              "pos": "adj.",
+              "cn": "精确的；精准的（看图：Precise Scissors！）",
+              "anchor": "截图第一行原字 Precise Scissors（精准剪刀）——一剪刀只裁废牌，分毫不差！",
+              "cet4": "四级高频：precise measurement（精确测量）、precisely（恰好、正是如此）。",
+              "en": "A precise cut removes dead weight from your deck without hurting early defense.",
+              "zh": "精准的一刀能裁掉卡组里的累赘，同时不损伤前期防御。",
+              "q": "四级听力中别人回你「Precisely!」，意思是？",
+              "opts": [
+                "一点没错！正是如此！",
+                "大概差不多吧",
+                "我完全反对",
+                "请再说一遍"
+              ],
+              "ans": 0,
+              "why": "pre(提前)+cise(切，同 scissors 剪刀)= 提前精准切好 → 精确的！",
+              "wHash": "98d9e5921dbd84338335",
+              "sHash": "b8215cbc416ab52c4a68"
+            },
+            {
+              "id": "nst3",
+              "word": "crucible",
+              "ipa": "/ˈkruːsəbl/",
+              "pos": "n.",
+              "cn": "坩埚；严峻考验（化学专业本命词 × 尖塔2遗物！）",
+              "anchor": "截图第三行 Silver Crucible（白银坩埚）！化学实验烧高温用坩埚，也是比喻「锤炼真金的严峻考验」！",
+              "cet4": "化学专业英语核心词 + 四级高阶阅读比喻义（the crucible of competition）。",
+              "en": "Silver Crucible heats raw cards into upgraded power right from the start.",
+              "zh": "白银坩埚能从开局就把朴素的新牌淬炼成升级强卡。",
+              "q": "Crucible 既是化学实验室的「坩埚」，在英文报刊中常引申为什么？",
+              "opts": [
+                "锤炼人的严峻考验",
+                "轻松的度假村",
+                "废弃的仓库",
+                "简单的说明书"
+              ],
+              "ans": 0,
+              "why": "尖塔 2 截图里亲自刷到化学本命词 Silver Crucible，双倍记忆锁定！",
+              "wHash": "b8664b2e419e847e9757",
+              "sHash": "d78e762a649a912b8716"
+            }
+          ]
         },
         {
-          "id": "st2",
-          "word": "frail",
-          "ipa": "/freɪl/",
-          "pos": "adj.",
-          "cn": "脆弱的；虚弱的（格挡-25%）",
-          "game": "被尖塔怪物挂上「脆弱 Frail」最难受：每张防御牌给的格挡直接缩水 25%，护甲纸糊一样！",
-          "cet4": "四级阅读常考 frail health（虚弱的健康）、frail structure（脆弱的结构）。",
-          "en": "When you are frail, basic defend cards provide twenty-five percent less block.",
-          "zh": "陷入脆弱状态时，基础防御牌提供的格挡会减少 25%。",
-          "q": "下列哪组词在四级阅读中都表示「脆弱的、易受损的」？",
-          "opts": [
-            "vulnerable & frail",
-            "persistent & immune",
-            "abundant & thriving",
-            "efficient & reliable"
+          "id": "sts_c2",
+          "sceneImg": "./assets/official/sts1_shot_4.jpg",
+          "imgSource": "Steam 官方实机截图 (Slay the Spire · AppID 646570 · Shot 4 · 幽灵议会事件)",
+          "title": "第 22 层 · 未知问号房：幽灵议会的血之交易",
+          "story": "浓黑烟雾从地缝喷涌而出，化作三张诡笑幽灵面孔：「想尝尝我们的力量吗？」——界面给出冷酷二选一：[Accept] 获得 5 张灵体（无敌 1 回合），代价是永久失去 50% 最大生命；[Refuse] 拒绝离开！",
+          "branchQ": "【经典赌命抉择】永久砍半最大血量换 5 张无敌灵体，你接还是拒？",
+          "branches": [
+            {
+              "label": "A. Accept — Lose 50% Max HP for 5 Apparitions（赌命接下，刀尖起舞！）",
+              "result": "心脏狂跳！血量瞬间砍半，但手握 5 回合几乎免伤的无敌窗口，Boss 狂暴回合被你零伤戏耍！",
+              "xp": 15
+            },
+            {
+              "label": "B. Refuse — Keep full Max HP and move on（保持血线稳健拒诱惑）",
+              "result": "你冷静关上黑雾大门，留着满额血上限稳扎稳打冲向高层！",
+              "xp": 12
+            }
           ],
-          "ans": 0,
-          "why": "尖塔两大红色 Debuff：易伤 vulnerable + 脆弱 frail，一箭双雕！",
-          "wHash": "4316a8619d88fe6d8fbd",
-          "sHash": "81f5df568fdb0b072834"
+          "words": [
+            {
+              "id": "nst4",
+              "word": "temptation",
+              "ipa": "/tempˈteɪʃn/",
+              "pos": "n.",
+              "cn": "诱惑；引诱",
+              "anchor": "5 张无敌灵体摆在眼前却要砍半血条——这就是最致命的 temptation！",
+              "cet4": "四级阅读/写作超高频：resist the temptation（抵制诱惑）、give in to temptation。",
+              "en": "Five turns of invincibility is a dangerous temptation when it costs half your life.",
+              "zh": "五回合近乎无敌是一场危险的诱惑，因为代价是半条命。",
+              "q": "四级作文高分表达「resist the temptation of short videos」意为？",
+              "opts": [
+                "抵制短视频的诱惑",
+                "制作高质量短视频",
+                "分析短视频算法",
+                "延长短视频时长"
+              ],
+              "ans": 0,
+              "why": "幽灵议会笑眯眯递来的血之交易 = temptation（诱惑）！",
+              "wHash": "747cc17b659b37993763",
+              "sHash": "0fde3ec4ed809262f894"
+            },
+            {
+              "id": "nst5",
+              "word": "refuse",
+              "ipa": "/rɪˈfjuːz/",
+              "pos": "v.",
+              "cn": "拒绝（截图第二行按钮：[Refuse]）",
+              "anchor": "看清截图右下角按钮 [Refuse]——注意它读作名词 /ˈrefjuːs/ 时还考「垃圾、废弃物」！",
+              "cet4": "四级一词多义陷阱：v. 拒绝（rɪˈfjuːz）；n. 废弃物/垃圾（ˈrefjuːs）。",
+              "en": "If your deck already blocks well, you can safely refuse the ghosts' risky bargain.",
+              "zh": "如果你的卡组格挡已经很稳，完全可以安全拒绝幽灵的危险交易。",
+              "q": "在环保类阅读里「household refuse collection」意为？",
+              "opts": [
+                "生活垃圾收集",
+                "家庭拒绝付费",
+                "社区问卷调查",
+                "旧家具义卖"
+              ],
+              "ans": 0,
+              "why": "动词是拒绝，名词是被人拒绝不要的东西 → 垃圾/废弃物！",
+              "wHash": "ff6091acb7be4890c7c7",
+              "sHash": "57b714af772af6cf9235"
+            },
+            {
+              "id": "nst6",
+              "word": "sacrifice",
+              "ipa": "/ˈsækrɪfaɪs/",
+              "pos": "v./n.",
+              "cn": "牺牲；付出代价换取",
+              "anchor": "砍掉 50% 血上限换取 5 张灵体——这就是高塔里最极致的 sacrifice！",
+              "cet4": "四级高频：sacrifice short-term comfort for long-term success。",
+              "en": "Great runs often hinge on knowing which resources to sacrifice and when to hold back.",
+              "zh": "伟大的通关往往取决于懂得何时该做出牺牲、何时该按兵不动。",
+              "q": "四级阅读中「hinge on」配「sacrifice」最贴合的意思是？",
+              "opts": [
+                "取决于是否懂得取舍牺牲",
+                "完全不计较任何代价",
+                "彻底放弃所有目标",
+                "把责任推给他人"
+              ],
+              "ans": 0,
+              "why": "以血换无敌 = sacrifice！",
+              "wHash": "a0832f2c9027bb9fe2fb",
+              "sHash": "d403e9c109f696f4090d"
+            }
+          ]
         },
         {
-          "id": "st3",
-          "word": "exhaust",
-          "ipa": "/ɪɡˈzɔːst/",
-          "pos": "v./n.",
-          "cn": "消耗（移出本场）；耗尽；使筋疲力尽",
-          "game": "铁甲战士腐蚀烧牌流核心：「消耗 Exhaust」直接把牌从本场战斗移出，越打牌库越精简！",
-          "cet4": "四级高频多义词：exhaust resources（耗尽资源）、be exhausted（筋疲力尽）、car exhaust（汽车尾气）。",
-          "en": "Smart Ironclad decks exhaust weak cards early to draw combos every turn.",
-          "zh": "聪明的铁甲卡组会尽早消耗废牌，从而每回合都抽到核心连招。",
-          "q": "除了「筋疲力尽」，exhaust 在四级环保阅读「vehicle exhaust」中意为？",
-          "opts": [
-            "汽车尾气（排出的废气）",
-            "汽车引擎",
-            "高速收费",
-            "续航里程"
+          "id": "sts_c3",
+          "sceneImg": "./assets/official/sts2_shot_3.jpg",
+          "imgSource": "Steam 官方实机截图 (Slay the Spire 2 · AppID 2868840 · Shot 3 · 新职业死灵绑定者)",
+          "title": "新篇 · 2 代死灵绑定者（The Necrobinder）与骸骨之手",
+          "story": "看这张尖塔 2 官方选人原图：紫色披风的死灵巫妖挥舞巨镰，简介写着：「A Spireborn lich who seeks revenge. Calls upon her trusty left hand, Osty, in combat.」",
+          "branchQ": "【2代新机制抉择】Boss 下回合砸 40 点重击，你如何调度骨手 Osty 与 Doom？",
+          "branches": [
+            {
+              "label": "A. Summon Osty to absorb the lethal blow（召唤骨手扛下致命一击）",
+              "result": "骨手猛然跃出替你吃满 40 伤，你本体滴血未掉，反手叠满厄运线！",
+              "xp": 14
+            },
+            {
+              "label": "B. Stack Doom past enemy HP for instant execution（直接叠穿厄运斩杀线）",
+              "result": "敌人回合结束瞬间 Doom 数值压过血条——紫色镰刀闪过，当场宣判终结！",
+              "xp": 14
+            }
           ],
-          "ans": 0,
-          "why": "ex(向外) + haust(抽干) = 抽空耗尽 / 排出去的尾气！",
-          "wHash": "ee770b50bd928de690ac",
-          "sHash": "b3db57e351521b469852"
+          "words": [
+            {
+              "id": "nst7",
+              "word": "revenge",
+              "ipa": "/rɪˈvendʒ/",
+              "pos": "n./v.",
+              "cn": "复仇；报复（看图简介原词：seeks revenge！）",
+              "anchor": "截图左侧英文简介第一句原词：seeks revenge（寻求复仇）！",
+              "cet4": "四级故事阅读常见：take revenge on sb / seek revenge。",
+              "en": "Driven by an ancient grudge, the Spireborn lich seeks revenge across every floor.",
+              "zh": "怀揣古老怨恨，这位生于高塔的巫妖在每一层都在寻求复仇。",
+              "q": "下列哪组词都与「报复/反击」强相关？",
+              "opts": [
+                "revenge & retaliate",
+                "obtain & retain",
+                "confirm & escort",
+                "sustain & promote"
+              ],
+              "ans": 0,
+              "why": "尖塔 2 巫妖简介 seeks revenge + BG3 遭遇战 retaliate，一次串记一对！",
+              "wHash": "5a79c6edae5c36787e08",
+              "sHash": "f87118d17bcc2c50e104"
+            },
+            {
+              "id": "nst8",
+              "word": "absorb",
+              "ipa": "/əbˈzɔːrb/",
+              "pos": "v.",
+              "cn": "吸收；承受（冲击/伤害）；全神贯注",
+              "anchor": "骨手 Osty 冲到身前「吸收 absorb」原本砸向你的致命攻击！",
+              "cet4": "四级科普+化学双料超高频：absorb heat/carbon（吸收热量/碳）、be absorbed in（全神贯注于）。",
+              "en": "Summoning Osty lets the skeletal hand absorb heavy damage meant for the hero.",
+              "zh": "召唤奥斯蒂能让骸骨巨手替英雄承受本该落到身上的重击伤害。",
+              "q": "四级阅读出现「She was completely absorbed in her experiment」，意为？",
+              "opts": [
+                "她完全全神贯注于实验之中",
+                "她在实验中把液体洒了出来",
+                "她对实验结果十分失望",
+                "她提前结束了实验课程"
+              ],
+              "ans": 0,
+              "why": "注意力像海绵一样被彻底吸进去了（be absorbed in）= 全神贯注！",
+              "wHash": "1d0efea07b3a7a0670ce",
+              "sHash": "25392cec7a49799f3931"
+            },
+            {
+              "id": "nst9",
+              "word": "doom",
+              "ipa": "/duːm/",
+              "pos": "n./v.",
+              "cn": "厄运；毁灭；注定失败",
+              "anchor": "尖塔 2 新词条 Doom：层数一超过血量，回合末无视护甲直接宣判毁灭！",
+              "cet4": "四级阅读高频短语：be doomed to fail（注定失败）。",
+              "en": "Without a clear plan, even the strongest starting deck is doomed to fail in Act Three.",
+              "zh": "没有清晰构筑思路的话，就算起手再强的卡组在第三幕也注定失败。",
+              "q": "新闻评论说「The rushed policy was doomed from the start」，意为？",
+              "opts": [
+                "这项仓促的政策从一开始就注定失败",
+                "这项政策从一开始就大获成功",
+                "这项政策将在明年正式推行",
+                "这项政策节省了大量预算"
+              ],
+              "ans": 0,
+              "why": "血条被 Doom 盖过去 = 注定完蛋！",
+              "wHash": "3b9fef0ea2bbf272b020",
+              "sHash": "4282673b26a6a9f44a85"
+            }
+          ]
         },
         {
-          "id": "st4",
-          "word": "retain",
-          "ipa": "/rɪˈteɪn/",
-          "pos": "v.",
-          "cn": "保留；留住；保持",
-          "game": "观者/静默神技「保留 Retain」：回合结束不用弃掉手牌，稳稳留在手里等下回合爆发！",
-          "cet4": "四级阅读+写作高频：retain talent（留住人才）、retain information（记住信息）。",
-          "en": "Retain your strongest block card until the boss shows a heavy attack intent.",
-          "zh": "把你最强的格挡牌保留在手里，直到首领亮出重击意图。",
-          "q": "职场阅读里「how companies retain young employees」意为？",
-          "opts": [
-            "公司如何留住年轻员工",
-            "公司如何裁减员工",
-            "公司如何招聘实习生",
-            "公司如何考核出勤"
+          "id": "sts_c4",
+          "sceneImg": "./assets/official/sts2_shot_6.jpg",
+          "imgSource": "Steam 官方实机截图 (Slay the Spire 2 · AppID 2868840 · Shot 6 · 共生体未知事件)",
+          "title": "深层异象 · 共生体（Symbiote）的未知异变",
+          "story": "看这张令人汗毛竖起的尖塔 2 官方原图：暗黑泥潭中睁开一只金色巨眼！文字写着：「Along your travels, you stumble upon a dark, amorphous polyp... Approach: Enchant an Attack with Corrupted / Kill with Fire: Choose a card to Transform」",
+          "branchQ": "【尖塔2真实事件二选一】面对散发不祥金光的共生体，队长怎么选？",
+          "branches": [
+            {
+              "label": "A. Approach — Enchant an Attack with Corrupted（靠近附魔，赌极限输出！）",
+              "result": "金色触须缠上你的攻击牌，威力暴涨，代价是每次打出都得小心翼翼控制节奏！",
+              "xp": 15
+            },
+            {
+              "label": "B. Kill with Fire — Transform a weak card（烈焰净化，转化一张废牌！）",
+              "result": "一团烈火烧尽异形，你的基础打击牌蜕变成了一张强力金卡！",
+              "xp": 15
+            }
           ],
-          "ans": 0,
-          "why": "回合结束留住手牌 = retain！留住人才/记忆同样是 retain！",
-          "wHash": "b8b58489f0fe313a9eb8",
-          "sHash": "59165e8203e3c993cf2e"
-        },
-        {
-          "id": "st5",
-          "word": "discard",
-          "ipa": "/dɪsˈkɑːrd/",
-          "pos": "v./n.",
-          "cn": "弃置；丢弃",
-          "game": "静默猎手弃牌流：疯狂抽牌再「弃置 Discard」触发杂技与策略，0 费永动机起飞！",
-          "cet4": "四级环保与生活高频：discarded plastic（被丢弃的塑料）、discard outdated habits（摒弃旧习惯）。",
-          "en": "The Silent can discard extra cards to trigger rapid draw and energy combos.",
-          "zh": "静默猎手可以通过弃置多余手牌来触发高速过牌与回能连招。",
-          "q": "四级环保文章提到「billions of discarded phones」，意为？",
-          "opts": [
-            "数十亿部被丢弃的旧手机",
-            "数十亿部最新款手机",
-            "可折叠屏幕手机",
-            "二手翻新手机"
-          ],
-          "ans": 0,
-          "why": "dis(移开) + card(纸牌) = 真的字面就是「把牌弃掉」！杀戮尖塔玩家天克此词！",
-          "wHash": "50a32ca01ae3049a8879",
-          "sHash": "209e6d789901a0f49c26"
-        },
-        {
-          "id": "st6",
-          "word": "relic",
-          "ipa": "/ˈrelɪk/",
-          "pos": "n.",
-          "cn": "遗物；历史遗迹",
-          "game": "打赢精英怪开宝箱掉金色「遗物 Relic」——整局被动增益直接起飞，谁见了不心动！",
-          "cet4": "四级文化与历史阅读常考 cultural relics（文物/历史遗迹）。",
-          "en": "Finding a synergy relic after an elite fight can transform the whole run.",
-          "zh": "精英战后拿到一件高度契合的遗物，能彻底盘活整局爬塔。",
-          "q": "四级翻译与文化阅读里「protect ancient cultural relics」意为？",
-          "opts": [
-            "保护古代文物/遗迹",
-            "修建现代博物馆",
-            "翻译古代诗歌",
-            "举办民俗展览"
-          ],
-          "ans": 0,
-          "why": "尖塔宝箱开遗物 = relic；文物古迹同样是 cultural relics！",
-          "wHash": "20b327a35742ff3effd8",
-          "sHash": "b3335c3759c03685cd56"
-        },
-        {
-          "id": "st7",
-          "word": "ascension",
-          "ipa": "/əˈsenʃn/",
-          "pos": "n.",
-          "cn": "进阶；上升；攀登",
-          "game": "从 A0 一路打穿「进阶 20（Ascension 20）」碎心——每一层进阶都是极限脑力攀登！",
-          "cet4": "动词 ascend（攀升、登高），反义 descend（下降），四级科普与叙事阅读常见。",
-          "en": "Climbing to Ascension Twenty demands strict deck discipline and enemy knowledge.",
-          "zh": "打上进阶 20 需要严密的构筑纪律和对怪物机制的透彻掌握。",
-          "q": "由 Ascension（上升/进阶）反推，动词 descend 的意思是？",
-          "opts": [
-            "下降；下行",
-            "加速；冲刺",
-            "分裂；瓦解",
-            "停滞；延迟"
-          ],
-          "ans": 0,
-          "why": "a(向上)+scend(爬)=上升；de(向下)+scend(爬)=下降！词根秒记一对！",
-          "wHash": "0a6796e92e6377cad90c",
-          "sHash": "c03b4fa20c90bfe042dd"
-        },
-        {
-          "id": "st8",
-          "word": "intent",
-          "ipa": "/ɪnˈtent/",
-          "pos": "n./adj.",
-          "cn": "意图；目的；专注的",
-          "game": "杀戮尖塔最天才的设计：怪物头顶直接亮出下一回合「意图 Intent」（攻击/格挡/上Debuff），让你靠算计取胜！",
-          "cet4": "四级高频同族词：intention（意图）、intend to do（打算做）、intentional（故意的）。",
-          "en": "Always read the enemy's intent icon before spending your last point of energy.",
-          "zh": "花光最后一点能量前，务必先看清敌人头顶的意图图标。",
-          "q": "看穿怪物意图叫 read its intent；那么四级里的 intentional mistake 指的是？",
-          "opts": [
-            "故意的失误",
-            "无心的笔误",
-            "轻微的误差",
-            "罕见的故障"
-          ],
-          "ans": 0,
-          "why": "心怀意图去做的 = intentional（故意的）！",
-          "wHash": "4f069577ff81974e8748",
-          "sHash": "f244d2c35d9dfac69bfe"
-        },
-        {
-          "id": "st9",
-          "word": "catalyst",
-          "ipa": "/ˈkætəlɪst/",
-          "pos": "n.",
-          "cn": "催化剂；促成变革的关键因素",
-          "game": "静默猎手毒流核弹牌「催化剂 Catalyst+」：目标中毒层数直接翻 3 倍，一回合秒杀 Boss！",
-          "cet4": "化学专业本命词 + 四级高分阅读/写作神词：a catalyst for innovation（创新的催化剂）！",
-          "en": "One upgraded Catalyst triples the enemy's poison and ends the boss fight instantly.",
-          "zh": "一张升级版催化剂能把敌人毒层直接翻三倍，瞬间终结首领战。",
-          "q": "四级社科文章说「The policy acted as a catalyst for green energy」，意思是？",
-          "opts": [
-            "该政策成为推动绿色能源的催化剂",
-            "该政策叫停了绿色能源补贴",
-            "该政策引发了能源短缺",
-            "该政策测量了碳排放量"
-          ],
-          "ans": 0,
-          "why": "毒层翻三倍的催化剂 → 现实中让一件事爆发加速的「催化剂」！",
-          "wHash": "bbe1096180a57b859e04",
-          "sHash": "72ace2e8f467b555d381"
-        },
-        {
-          "id": "st10",
-          "word": "summon",
-          "ipa": "/ˈsʌmən/",
-          "pos": "v.",
-          "cn": "召唤；传唤；鼓起（勇气）",
-          "game": "【尖塔 2 新职业·死灵绑定者 Necrobinder】核心机制「召唤 Summon」：唤出独立血条的骸骨巨手 Osty 替你扛伤害！",
-          "cet4": "四级新闻/阅读高频：summon a meeting（召集会议）、summon the courage（鼓起勇气）。",
-          "en": "The Necrobinder can summon Osty to absorb lethal hits meant for the player.",
-          "zh": "死灵绑定者可以召唤奥斯蒂，替主角吸收致命伤害。",
-          "q": "句子「She summoned the courage to speak in public」中 summoned 意为？",
-          "opts": [
-            "鼓起（勇气）；唤出",
-            "放弃了",
-            "低估了",
-            "忘记了"
-          ],
-          "ans": 0,
-          "why": "把骨手叫出来 = 召唤；把心底勇气叫出来 = 鼓起勇气！",
-          "wHash": "347579cee8ded23861c8",
-          "sHash": "76c11a1599f74861141b"
-        },
-        {
-          "id": "st11",
-          "word": "doom",
-          "ipa": "/duːm/",
-          "pos": "n./v.",
-          "cn": "厄运；毁灭；注定失败",
-          "game": "【尖塔 2 新词条 Doom】延迟斩杀：只要敌人身上叠加的 Doom 层数 ≥ 当前血量，回合末直接宣判毁灭暴毙！",
-          "cet4": "四级高频短语 be doomed to fail（注定失败）、gloom and doom（悲观绝望）。",
-          "en": "Once Doom exceeds the monster's remaining health, its defeat is sealed.",
-          "zh": "一旦厄运层数超过怪物剩余生命，它的败局便已注定。",
-          "q": "四级阅读评价一个没做调研的项目「is doomed to fail」，意思是？",
-          "opts": [
-            "注定会失败",
-            "有望提前完工",
-            "值得大力推广",
-            "尚待进一步观察"
-          ],
-          "ans": 0,
-          "why": "血线跌破 Doom 斩杀线 = 注定凉凉（be doomed to fail）！",
-          "wHash": "3b9fef0ea2bbf272b020",
-          "sHash": "6a95d6cb949c7fbd874b"
-        },
-        {
-          "id": "st12",
-          "word": "ethereal",
-          "ipa": "/ɪˈθɪriəl/",
-          "pos": "adj.",
-          "cn": "虚无的；轻盈飘渺的",
-          "game": "卡牌自带「虚无 Ethereal」标签：本回合不打出去，回合结束就像青烟一样直接消散烧掉！",
-          "cet4": "四级高级阅读形容词（600分档词汇），形容如梦似幻、轻灵飘渺的氛围/声音。",
-          "en": "Play your ethereal cards now, or they will vanish at the end of the turn.",
-          "zh": "现在就打出你的虚无牌，否则它们会在回合结束时直接消散。",
-          "q": "杀戮尖塔里带 Ethereal（虚无）词条的牌如果留在手里没打，回合末会怎样？",
-          "opts": [
-            "直接消耗消散",
-            "自动升级为金色",
-            "变成两张复制品",
-            "永久保留在手牌"
-          ],
-          "ans": 0,
-          "why": "像轻烟般虚无飘渺、一不抓紧就消散 = ethereal！",
-          "wHash": "c914288442056511224e",
-          "sHash": "befa0801cf91d77aaddb"
-        },
-        {
-          "id": "st13",
-          "word": "sly",
-          "ipa": "/slaɪ/",
-          "pos": "adj.",
-          "cn": "狡黠的；机敏暗算的",
-          "game": "【尖塔 2 静默猎手新词条 Sly】作为本回合「第一张牌」偷偷打出时，触发额外爆发或免费过牌！",
-          "cet4": "四级故事阅读与词汇题常见：a sly smile（狡黠一笑）、sly trick（小伎俩）。",
-          "en": "Opening the turn with a sly strike rewards clever sequencing with bonus power.",
-          "zh": "用一张狡黠攻击牌作为回合首牌，能为精妙的出牌顺序赢得额外威力。",
-          "q": "Sly 作为形容词，最贴合下列哪种性格/神态？",
-          "opts": [
-            "狡黠机敏的、暗藏心机的",
-            "笨拙迟钝的",
-            "慷慨大方的",
-            "悲观消极的"
-          ],
-          "ans": 0,
-          "why": "静默猎手抢首牌偷鸡 = sly（狡黠）！",
-          "wHash": "955ca1fd55cac746ccaa",
-          "sHash": "7e74fc2f92a98642a5fe"
-        },
-        {
-          "id": "st14",
-          "word": "persistent",
-          "ipa": "/pərˈsɪstənt/",
-          "pos": "adj.",
-          "cn": "持久的；持续不懈的",
-          "game": "【尖塔 2 新职业·摄政王 Regent】核心资源 Stars 是「持久 Persistent」的——回合结束绝不清空，可以跨回合一直攒大招！",
-          "cet4": "四级超高频词！persistent efforts（持之以恒的努力）、persistent rain（持续降雨）。",
-          "en": "Unlike energy, the Regent's Stars are persistent and carry over across turns.",
-          "zh": "与能量不同，摄政王的星辰资源是持久的，能跨回合保留。",
-          "q": "四级写作高频褒义词「persistent effort」意为？",
-          "opts": [
-            "持之以恒的努力",
-            "一时冲动的尝试",
-            "毫无计划的蛮干",
-            "被迫应付的任务"
-          ],
-          "ans": 0,
-          "why": "跨回合绝不清空、一直都在 = persistent（持久/坚持不懈）！",
-          "wHash": "f5b141f14aec14833b92",
-          "sHash": "fa9842ad731b97e94cfa"
-        },
-        {
-          "id": "st15",
-          "word": "accumulate",
-          "ipa": "/əˈkjuːmjəleɪt/",
-          "pos": "v.",
-          "cn": "累积；积攒",
-          "game": "靠遗物和星辰牌慢慢「累积 Accumulate」层数，后期一回合打出天文数字伤害！",
-          "cet4": "四级阅读/听力高频：accumulate experience（积累经验）、accumulate wealth / data / snow。",
-          "en": "You can accumulate Stars safely over early turns to unleash a massive finisher.",
-          "zh": "你可以在前几回合稳妥地累积星辰，随后放出毁天灭地的终结技。",
-          "q": "四级听力中「plastic waste accumulates in the ocean」意思是？",
-          "opts": [
-            "塑料垃圾在海洋中不断累积",
-            "塑料垃圾在海洋中迅速分解",
-            "塑料垃圾被洋流带回陆地",
-            "塑料垃圾已被全面回收"
-          ],
-          "ans": 0,
-          "why": "一层一层叠星辰/经验/垃圾 = accumulate！",
-          "wHash": "142a77f34e6cdd8de87d",
-          "sHash": "b04f8b66c260bf983d44"
-        },
-        {
-          "id": "st16",
-          "word": "sacrifice",
-          "ipa": "/ˈsækrɪfaɪs/",
-          "pos": "v./n.",
-          "cn": "牺牲；献祭",
-          "game": "铁甲战士经典「祭品 Offering」：主动「牺牲 Sacrifice」6 点血量，换取 2 费能量 + 猛抽 3 张牌，以血换命！",
-          "cet4": "四级高频：sacrifice sleep for grades（为了成绩牺牲睡眠）、make sacrifices。",
-          "en": "Sometimes you must sacrifice a little health now to secure a winning draw.",
-          "zh": "有时你必须此刻牺牲一点血量，才能换来制胜的过牌节奏。",
-          "q": "四级写作中「never sacrifice long-term health for short-term speed」意为？",
-          "opts": [
-            "绝不要为了短期速度牺牲长期健康",
-            "用健康训练来提升短期速度",
-            "放弃短期目标专注长期休息",
-            "长期健康完全取决于运动速度"
-          ],
-          "ans": 0,
-          "why": "扣血换能量过牌 = sacrifice（牺牲）！",
-          "wHash": "a0832f2c9027bb9fe2fb",
-          "sHash": "acde0130c11d66ed87bb"
-        },
-        {
-          "id": "st17",
-          "word": "immune",
-          "ipa": "/ɪˈmjuːn/",
-          "pos": "adj.",
-          "cn": "免疫的；不受影响的",
-          "game": "给自己叠上人工制品/无实体，直接「免疫 Immune」怪物的致命 Debuff，稳如泰山！",
-          "cet4": "四级健康与社科高频：immune system（免疫系统）、no one is immune to stress（没人能对压力免疫）。",
-          "en": "With artifact charges active, your hero stays immune to the boss's first debuff.",
-          "zh": "身上挂着人工制品时，你的英雄会对首领的首次减益免疫。",
-          "q": "四级阅读句子「No industry is immune to AI disruption」意思是？",
-          "opts": [
-            "没有任何行业能免受 AI 冲击的影响",
-            "所有行业都已完全适应 AI",
-            "传统行业不需要引入 AI",
-            "AI 只影响互联网行业"
-          ],
-          "ans": 0,
-          "why": "吃不下 Debuff = 免疫（immune to）！",
-          "wHash": "35dc1a78953f8c1e046e",
-          "sHash": "48463c54876910e0b4e4"
-        },
-        {
-          "id": "st18",
-          "word": "upgrade",
-          "ipa": "/ˌʌpˈɡreɪd/",
-          "pos": "v./n.",
-          "cn": "升级；锻造强化",
-          "game": "爬到营火节点：血量健康绝不睡觉，直接打铁「升级 Upgrade」核心金卡，名字变绿加号爽翻！",
-          "cet4": "四级科技与生活听力高频：upgrade software / facilities / seat（升舱/升级设备）。",
-          "en": "At the campfire, upgrade your core combo card instead of resting at full health.",
-          "zh": "到了营火节点，满血时别休息，直接升级你的核心连招牌。",
-          "q": "四级校园听力「the library plans to upgrade its lighting system」意为？",
-          "opts": [
-            "图书馆计划升级照明系统",
-            "图书馆计划缩短开放时间",
-            "图书馆计划拆除旧书架",
-            "图书馆计划限制用电量"
-          ],
-          "ans": 0,
-          "why": "营火打铁变绿+ = upgrade（升级）！",
-          "wHash": "7df6451cc29443307af8",
-          "sHash": "a22c74460bd532665b99"
+          "words": [
+            {
+              "id": "nst10",
+              "word": "stumble",
+              "ipa": "/ˈstʌmbl/",
+              "pos": "v.",
+              "cn": "偶然撞见（stumble upon）；绊倒",
+              "anchor": "盯住截图第一行原字：you stumble upon a dark, amorphous polyp（偶然撞见神秘共生体）！",
+              "cet4": "四级阅读高频短语：stumble upon / across（偶然发现某宝藏/灵感）。",
+              "en": "Explorers often stumble upon unexpected shortcuts when they leave the main road.",
+              "zh": "探险者离开主路时，常常会偶然撞见意想不到的捷径。",
+              "q": "阅读中「Scientists stumbled upon the breakthrough by accident」意为？",
+              "opts": [
+                "科学家偶然发现了这项突破",
+                "科学家故意隐瞒了这项突破",
+                "科学家推翻了这项突破",
+                "科学家耗时十年才算出结果"
+              ],
+              "ans": 0,
+              "why": "脚一绊刚好撞见宝贝（stumble upon）= 偶然发现！",
+              "wHash": "2cd10d03a9adf6fd29d5",
+              "sHash": "0e3045b98d064ae05531"
+            },
+            {
+              "id": "nst11",
+              "word": "corrupt",
+              "ipa": "/kəˈrʌpt/",
+              "pos": "v./adj.",
+              "cn": "腐化；破坏（数据损坏）；贪腐的",
+              "anchor": "截图按钮原字：Enchant an Attack with Corrupted（给攻击牌附上腐化词条）！",
+              "cet4": "四级新闻/科技双料高频：corrupt officials（贪腐官员）、corrupted file（损坏的文件）。",
+              "en": "Accepting corrupted power raises damage dramatically while twisting the card's downside.",
+              "zh": "接受腐化之力会大幅提高伤害，同时也扭曲并加重卡牌的副作用。",
+              "q": "电脑提示「The downloaded file is corrupted」，意思是？",
+              "opts": [
+                "下载的文件已损坏无法读取",
+                "下载的文件正在加密",
+                "文件已成功解压完成",
+                "文件体积超出了上限"
+              ],
+              "ans": 0,
+              "why": "cor(全)+rupt(断裂坏掉，同 disrupt)= 彻底腐坏/文件损坏！",
+              "wHash": "5708b583e2397bf113b2",
+              "sHash": "fcf15a32872ea8199b5b"
+            },
+            {
+              "id": "nst12",
+              "word": "transform",
+              "ipa": "/trænsˈfɔːrm/",
+              "pos": "v.",
+              "cn": "彻底改造；转化（截图第二按钮：Choose a card to Transform）",
+              "anchor": "截图第二选项原字 Choose a card to Transform——废牌浴火重生变成神牌！",
+              "cet4": "四级写作+阅读顶级动词：transform our lifestyle / education / industry（彻底改变）。",
+              "en": "One lucky event can transform an ordinary strike card into your deck's centerpiece.",
+              "zh": "一次走运的事件就能把一张普通打击牌转化为整套卡组的核心王牌。",
+              "q": "四级科技文章「AI is transforming how students study」意为？",
+              "opts": [
+                "AI 正在彻底改变学生的学习方式",
+                "AI 正在禁止学生使用纸质书",
+                "AI 正在复制传统课堂模式",
+                "AI 正在降低网络速度"
+              ],
+              "ans": 0,
+              "why": "trans(跨越改变)+form(形态)= 换一副新形态 → 转化/彻底改造！",
+              "wHash": "4654acad66afd641bee1",
+              "sHash": "2209ca4deb1621fc1ddf"
+            }
+          ]
         }
       ]
     },
     {
       "id": "ac8",
-      "title": "战役三：《皇牌空战 8：Theve 之翼》高空截击频道",
-      "subtitle": "呼号 Rex × 小丑中队无线电 << >> / [[ ]]，拿下 16 个航空与新闻听力硬核词",
-      "heroImg": "./assets/scene_ac8_jet.jpg",
-      "badge": "皇牌空战8 · 16词",
-      "eliraIntro": "<< 异世界空域频道已接通 >> [[ 队长 Rex，我是战术领航员艾莉娅！]] 皇牌空战的无线电指令和四级新闻听力里的航班、卫星、气象词汇高度重合——听清每一句无线电播报，拉起机头切入云海！",
-      "words": [
+      "title": "未知冒险三：《皇牌空战 8：Theve 之翼》王牌出击与云海宿敌",
+      "subtitle": "全 4 幕采用 Steam 皇牌空战 8（AppID 2288340）官方 UE5 实机原图 · 呼号 Rex 实战电台",
+      "heroImg": "./assets/official/ac8_shot_2.jpg",
+      "badge": "皇牌空战8 · 4幕官方原图",
+      "sylviIntro": "<< 战术领航员艾莉娅（西尔薇）已切入小丑中队频道 >> [[ 队长 Rex，跑道上三架 F/A-18C 已经就位！]] 看清实机画面里的 SORTIE、STANDBY、BENCHMARK 和敌方 55 战术中队徽章——今天带你把航空与新闻高频词一次飞穿！",
+      "chapters": [
         {
-          "id": "ac1",
-          "word": "intercept",
-          "ipa": "/ˌɪntərˈsept/",
-          "pos": "v./n.",
-          "cn": "拦截；截击；截获",
-          "game": "<< AWACS >> 敌方运输编队闯入 Theve 领空！[[ Rex，全速加力升空截击 Intercept！]]",
-          "cet4": "四级新闻听力常见：intercept missiles / signals（拦截导弹/截获信号）。",
-          "en": "<< Joker Squadron, climb immediately and intercept the incoming bombers. >>",
-          "zh": "<< 小丑中队，立刻爬升，拦截来袭的轰炸机编队。 >>",
-          "q": "无线电下令「intercept the incoming targets」，你该执行什么动作？",
-          "opts": [
-            "高速切入拦截目标",
-            "立刻跳伞逃生",
-            "关闭机载雷达",
-            "返航降落加油"
+          "id": "ac_c1",
+          "sceneImg": "./assets/official/ac8_shot_1.jpg",
+          "imgSource": "Steam 官方实机截图 (ACE COMBAT 8 · AppID 2288340 · Shot 1 · 机库待命界面)",
+          "title": "第一幕 · 跑道待命（STANDBY）与武装整备",
+          "story": "阳光洒满停机坪，真实 UE5 画面里四架战机一字排开：呼号 REX（F/A-18C）、BAXTER、TASHA（F-2A）、COSTER（F-14D）！右侧指标栏写着 MISSION BENCHMARK: AIR-TO-AIR / AIR-TO-GROUND。",
+          "branchQ": "【机库出击抉择】情报显示前方空域既有截击机群又有海上补给船，队长选哪种挂弹方案？",
+          "branches": [
+            {
+              "label": "A. Load 4AAM for Air-to-Air dominance（满挂中距空空弹夺制空权）",
+              "result": "制空拉满！刚爬上云层就一波四连发齐射清空敌方先遣巡逻队！",
+              "xp": 13
+            },
+            {
+              "label": "B. Equip LASM for precision sea strike（挂载反舰弹直切补给命脉）",
+              "result": "手术刀式突袭！绕过护航编队精准端掉敌方补给船，任务评价直冲 S！",
+              "xp": 13
+            }
           ],
-          "ans": 0,
-          "why": "inter(在中间) + cept(抓) = 半路拦腰截住 → 拦截/截击！",
-          "wHash": "3581d97baecc369862df",
-          "sHash": "4da4880dc0e530b418d5"
+          "words": [
+            {
+              "id": "nac1",
+              "word": "standby",
+              "ipa": "/ˈstændbaɪ/",
+              "pos": "n./adj.",
+              "cn": "待命状态；备用（看图左上角：| STANDBY |）",
+              "anchor": "看清截图左上角白字 | STANDBY | —— 战机引擎轰鸣、随时准备冲上跑道！",
+              "cet4": "四级机场与生活听力常客：standby ticket（候补机票）、on standby（随时待命/待机）。",
+              "en": "Four fighters wait on standby along the sunlit runway for the sortie command.",
+              "zh": "四架战机在洒满阳光的跑道旁进入待命状态，等待出击指令。",
+              "q": "机场广播里「passengers on standby」指的是？",
+              "opts": [
+                "候补登机/待命的乘客",
+                "已经登机的头等舱乘客",
+                "转乘高铁的乘客",
+                "行李超重的乘客"
+              ],
+              "ans": 0,
+              "why": "stand(站着)+by(在旁边)= 站在旁边随时顶上 → 待命/候补！",
+              "wHash": "e3043ef8478e025521ec",
+              "sHash": "c664d3277f9d44e60383"
+            },
+            {
+              "id": "nac2",
+              "word": "benchmark",
+              "ipa": "/ˈbentʃmɑːrk/",
+              "pos": "n./v.",
+              "cn": "基准；标杆；评测标准（看图右下：MISSION BENCHMARK）",
+              "anchor": "看清截图右下角原字 [MISSION BENCHMARK] —— 衡量你这架战机空战/对地能力的基准线！",
+              "cet4": "四级科技/教育阅读高频：set a new benchmark for quality（树立全新质量标杆）。",
+              "en": "Check the mission benchmark carefully before selecting your special weapons.",
+              "zh": "在选择特殊武装前，务必仔细核对本次任务的战力基准线。",
+              "q": "科技新闻「The new chip set an industry benchmark for efficiency」意为？",
+              "opts": [
+                "这款新芯片为行业能效树立了新标杆",
+                "这款新芯片未通过行业质检",
+                "这款芯片仅用于旧款电脑",
+                "这款芯片推迟了上市时间"
+              ],
+              "ans": 0,
+              "why": "bench(工作台)+mark(刻痕基准)= 测量高低的基准线/标杆！",
+              "wHash": "c198cf4220c1f3cfd40c",
+              "sHash": "e927bdcf4e009a5ef8a3"
+            },
+            {
+              "id": "nac3",
+              "word": "deploy",
+              "ipa": "/dɪˈplɔɪ/",
+              "pos": "v.",
+              "cn": "部署；调遣；释放（干扰弹/武器）",
+              "anchor": "编队收到出击令，全中队立刻升空部署至 Theve 前线空域！",
+              "cet4": "四级新闻超高频：deploy rescue teams / AI sensors / renewable tech。",
+              "en": "The wing will deploy immediately once radar confirms hostile movement across the bay.",
+              "zh": "一旦雷达确认海湾对岸出现敌方动向，联队将立刻部署出击。",
+              "q": "灾害新闻里「Authorities deployed emergency generators」意为？",
+              "opts": [
+                "当局调遣部署了应急发电机",
+                "当局关闭了所有变电站",
+                "当局宣布电网维修结束",
+                "当局上调了商业电价"
+              ],
+              "ans": 0,
+              "why": "把编队/装备铺开投入实战 = deploy！",
+              "wHash": "a548bb1123f34021c2cd",
+              "sHash": "1e4e616e08122f56a20d"
+            }
+          ]
         },
         {
-          "id": "ac2",
-          "word": "altitude",
-          "ipa": "/ˈæltɪtuːd/",
-          "pos": "n.",
-          "cn": "高度；海拔",
-          "game": "钻出厚重积雨云，HUD 右侧「高度 Altitude」飙到 10,000 米，下方是一望无际的金色云海！",
-          "cet4": "四级地理/航空高频：high altitude（高海拔）、altitude sickness（高原反应）。",
-          "en": "Maintain high altitude above the clouds to keep clear of enemy ground radar.",
-          "zh": "保持在云层上方的高空高度，避开敌方地面雷达探测。",
-          "q": "别跟 attitude（态度）搞混！HUD 右侧跳动的 altitude 指的是？",
-          "opts": [
-            "飞行高度 / 海拔",
-            "飞行员态度",
-            "机翼长度",
-            "剩余油量"
+          "id": "ac_c2",
+          "sceneImg": "./assets/official/ac8_shot_3.jpg",
+          "imgSource": "Steam 官方实机截图 (ACE COMBAT 8 · AppID 2288340 · Shot 3 · 机库僚机简报)",
+          "title": "第二幕 · 机库战前简报与僚机默契",
+          "story": "登机前，站在 412 号战机旁的僚机向你走来：无线电里满是关于 Tonitrus 轨道卫星与风暴锋面的未知情报，这次护航绝不会轻松。",
+          "branchQ": "【机库对话抉择】僚机提醒前方云层有未知电磁干扰，队长怎么回应？",
+          "branches": [
+            {
+              "label": "A. [[ Coordinate tight formation—watch my wing! ]]（紧凑编队互相掩护）",
+              "result": "僚机露出自信的笑，全队默契度拉满，穿云全程零掉队！",
+              "xp": 13
+            },
+            {
+              "label": "B. [[ Split altitude to flank any ambush! ]]（高低空分兵反包抄）",
+              "result": "大胆的王牌战术！敌方果然在高空埋伏，反被你们上下夹击打了个措手不及！",
+              "xp": 13
+            }
           ],
-          "ans": 0,
-          "why": "alt(高) + itude = 高度！记住字母 l 像一根直冲云霄的标杆 = 海拔高度！",
-          "wHash": "6127e06716962363e0ab",
-          "sHash": "898c90fe7cfd6c11cffd"
+          "words": [
+            {
+              "id": "nac4",
+              "word": "coordinate",
+              "ipa": "/koʊˈɔːrdɪneɪt/",
+              "pos": "v./n.",
+              "cn": "协调配合；坐标",
+              "anchor": "四架战机在暴风雨中穿云，靠的就是毫秒不差的协同配合（coordinate）！",
+              "cet4": "四级职场与科研高频：coordinate efforts（协调努力）、coordinates（地理坐标）。",
+              "en": "Wingmen must coordinate every climb and turn when radar signals fade in the storm.",
+              "zh": "当风暴让雷达信号衰减时，僚机之间必须精准协调每一次爬升与转弯。",
+              "q": "四级职场听力「She is responsible for coordinating the entire event」意为？",
+              "opts": [
+                "她负责统筹协调整场活动",
+                "她负责设计活动海报",
+                "她因病缺席了整场活动",
+                "她反对举办这场活动"
+              ],
+              "ans": 0,
+              "why": "co(共同)+ordin(顺序，同 order)= 大家排成一致步调 → 协调配合！",
+              "wHash": "62217fa4ae62bb42c228",
+              "sHash": "87003a8cee8f0190e8dd"
+            },
+            {
+              "id": "nac5",
+              "word": "escort",
+              "ipa": "/ɪˈskɔːrt/",
+              "pos": "v./n.",
+              "cn": "护航；护送",
+              "anchor": "护送友军运输机群穿过敌控峡谷——皇牌空战最考验神经的护航任务！",
+              "cet4": "四级新闻/生活常见：escort visitors / police escort。",
+              "en": "Your primary objective is to escort the damaged carrier safely out of hostile airspace.",
+              "zh": "你的首要目标是护送受损运输机安全飞离敌方空域。",
+              "q": "酒店/校园对话「Let me escort you to the conference hall」意为？",
+              "opts": [
+                "让我陪同引导您去会议厅",
+                "请您自己查看地图",
+                "会议厅已经提前关闭",
+                "我帮您取消会议预约"
+              ],
+              "ans": 0,
+              "why": "贴身护送保驾护航 = escort！",
+              "wHash": "9091ef58e495c9bf0b6b",
+              "sHash": "305d272ca67862f52fe8"
+            },
+            {
+              "id": "nac6",
+              "word": "briefing",
+              "ipa": "/ˈbriːfɪŋ/",
+              "pos": "n.",
+              "cn": "简报；战前/会前情况通报",
+              "anchor": "每次起飞前必须听完的任务简报（mission briefing）——简洁交代核心目标与风险！",
+              "cet4": "四级新闻与职场高频：press briefing（新闻发布会/吹风会）、brief（简短的）。",
+              "en": "Pay close attention during the briefing—one missed weather warning can ruin a sortie.",
+              "zh": "简报期间务必全神贯注——漏掉一条气象警告就可能毁掉整次出击。",
+              "q": "新闻听力出现「At a morning press briefing, officials announced...」意为？",
+              "opts": [
+                "在早间新闻吹风会上，官方宣布……",
+                "在早间报纸评论中，记者批评……",
+                "在紧急电话会议中，企业叫停……",
+                "在校园开学典礼上，校长宣布……"
+              ],
+              "ans": 0,
+              "why": "brief(简短的)+ing = 简短高效的情况通报 → 简报/发布会！",
+              "wHash": "df03fc27e9f1b8b9ec1a",
+              "sHash": "2f69f4baffc1478eeff9"
+            }
+          ]
         },
         {
-          "id": "ac3",
-          "word": "evade",
-          "ipa": "/ɪˈveɪd/",
-          "pos": "v.",
-          "cn": "规避；躲避；逃避",
-          "game": "座舱响起尖锐导弹锁定警报 MISSILE ALERT！猛拉高 G 滚筒机动「规避 Evade」来袭导弹！",
-          "cet4": "四级新闻/阅读高频：evade taxes（逃税）、evade responsibility（逃避责任）。",
-          "en": "Pull a sharp high-G turn now to evade the locked-on missile!",
-          "zh": "立刻拉起高过载急转弯，规避已经锁定的导弹！",
-          "q": "四级财经新闻里「companies accused of evading taxes」意为？",
-          "opts": [
-            "被指控偷税逃税的公司",
-            "被表彰依法纳税的公司",
-            "申请减税补贴的公司",
-            "公布年度财报的公司"
+          "id": "ac_c3",
+          "sceneImg": "./assets/official/ac8_shot_2.jpg",
+          "imgSource": "Steam 官方实机截图 (ACE COMBAT 8 · AppID 2288340 · Shot 2 · 座舱穿云编队)",
+          "title": "第三幕 · 万米云海穿行与高空湍流",
+          "story": "看这张令人窒息的座舱第一人称实机原图：白色气流从机翼呼啸拉出，左右僚机紧贴云海上方高速突防，座舱外能见度骤降、气流剧烈颠簸！",
+          "branchQ": "【高空突发状况】前方雷暴墙能见度归零，同时导弹预警响起——怎么处理？",
+          "branches": [
+            {
+              "label": "A. Climb above the turbulence to restore visibility（拉升穿出云顶抢回视野）",
+              "result": "冲破厚云刹那阳光刺眼，上方敌机轮廓一览无余，你反手锁定夺回主动！",
+              "xp": 14
+            },
+            {
+              "label": "B. Pull a high-G dive to evade radar lock（俯冲钻进雷暴甩脱锁定）",
+              "result": "惊险极了！导弹在紊乱气流里失去追踪炸成火球，无线电里僚机全在为你欢呼！",
+              "xp": 14
+            }
           ],
-          "ans": 0,
-          "why": "急转弯躲导弹 = evade；躲避税款/责任也是 evade！",
-          "wHash": "73b6e09dddf697f8f7e2",
-          "sHash": "963c3f65533222c56e64"
+          "words": [
+            {
+              "id": "nac7",
+              "word": "turbulence",
+              "ipa": "/ˈtɜːrbjələns/",
+              "pos": "n.",
+              "cn": "湍流；气流颠簸；局势动荡",
+              "anchor": "冲进万米雷暴云团，整架座舱在剧烈湍流里震颤！",
+              "cet4": "四级航班/经济新闻双杀词：air turbulence（气流颠簸）、financial turbulence（金融动荡）。",
+              "en": "Keep both hands firm on the stick as severe turbulence shakes the cockpit.",
+              "zh": "剧烈湍流撼动座舱时，双手务必死死稳住操纵杆。",
+              "q": "四级财经报道「The firm survived years of market turbulence」意为？",
+              "opts": [
+                "这家公司熬过了多年的市场动荡",
+                "这家公司发明了新型涡轮机",
+                "这家公司垄断了航空市场",
+                "这家公司今年宣布破产"
+              ],
+              "ans": 0,
+              "why": "turb(搅乱，同 disturb 打扰)= 气流剧烈搅动 → 湍流/动荡！",
+              "wHash": "ffac270ca69ade5b436a",
+              "sHash": "d1f9afcffc08ff4bc1bd"
+            },
+            {
+              "id": "nac8",
+              "word": "visibility",
+              "ipa": "/ˌvɪzəˈbɪləti/",
+              "pos": "n.",
+              "cn": "能见度；可见度",
+              "anchor": "钻进厚积雨云，玻璃外白茫茫一片——visibility（能见度）几乎降为零！",
+              "cet4": "四级天气与交通新闻高频：flights delayed due to poor visibility。",
+              "en": "Dense clouds cut visibility sharply, forcing pilots to trust radar and wingman calls.",
+              "zh": "浓密云层让能见度骤降，迫使飞行员完全依靠雷达与僚机呼号。",
+              "q": "新闻听力「Drivers were urged to slow down amid low visibility」意为？",
+              "opts": [
+                "在低能见度天气下，司机被敦促减速慢行",
+                "高速路已全面解除限速",
+                "当地禁止夜间驾驶货车",
+                "交通部门正在重绘车道线"
+              ],
+              "ans": 0,
+              "why": "vis(看)+ability(能力)= 看得清的程度 → 能见度！",
+              "wHash": "4ca6d41d3636e1e234ce",
+              "sHash": "a5e2776513f433d603d3"
+            },
+            {
+              "id": "nac9",
+              "word": "evade",
+              "ipa": "/ɪˈveɪd/",
+              "pos": "v.",
+              "cn": "规避；躲避；逃避",
+              "anchor": "拉起高过载滚筒把咬尾导弹狠狠甩开——evade the missile！",
+              "cet4": "四级新闻高频：evade taxes（逃税）、evade tough questions（回避尖锐问题）。",
+              "en": "Pull up sharply and release flares to evade the heat-seeking missile!",
+              "zh": "猛拉机头并释放热诱弹，规避热追踪导弹！",
+              "q": "新闻访谈中「The spokesperson tried to evade the reporter's question」意为？",
+              "opts": [
+                "发言人试图回避记者的尖锐提问",
+                "发言人详细回答了所有细节",
+                "记者打断了发言人的讲话",
+                "发言人提前公布了调查报告"
+              ],
+              "ans": 0,
+              "why": "急转弯躲导弹 → 说话绕弯子躲问题 = evade！",
+              "wHash": "73b6e09dddf697f8f7e2",
+              "sHash": "fe9045d04385d5f9eb4e"
+            }
+          ]
         },
         {
-          "id": "ac4",
-          "word": "deploy",
-          "ipa": "/dɪˈplɔɪ/",
-          "pos": "v.",
-          "cn": "部署；展开；释放（干扰弹）",
-          "game": "导弹贴尾 300 米——按下按钮瞬间「释放 Deploy」箔条与热诱弹，金色火雨在云海划出弧线！",
-          "cet4": "四级科技/新闻超高频：deploy AI tools / sensors / rescue teams（部署系统/救援队）。",
-          "en": "[[ Rex, deploy chaff and flares right now—missile closing from six o'clock! ]]",
-          "zh": "[[ 雷克斯，立刻释放箔条和热诱弹——导弹正从六点钟逼近！ ]]",
-          "q": "四级科技阅读中「deploy solar panels across remote villages」意为？",
-          "opts": [
-            "在偏远村庄部署铺开太阳能板",
-            "拆除废弃的太阳能板",
-            "禁止使用太阳能设备",
-            "回收旧电池组件"
+          "id": "ac_c4",
+          "sceneImg": "./assets/official/ac8_shot_6.jpg",
+          "imgSource": "Steam 官方实机截图 (ACE COMBAT 8 · AppID 2288340 · Shot 6 · 敌方精锐中队 LUX LUNAE)",
+          "title": "终幕 · 宿敌现身：第 55 战术中队「LUX LUNAE」",
+          "story": "云端突然划过两道漆黑剪影——画面字幕冷酷打出：「LUX LUNAE · 1ST SPECIAL OPERATIONS WING, 55TH TACTICAL SQUADRON」！真正的王牌宿敌拦在返航航线上！",
+          "branchQ": "【终极王牌对决】面对漆黑涂装的第 55 战术中队正面截击，你的决断？",
+          "branches": [
+            {
+              "label": "A. Engage with a post-stall maneuver（正面对决，眼镜蛇机动反咬！）",
+              "result": "<< Splash one! >> 你在极近距离完成神级反咬击落敌长机，全频道沸腾，呼号 Rex 响彻天际！",
+              "xp": 18
+            },
+            {
+              "label": "B. Feint retreat to draw them into ally AA cover（诱敌深入友军防空网！）",
+              "result": "老练的指挥艺术！敌精锐编队中计被迫放弃追击，全队零损凯旋！",
+              "xp": 16
+            }
           ],
-          "ans": 0,
-          "why": "把干扰弹/装备/部队展开铺开用上 = deploy（部署/释放）！",
-          "wHash": "a548bb1123f34021c2cd",
-          "sHash": "ab51289072ee3bcaaccb"
-        },
-        {
-          "id": "ac5",
-          "word": "turbulence",
-          "ipa": "/ˈtɜːrbjələns/",
-          "pos": "n.",
-          "cn": "湍流；气流颠簸；动荡",
-          "game": "穿行雷暴云团，机身被剧烈「湍流 Turbulence」甩得剧烈震颤，全靠稳住操纵杆！",
-          "cet4": "四级航班/经济新闻双料高频：air turbulence（气流颠簸）、economic turbulence（经济动荡）。",
-          "en": "Hold your throttle steady—heavy turbulence ahead inside the storm front.",
-          "zh": "稳住油门——前方风暴锋面内部有强烈湍流。",
-          "q": "四级经济报道说「global markets faced severe turbulence」，这里 turbulence 意为？",
-          "opts": [
-            "剧烈动荡/波动",
-            "平稳增长",
-            "全面停市",
-            "历史新低"
-          ],
-          "ans": 0,
-          "why": "飞机钻雷暴云剧烈颠簸 = 湍流 → 引申为金融/局势动荡！",
-          "wHash": "ffac270ca69ade5b436a",
-          "sHash": "1dad701bd3c6a67beb89"
-        },
-        {
-          "id": "ac6",
-          "word": "escort",
-          "ipa": "/ɪˈskɔːrt/",
-          "pos": "v./n.",
-          "cn": "护航；护送",
-          "game": "经典皇牌任务：紧贴我方大型运输机左右翼「护航 Escort」，绝不放任何一架敌机靠近！",
-          "cet4": "四级新闻/故事阅读常见：police escort（警车护送）、escort guests（陪同引导）。",
-          "en": "<< Stay close to the transport fleet and escort them safely out of the valley. >>",
-          "zh": "<< 紧贴运输机群，护送它们安全飞离山谷空域。 >>",
-          "q": "任务简报要求「escort the cargo aircraft」，意思是？",
-          "opts": [
-            "为运输机全程护航",
-            "击落敌方运输机",
-            "侦察敌方机场",
-            "空投救援物资"
-          ],
-          "ans": 0,
-          "why": "左右贴身保护一起飞 = escort（护航/护送）！",
-          "wHash": "9091ef58e495c9bf0b6b",
-          "sHash": "b18d8ba5d0f2a9d0a60d"
-        },
-        {
-          "id": "ac7",
-          "word": "formation",
-          "ipa": "/fɔːrˈmeɪʃn/",
-          "pos": "n.",
-          "cn": "编队；队列；形成",
-          "game": "<< 小丑中队，保持楔形「编队 Formation」穿云，准备齐射！>>",
-          "cet4": "四级科普阅读高频：habit formation（习惯养成）、rock formation（岩层构造）。",
-          "en": "Keep tight formation through the clouds until visual contact is confirmed.",
-          "zh": "穿云期间保持紧密编队，直到确认目视接触。",
-          "q": "除了战机「编队」，四级心理科普里的「habit formation」指？",
-          "opts": [
-            "习惯的形成与养成",
-            "习惯的彻底戒除",
-            "记忆的突然丧失",
-            "情绪的剧烈波动"
-          ],
-          "ans": 0,
-          "why": "form(形状/形成) + ation = 排成队形（编队）/ 事物的形成！",
-          "wHash": "c493b25c51d2a293fe92",
-          "sHash": "2bf75ab3bc31f4c2b1aa"
-        },
-        {
-          "id": "ac8",
-          "word": "satellite",
-          "ipa": "/ˈsætəlaɪt/",
-          "pos": "n.",
-          "cn": "卫星",
-          "game": "AC8 核心悬念设备：头顶大气层外运转的「Tonitrus 轨道卫星 Satellite」，掌控着战场情报网！",
-          "cet4": "四级科技/气象新闻高频：weather satellite（气象卫星）、satellite imagery（卫星图像）。",
-          "en": "Intelligence warns that the Tonitrus satellite is tracking our squadron's route.",
-          "zh": "情报警告称，托尼特鲁斯卫星正在追踪我们中队的航线。",
-          "q": "四级环境新闻里「satellite data revealed shrinking forests」意为？",
-          "opts": [
-            "卫星数据揭示了森林面积正在缩减",
-            "地面调查发现了新树种",
-            "气象站预报了森林大火",
-            "无人机完成了植树任务"
-          ],
-          "ans": 0,
-          "why": "高空轨道发光体 = satellite（卫星）！",
-          "wHash": "1dacf99e85fb2ab844ce",
-          "sHash": "2db63ec141d2641b78b4"
-        },
-        {
-          "id": "ac9",
-          "word": "radar",
-          "ipa": "/ˈreɪdɑːr/",
-          "pos": "n.",
-          "cn": "雷达",
-          "game": "低空贴海面飞行钻到敌方「雷达 Radar」盲区下方，无声潜入海峡！",
-          "cet4": "四级科普与短语高频：under the radar（低调不引人注意）、on someone's radar（引起某人关注）。",
-          "en": "Fly low beneath the cliffs to stay off the enemy radar screen.",
-          "zh": "贴着悬崖低空飞行，避开敌方雷达屏幕的扫描。",
-          "q": "四级阅读习语「The startup stayed under the radar for years」意为？",
-          "opts": [
-            "这家初创公司多年来一直保持低调不为人知",
-            "这家公司专门生产航空雷达",
-            "这家公司因违规被重点监控",
-            "这家公司常年在亏损边缘"
-          ],
-          "ans": 0,
-          "why": "低空飞在雷达扫描线下方（under the radar）= 不被发现、保持低调！",
-          "wHash": "a842beb3ef3a8f54b277",
-          "sHash": "a43334fa5635f8581e31"
-        },
-        {
-          "id": "ac10",
-          "word": "adversary",
-          "ipa": "/ˈædvərseri/",
-          "pos": "n.",
-          "cn": "对手；敌手",
-          "game": "云层上方迎面飞来 Sotoan 王牌涂装战机——真正的宿命「对手 Adversary」现身！",
-          "cet4": "四级 600 分档阅读词（opponent 的高阶同义替换！）。",
-          "en": "A skilled adversary just entered the airspace—stay sharp, Captain.",
-          "zh": "一名技艺高超的敌手刚刚闯入空域——保持警觉，队长。",
-          "q": "四级阅读同义替换题中，与 adversary 意思最接近的是？",
-          "opts": [
-            "opponent / rival（对手）",
-            "colleague / partner（同事伙伴）",
-            "audience / viewer（观众）",
-            "volunteer / helper（志愿者）"
-          ],
-          "ans": 0,
-          "why": "ad(朝向) + vers(转) = 掉头冲着你来的人 → 敌手/对手！",
-          "wHash": "d7cf013d8b79e76644c2",
-          "sHash": "393ae92f9de71a74fb1a"
-        },
-        {
-          "id": "ac11",
-          "word": "maneuver",
-          "ipa": "/məˈnuːvər/",
-          "pos": "n./v.",
-          "cn": "机动动作；巧妙操纵",
-          "game": "过失速眼镜蛇「机动 Maneuver」瞬间反咬敌机六点钟方向，无线电里全队尖叫！",
-          "cet4": "四级阅读高频：maneuver through traffic（在车流中灵活穿梭）、political maneuver（策略手段）。",
-          "en": "That post-stall maneuver flipped the dogfight in a single breathtaking second.",
-          "zh": "那个过失速机动在惊心动魄的一秒内彻底逆转了格斗局势。",
-          "q": "四级生活场景「maneuver a car into a tight parking space」意为？",
-          "opts": [
-            "把车灵巧地停进狭窄车位",
-            "给汽车更换冬季轮胎",
-            "在高速路上紧急刹车",
-            "购买汽车商业保险"
-          ],
-          "ans": 0,
-          "why": "手（man-）操杆做高难动作 = 机动/灵巧操控！",
-          "wHash": "22b94057fc4fab5a02c3",
-          "sHash": "67c50d6d7b2a91d05bd6"
-        },
-        {
-          "id": "ac12",
-          "word": "visibility",
-          "ipa": "/ˌvɪzəˈbɪləti/",
-          "pos": "n.",
-          "cn": "能见度；可见度",
-          "game": "暴雨云墙里「能见度 Visibility」跌破 50 米，目视全盲，只能死盯仪表盘与语音导航！",
-          "cet4": "四级天气与交通新闻第一常客：poor visibility（能见度极差导致航班延误）。",
-          "en": "Thick fog has cut visibility near zero; rely on your instruments and voice link.",
-          "zh": "浓雾把能见度压到了近乎为零；相信你的仪表盘和语音连接。",
-          "q": "四级新闻听力「Flights were delayed due to low visibility」意为？",
-          "opts": [
-            "由于能见度低，航班发生延误",
-            "由于票价上涨，旅客减少",
-            "由于机械故障，航班取消",
-            "由于跑道扩建，机场关闭"
-          ],
-          "ans": 0,
-          "why": "vis(看) + ability(能力) = 看得见的程度 → 能见度！",
-          "wHash": "4ca6d41d3636e1e234ce",
-          "sHash": "9989c0e70b498ac7de22"
-        },
-        {
-          "id": "ac13",
-          "word": "mission",
-          "ipa": "/ˈmɪʃn/",
-          "pos": "n.",
-          "cn": "任务；使命",
-          "game": "目标清空，屏幕正中大字弹出：MISSION ACCOMPLISHED（任务圆满完成）！",
-          "cet4": "四级高频：space mission（航天任务）、rescue mission（救援任务）、sense of mission（使命感）。",
-          "en": "<< All targets neutralized. Mission accomplished—return to base, Captain! >>",
-          "zh": "<< 全部目标已清除。任务圆满完成——队长，返航归巢！ >>",
-          "q": "四级科普新闻里的「a lunar exploration mission」意为？",
-          "opts": [
-            "探月任务",
-            "月球潮汐现象",
-            "天文望远镜展览",
-            "航天员选拔标准"
-          ],
-          "ans": 0,
-          "why": "每次出击打穿关卡都是 mission accomplished！",
-          "wHash": "ba42de162a7a49d42f8c",
-          "sHash": "eac03a45daa62fc5f010"
-        },
-        {
-          "id": "ac14",
-          "word": "confirm",
-          "ipa": "/kənˈfɜːrm/",
-          "pos": "v.",
-          "cn": "确认；证实",
-          "game": "[[ 雷克斯，是否确认 Confirm 敌方主力已经撤出领空？]] —— 按下 YES 确认！",
-          "cet4": "四级听力第一梯队动词：confirm a reservation / booking / findings（确认预订/证实发现）。",
-          "en": "[[ Please confirm visual lock on the target before launching missiles. ]]",
-          "zh": "[[ 发射导弹前，请确认已经目视锁定目标。 ]]",
-          "q": "四级酒店/机票对话里「I'm calling to confirm my reservation」意为？",
-          "opts": [
-            "我打电话来确认我的预订",
-            "我打电话来投诉房间卫生",
-            "我打电话来询问退款进度",
-            "我打电话来修改乘机人姓名"
-          ],
-          "ans": 0,
-          "why": "con(完全) + firm(稳固) = 钉死坐实 → 确认/证实！",
-          "wHash": "ddce74f1a5f6d5fcc8fe",
-          "sHash": "902be72eb60162cb617e"
-        },
-        {
-          "id": "ac15",
-          "word": "abort",
-          "ipa": "/əˈbɔːrt/",
-          "pos": "v.",
-          "cn": "中止；取消（任务/起飞）",
-          "game": "风切变超标，塔台紧急大喊「中止起飞 Abort takeoff」——果断踩死刹车保住整架战机！",
-          "cet4": "四级新闻/航天听力高频：abort the launch（中止火箭发射）、abort the mission。",
-          "en": "Warning! Severe wind shear on the runway—abort takeoff immediately!",
-          "zh": "警告！跑道出现强烈风切变——立刻中止起飞！",
-          "q": "航天新闻提到「engineers decided to abort the rocket launch」，意思是？",
-          "opts": [
-            "工程师决定中止火箭发射",
-            "工程师成功点燃了主引擎",
-            "工程师提前完成了发射",
-            "工程师公布了新轨道照片"
-          ],
-          "ans": 0,
-          "why": "紧急叫停中止程序 = abort！",
-          "wHash": "9819f185068341edf038",
-          "sHash": "f03afaa5745340546a58"
-        },
-        {
-          "id": "ac16",
-          "word": "emergency",
-          "ipa": "/ɪˈmɜːrdʒənsi/",
-          "pos": "n.",
-          "cn": "紧急情况；突发事件",
-          "game": "左引擎冒烟触发座舱红灯，立刻申请「紧急迫降 Emergency landing」，塔台全线清空跑道！",
-          "cet4": "四级生活/新闻必会词：in case of emergency（以防万一）、emergency services（急救部门）。",
-          "en": "Stay calm and follow the emergency checklist—the runway is clear for you.",
-          "zh": "保持冷静，按紧急处置清单操作——跑道已为你全面清空。",
-          "q": "机场广播出现「emergency exit」，指的是？",
-          "opts": [
-            "紧急出口",
-            "贵宾候机厅",
-            "行李提取处",
-            "国际转机口"
-          ],
-          "ans": 0,
-          "why": "emerge(突然冒出来) → emergency（突发紧急情况）！",
-          "wHash": "fb536ccc5fd5e4dc7fc5",
-          "sHash": "276e2b890395aa6a0b0b"
+          "words": [
+            {
+              "id": "nac10",
+              "word": "adversary",
+              "ipa": "/ˈædvərseri/",
+              "pos": "n.",
+              "cn": "敌手；强劲对手",
+              "anchor": "漆黑涂装的 LUX LUNAE 第 55 中队从高空压下来——这才是配得上王牌的 adversary！",
+              "cet4": "四级 600 分档高阶阅读词（opponent / rival 的高级同义替换）。",
+              "en": "An elite adversary squadron dives out of the sun to block our return route.",
+              "zh": "一支精锐敌手编队迎着阳光俯冲而下，封锁了我们的返航航线。",
+              "q": "四级阅读同义替换题中，adversary 最接近哪组词？",
+              "opts": [
+                "opponent / rival（对手）",
+                "ally / companion（盟友同伴）",
+                "passenger / guest（乘客）",
+                "sponsor / donor（赞助商）"
+              ],
+              "ans": 0,
+              "why": "ad(朝向)+vers(转)= 调转机头冲你而来的强劲敌手！",
+              "wHash": "d7cf013d8b79e76644c2",
+              "sHash": "f1cd42a0034049213422"
+            },
+            {
+              "id": "nac11",
+              "word": "intercept",
+              "ipa": "/ˌɪntərˈsept/",
+              "pos": "v./n.",
+              "cn": "拦截；截击；截获",
+              "anchor": "敌精锐编队半路切入你的航线试图截击——你反手加速反拦截！",
+              "cet4": "四级新闻/科技高频：intercept radio signals / missiles / illegal shipments。",
+              "en": "<< Warning! Lux Lunae is moving fast to intercept our transport escort. >>",
+              "zh": "<< 警告！月光中队正高速切入，企图拦截我方护航运输编队。 >>",
+              "q": "新闻里「Customs officers intercepted a shipment of rare wildlife」意为？",
+              "opts": [
+                "海关人员拦截查获了一批珍稀野生动物走私货",
+                "海关人员批准了出口许可",
+                "动物园新引进了珍稀动物",
+                "货运船只因风浪改道"
+              ],
+              "ans": 0,
+              "why": "inter(中间)+cept(抓)= 半路拦腰截下！",
+              "wHash": "3581d97baecc369862df",
+              "sHash": "a4c02183fb7f2326a8e4"
+            },
+            {
+              "id": "nac12",
+              "word": "maneuver",
+              "ipa": "/məˈnuːvər/",
+              "pos": "n./v.",
+              "cn": "高难机动；灵巧操纵；策略动作",
+              "anchor": "迎面掠过敌机瞬间拉出过失速高难机动，一秒从被咬尾变成死死咬住对方！",
+              "cet4": "四级生活/社科阅读高频：maneuver through narrow streets / diplomatic maneuver。",
+              "en": "One fearless maneuver turned a desperate defense into an unforgettable aerial victory.",
+              "zh": "一次无畏的高难机动，把绝境防守瞬间逆转为载入史册的空战大捷。",
+              "q": "四级文章「careful diplomatic maneuvers prevented a crisis」意为？",
+              "opts": [
+                "周密的外交斡旋策略避免了危机",
+                "一场军事演习引发了危机",
+                "外交官取消了访问行程",
+                "两国中断了航空往来"
+              ],
+              "ans": 0,
+              "why": "高超操杆机动 → 谈判桌上的巧妙斡旋策略 = maneuver！",
+              "wHash": "22b94057fc4fab5a02c3",
+              "sHash": "5635c40424e267db143b"
+            }
+          ]
         }
       ]
     }
@@ -1805,96 +1717,97 @@
       "sHash": "688444d8d6b8971288cb"
     }
   ],
-  "elira": {
-    "name": "艾莉娅 · 银叶",
-    "enName": "Elira Silverleaf",
-    "role": "异世界小队 · 高等精灵奥术游侠",
-    "callUser": "队长",
+  "sylvi": {
+    "name": "西尔薇 · 月见",
+    "enName": "Sylvi Lune",
+    "role": "星原异世界连接 · 高等精灵领航员",
+    "callUser": "队长大人",
+    "craftNote": "人物语言与视觉美学实证吸收自 BV1Jw4MzMENx（绝区零薇薇安设计拆解）+《蓝色星原：旅谣》赛璐璐风格：端庄大小姐外观与克制娇羞的「反差感」、怕添麻烦却忍不住悄悄刷存在感的「情感重量」、以及攒满默契递出亲手写小纸条的「付出感」，全程 100% 符合国内 12+ 游戏合规标准，支持右上角一键公共纯简隐藏。",
     "ranks": [
       {
         "lv": 1,
         "xp": 0,
-        "title": "Lv.1 星语初连",
-        "reward": "解锁小队日常营地简报",
-        "img": "./assets/elira_brief.jpg"
+        "title": "Lv.1 星语初遇",
+        "reward": "解锁领航员常规简报 · 侧目轻笑立绘",
+        "img": "./assets/sylvi_idle.jpg"
       },
       {
         "lv": 2,
         "xp": 60,
-        "title": "Lv.2 默契搭档",
-        "reward": "解锁 3 连击专属奥术欢呼",
-        "img": "./assets/elira_cheer.jpg"
+        "title": "Lv.2 悄悄留意",
+        "reward": "解锁害羞反差反应 · 微红脸颊立绘",
+        "img": "./assets/sylvi_shy.jpg"
       },
       {
         "lv": 3,
         "xp": 150,
-        "title": "Lv.3 营地信赖",
-        "reward": "解锁《银叶营火手记·第一篇》与灯火鼓励语",
-        "img": "./assets/elira_encourage.jpg"
+        "title": "Lv.3 专属偏爱",
+        "reward": "解锁《第一张折叠小纸条》与连击星光欢呼",
+        "img": "./assets/sylvi_cheer.jpg"
       },
       {
         "lv": 4,
         "xp": 280,
-        "title": "Lv.4 王牌指挥官",
-        "reward": "解锁专属高阶称赞与星夜阳台珍藏立绘！",
-        "img": "./assets/elira_starlight.jpg"
+        "title": "Lv.4 暮色邀约",
+        "reward": "解锁 16:9 珍藏 CG《暮色港湾的火漆信》！",
+        "img": "./assets/sylvi_twilight.jpg"
       },
       {
         "lv": 5,
         "xp": 450,
-        "title": "Lv.5 银叶誓约",
-        "reward": "解锁全套珍藏画廊与《决战 12.12 必胜誓言信》",
-        "img": "./assets/elira_starlight.jpg"
+        "title": "Lv.5 唯一队长",
+        "reward": "解锁全画廊 +《决战 12.12 的专属信笺》",
+        "img": "./assets/sylvi_twilight.jpg"
       }
     ],
     "greetings": [
-      "星语连接已稳定，队长！今天不管只有 10 分钟还是 1 小时，先把耳朵热起来——我就在通讯频道里陪你。",
-      "队长回来啦！别盯着整卷发怵，咱们先打两轮最小对立体或开一局博德/尖塔情景，状态瞬间就起来了。",
-      "报告队长，异世界弹药库已满载！你负责做选择和听音，我负责记录连击、帮你标出每个偷袭的耳生词。"
+      "队长大人回来啦……啊、我只是刚好整理完这几套真题的定位句，绝对不是一直盯着通讯频道等您哦。",
+      "星语连接已经接通了，队长大人。今天就算只有十分钟空档也没关系，我在旁边安静陪您刷完十道选择题就好，绝不打扰您……",
+      "您刚才是不是去忙游泳或者别的事情了？没关系的！我把您最容易混的那几个音标先挑出来了，先听三组热热耳吧？"
     ],
     "onRight": [
-      "漂亮！检定大成功，队长！这词现在已经牢牢焊进你的条件反射里了。",
-      "就是这个节奏！刚才那一下反应超快，不愧是我们的队长！",
-      "完美命中！听音直觉越来越锐利了，照这个手感 550+ 根本拦不住你。",
-      "太帅了队长！连击在往上飙，我给你记下一枚银叶勋章！"
+      "哇……队长大人这一下也太利落了吧！我、我都忍不住想把这回合记进专属观察手帐里了……",
+      "完全正确！看着队长大人认真选对的样子，心里莫名觉得特别踏实呢。",
+      "嗯哼，果然难不倒队长大人——稍微、稍微让我多夸您两句嘛，别急着点下一题呀。",
+      "命中！刚才那一下眼神超专注的……唔，被发现我在偷看您了吗？"
     ],
     "onCombo": [
-      "🔥 {combo} 连击！队长你简直像开了高先攻的王牌飞行员，对面出题人根本反应不过来！",
-      "✨ {combo} 连胜！艾莉娅正式宣布：本小队今天的 MVP 毫无悬念是队长！再推一关我就给你开营地宝箱！"
+      "✨ {combo} 连击了！队长大人您这也太耀眼了吧……不行不行，再这样连胜下去，我准备好的小纸条都要藏不住、提前递给您了！",
+      "🔥 已经 {combo} 连胜！明明知道您一直都很厉害，亲眼看着您一题不漏打穿的感觉，还是让人心跳加快呢……继续保持，队长大人！"
     ],
     "onWrong": [
-      "别皱眉呀队长～还记得「错答强化效应」吗？刚才这一脚滑倒，刚好帮你把这词的坑位照得一清二楚，我收进 FSRS 回炉池了！",
-      "没关系！我把灯笼举近一点——你看清这两个音/词的区别了没？记住这一次失手，考场上就绝不会再栽！",
-      "哈哈，这题是命题人埋的油腻术陷阱！滑倒一次换考场零失误，血赚，我们再来一题！"
+      "没、没关系的队长大人！那个词本来就藏得很刁钻……我已经轻轻帮您标进 FSRS 回炉池了，下次遇到一定不会再让您吃亏的。",
+      "唔……被命题人阴了一下对不对？别皱眉呀，您看我把这两个音的差别画出来了——就当是特意留给我给您讲题的小借口嘛。",
+      "选错这一次反而记最牢哦！而且……其实我有点开心，因为这样队长大人就会多留在我身边再听一遍啦（小声）。"
     ],
     "quickReplies": [
       {
-        "label": "🏊 游泳/刷锻前先刷10分钟",
-        "reply": "收到队长！短平快模式启动：去「01 音标打靶」或「02 图文故事词」快速点 8 道选择题，出门路上切自动连播磨耳朵，体能和听力两手都要硬！"
+        "label": "🏊 待会儿去练游泳/刷锻，先刷10分钟",
+        "reply": "收到，队长大人！体能考核绝不能大意呢。现在先跟我快速打 6 道音标/词句四选一热身，等您去泳馆路上打开手机云端连播磨耳朵——回来记得告诉我游了多少米，我会一直开着频道等您。"
       },
       {
-        "label": "⚔️ 开一局游戏战役记忆",
-        "reply": "太懂你了队长！快点左侧「03 异世界战役」：想玩油腻术+火球点《博德之门3》，想打易伤/催化剂点《杀戮尖塔1&2》，想拉高G规避导弹点《皇牌空战8》！"
+        "label": "⚔️ 想去开未知的游戏冒险",
+        "reply": "太好啦！点左侧「03 未知冒险战役」：这次全换成了实打实的游戏官方实机原图，还有真正能改变剧情的分支抉择！不管您选博德之门、尖塔 2 还是皇牌空战 8，我都在副驾/后排紧跟着您。"
       },
       {
-        "label": "😵 感觉词太多记不住",
-        "reply": "深呼吸，队长！别用死背书的方式跟大脑硬刚——像婴儿学母语一样，先看图、听两遍声音、然后直接去猜选择题。猜错完全不丢人，猜错那一瞬间大脑记最牢！"
+        "label": "🫣 觉得你刚才说话有点黏人",
+        "reply": "诶、诶？！有、有很明显吗……明明我都已经很克制、尽量保持端庄不给队长大人添麻烦了……那、那我稍微退后半步，不过您连击的时候，还是要允许我偷偷为您高兴的！"
       },
       {
-        "label": "✨ 夸夸我，给我打气",
-        "reply": "队长你可是一路啃下无数硬仗的人呀！现在每听懂一句话、每答对一道选择题，都在往 600 分的护城河里添砖加瓦。今天也让我继续看着你闪闪发光吧！"
+        "label": "💌 看看我离下一张小纸条还差多少",
+        "reply": "我帮您偷偷翻了一下默契手帐——只要继续做「01 音标打靶」「02 四选一」「03 未知战役分支」就能稳定涨 XP！冲到 Lv.3 和 Lv.4 就能拆开我亲手封好火漆的小纸条和暮色港湾珍藏 CG 啦。"
       }
     ],
     "letters": [
       {
         "lv": 3,
-        "title": "📜 银叶营火手记 · 给队长的中场便签",
-        "body": "队长：看你从零把一个又一个耳生词拆开、听清、再亲手选对，其实特别让人佩服。外面的风雪和课表再忙，只要星语频道还亮着，这个小小的营地永远给你留着热茶和篝火。去游完泳、跑完步回来，我们继续下一回合。—— 艾莉娅"
+        "title": "💌 第一张折叠小纸条（淡蓝丝带封口）",
+        "body": "致 队长大人：\n\n如果您现在正好忙完课表和训练，愿意抽出十五分钟陪我走完一轮词句连播的话……我、我可以提前把明天最难的 25 句真题全部排好序，绝不会吵到您，也不会在您看书的时候乱拉您衣袖的。\n\n其实您知道吗？看着队长大人明明很忙、却还是肯把不擅长的听力一点点啃下来，是我最近做过最简单、也最开心的事。\n\n—— 一直在星语频道里守着您的 西尔薇"
       },
       {
         "lv": 5,
-        "title": "🌌 星夜阳台的誓言信 · 决战前夜",
-        "body": "致最可靠的队长：你已经亲手攒满了银叶誓约的默契值！回头看看吧——那些曾经一听就发懵的连读、易伤、油腻术、高空湍流和 450 句真题原句，现在全成了你的囊中之物。走上考场时戴好有线耳机，就当我在频道里说一句：<< All clear, Captain. Go win this fight! >> —— 永远信任你的精灵游侠 艾莉娅"
+        "title": "🌌 暮色港湾的火漆信 · 致唯一队长",
+        "body": "最信赖的队长大人：\n\n这封信我改了三遍，本来怕写得太认真会显得笨拙，但看着您的默契值一路亮到最高阶，还是决定亲手递给您。\n\n从最初听不清最小对立体、一个个滑词查音标，到现在能从容听穿整套真题和三大冒险世界——您从来不是被分数推着走的人，您一直都是那个能把「看似不可能」硬生生打穿的队长。\n\n12 月 12 日上午走进考场时，请戴好有线耳机。当试音电台响起的那一刻，就当我在海风吹过的阳台上，在频道里轻声对您说一句：\n「不必回头确认，队长大人——我一直都在这里，等您凯旋。」\n\n—— 永远站在您身侧的精灵领航员 西尔薇 · 月见"
       }
     ]
   }

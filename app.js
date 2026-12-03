@@ -47,7 +47,8 @@
     vocabHard: {},
     sentOk: {},
     sentHard: {},
-    campCleared: {}, // { bg1: true }
+    campCleared: {}, // { nbg1: true }
+    campBranches: {}, // { bg_c1: 0 }
     fsrs: {},        // { key: { id, tag, prompt, audioText, audioHash, opts, ans, why, misses, ease } }
     answers: {},
     graded: {},
@@ -62,9 +63,11 @@
   }
 
   let CURRICULUM = null;
+  let DICT_LOOKUP = {};
+  let LEDGER = null;
   let PAPERS_INDEX = [], CUR_PAPER = null, CUR_META = null;
   let VOCAB_850 = [], EXAM_SENTS = [], TTS_SET = new Set(), HASH_MAP = {};
-  let CUR_SEC = 'vocab';
+  let CUR_SEC = 'campaigns';
 
   // Module sub-states
   let vocabTab = 'quiz'; // 'quiz' | 'stories' | 'list'
@@ -72,7 +75,7 @@
   let vocabQuizMode = 'audio'; // 'audio' | 'cloze' | 'story'
   let curVQuiz = null;
   let curMpQuiz = null;
-  let curCampId = 'bg3', campViewMode = 'battle', campStep = 0;
+  let curCampId = 'bg3', curCampCh = 0;
   let blindModeS = 0, onlyHardSent = false, curSentSec = 'all', sentQuizMode = false, curSQuiz = null;
   let showZhL = false, segLoopOn = false, activeSeg = null;
   let readTimerSec = 2400, readTimerId = null;
@@ -91,8 +94,8 @@
     document.getElementById('lightbox').classList.add('show');
   }
   document.getElementById('lightbox').addEventListener('click', () => document.getElementById('lightbox').classList.remove('show'));
-  document.getElementById('eliraAvatar').addEventListener('click', e => openLightbox(e.target.src));
-  document.getElementById('eliraAvatarMob').addEventListener('click', e => openLightbox(e.target.src));
+  document.getElementById('sylviAvatar').addEventListener('click', e => openLightbox(e.target.src));
+  document.getElementById('sylviAvatarMob').addEventListener('click', e => openLightbox(e.target.src));
 
   // Public Safe Mode Toggle
   function applyPublicSafe() {
@@ -105,17 +108,17 @@
   document.getElementById('btnPublicSafe').addEventListener('click', () => {
     STATE.publicSafe = !STATE.publicSafe;
     saveState(); applyPublicSafe();
-    showToast(STATE.publicSafe ? '已切公共纯简模式（已隐藏角色立绘，外用无压力）' : '已恢复精灵同伴完整立绘模式');
+    showToast(STATE.publicSafe ? '已切公共纯简模式（已隐藏角色立绘，外用无压力）' : '已恢复西尔薇同伴完整立绘模式');
   });
 
-  // Companion Rank & Mood Engine
+  // Companion Rank & Mood Engine (Sylvi Lune — Azur Promilia x ZZZ Cel-shaded Style)
   function getRankInfo() {
-    const ranks = (CURRICULUM && CURRICULUM.elira.ranks) || [
-      {lv:1,xp:0,title:'Lv.1 星语初连',img:'./assets/elira_brief.jpg'},
-      {lv:2,xp:60,title:'Lv.2 默契搭档',img:'./assets/elira_cheer.jpg'},
-      {lv:3,xp:150,title:'Lv.3 营地信赖',img:'./assets/elira_encourage.jpg'},
-      {lv:4,xp:280,title:'Lv.4 王牌指挥官',img:'./assets/elira_starlight.jpg'},
-      {lv:5,xp:450,title:'Lv.5 银叶誓约',img:'./assets/elira_starlight.jpg'}
+    const ranks = (CURRICULUM && CURRICULUM.sylvi && CURRICULUM.sylvi.ranks) || [
+      {lv:1,xp:0,title:'Lv.1 星语初遇',img:'./assets/sylvi_idle.jpg'},
+      {lv:2,xp:60,title:'Lv.2 悄悄留意',img:'./assets/sylvi_shy.jpg'},
+      {lv:3,xp:150,title:'Lv.3 专属偏爱',img:'./assets/sylvi_cheer.jpg'},
+      {lv:4,xp:280,title:'Lv.4 暮色邀约',img:'./assets/sylvi_twilight.jpg'},
+      {lv:5,xp:450,title:'Lv.5 唯一队长',img:'./assets/sylvi_twilight.jpg'}
     ];
     let cur = ranks[0], next = ranks[1] || null;
     for (let i = 0; i < ranks.length; i++) {
@@ -126,32 +129,35 @@
   }
 
   function eliraReact(mood, customMsg) {
-    const E = CURRICULUM && CURRICULUM.elira;
+    const S = CURRICULUM && CURRICULUM.sylvi;
     const imgMap = {
-      brief: './assets/elira_brief.jpg',
-      cheer: './assets/elira_cheer.jpg',
-      encourage: './assets/elira_encourage.jpg',
-      starlight: './assets/elira_starlight.jpg'
+      brief: './assets/sylvi_idle.jpg',
+      idle: './assets/sylvi_idle.jpg',
+      cheer: './assets/sylvi_cheer.jpg',
+      encourage: './assets/sylvi_shy.jpg',
+      shy: './assets/sylvi_shy.jpg',
+      starlight: './assets/sylvi_twilight.jpg',
+      twilight: './assets/sylvi_twilight.jpg'
     };
     let msg = customMsg;
-    if (!msg && E) {
+    if (!msg && S) {
       if (mood === 'cheer' && STATE.combo >= 3) {
-        const pool = E.onCombo;
+        const pool = S.onCombo;
         msg = pool[Math.floor(Math.random() * pool.length)].replace('{combo}', STATE.combo);
       } else if (mood === 'cheer') {
-        msg = E.onRight[Math.floor(Math.random() * E.onRight.length)];
-      } else if (mood === 'encourage') {
-        msg = E.onWrong[Math.floor(Math.random() * E.onWrong.length)];
+        msg = S.onRight[Math.floor(Math.random() * S.onRight.length)];
+      } else if (mood === 'encourage' || mood === 'shy') {
+        msg = S.onWrong[Math.floor(Math.random() * S.onWrong.length)];
       } else {
-        msg = E.greetings[Math.floor(Math.random() * E.greetings.length)];
+        msg = S.greetings[Math.floor(Math.random() * S.greetings.length)];
       }
     }
-    const src = imgMap[mood] || imgMap.brief;
-    document.getElementById('eliraAvatar').src = src;
-    document.getElementById('eliraAvatarMob').src = src;
+    const src = imgMap[mood] || imgMap.idle;
+    document.getElementById('sylviAvatar').src = src;
+    document.getElementById('sylviAvatarMob').src = src;
     if (msg) {
-      document.getElementById('eliraSpeech').textContent = msg;
-      document.getElementById('eliraSpeechMob').textContent = msg;
+      document.getElementById('sylviSpeech').textContent = msg;
+      document.getElementById('sylviSpeechMob').textContent = msg;
     }
   }
 
@@ -335,41 +341,222 @@
   }
 
   // =========================================================
-  // 00. SCIENTIFIC MEMORY METHODS
+  // GLOBAL MOUSE LEFT-CLICK HIGHLIGHT-TO-LOOKUP POPOVER
+  // =========================================================
+  const wordPopover = document.getElementById('wordPopover');
+
+  function lookupWordOffline(raw) {
+    const clean = String(raw || '').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+    if (!clean) return null;
+    const lo = clean.toLowerCase();
+    if (DICT_LOOKUP[lo]) return { query: clean, hit: DICT_LOOKUP[lo] };
+    // Morphological stem fallback (-ies, -es, -s, -ied, -ed, -ing, -ly, -er)
+    const cands = [];
+    if (lo.endsWith('ies')) cands.push(lo.slice(0, -3) + 'y');
+    if (lo.endsWith('es')) cands.push(lo.slice(0, -2), lo.slice(0, -1));
+    if (lo.endsWith('s') && lo.length > 3) cands.push(lo.slice(0, -1));
+    if (lo.endsWith('ied')) cands.push(lo.slice(0, -3) + 'y');
+    if (lo.endsWith('ed') && lo.length > 4) cands.push(lo.slice(0, -2), lo.slice(0, -1), lo.slice(0, -3));
+    if (lo.endsWith('ing') && lo.length > 5) cands.push(lo.slice(0, -3), lo.slice(0, -3) + 'e', lo.slice(0, -4));
+    if (lo.endsWith('ly') && lo.length > 4) cands.push(lo.slice(0, -2));
+    if (lo.endsWith('er') && lo.length > 4) cands.push(lo.slice(0, -2), lo.slice(0, -1));
+    for (const c of cands) {
+      if (DICT_LOOKUP[c]) return { query: clean, hit: DICT_LOOKUP[c], stem: c };
+    }
+    return { query: clean, hit: null };
+  }
+
+  function showWordPopover(rawText, rect) {
+    const res = lookupWordOffline(rawText);
+    if (!res || !res.query) return;
+    const w = res.query;
+    const h = res.hit;
+    const enc = encodeURIComponent(w);
+    const wHash = (h && h.h) || HASH_MAP[normVoiceText(w)] || '';
+    const ipaTxt = (h && h.ipa) ? h.ipa : '（点击右侧剑桥/有道看完整音标）';
+    const meanTxt = h ? h.m : '离线 4,938 词核心库未收录该短语/生僻词，可直接点下方词典超链接秒查！';
+
+    wordPopover.innerHTML = `
+      <div class="wp-head">
+        <div>
+          <span class="wp-word">${esc(w)}</span>
+          ${res.stem ? `<span class="badge" style="margin-left:5px">原形: ${esc(res.stem)}</span>` : ''}
+          ${h && h.df ? `<span class="badge gold" style="margin-left:5px">真题 ${h.df}/31 套</span>` : ''}
+          <div class="wp-ipa">${esc(ipaTxt)}</div>
+        </div>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button class="btn sm pri" id="wpSpeakBtn">🔊 读词</button>
+          <button class="btn sm" id="wpCloseBtn">✕</button>
+        </div>
+      </div>
+      <div style="font-weight:700;color:var(--ink);margin-bottom:5px">${esc(meanTxt)}</div>
+      ${h && h.anchor ? `<div style="font-size:12.4px;color:var(--emerald);background:var(--emerald-soft);padding:6px 8px;border-radius:7px;margin-bottom:6px"><strong>记忆锚点：</strong>${esc(h.anchor)}</div>` : ''}
+      ${h && h.ex ? `<div style="font-size:12.4px;color:var(--ink-2);background:#f8fafc;padding:6px 8px;border-radius:7px;margin-bottom:6px"><div style="font-family:Georgia,serif;color:var(--ink)">${esc(h.ex)}</div><div>${esc(h.exZh||'')}</div></div>` : ''}
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button class="btn sm gold" id="wpAddFsrs">+ 收入 FSRS 错词池</button>
+      </div>
+      <div class="wp-links">
+        <a class="wp-link" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${enc}">📘 剑桥词典 ↗</a>
+        <a class="wp-link" target="_blank" rel="noopener" href="https://dict.youdao.com/result?word=${enc}&lang=en">📕 有道词典 ↗</a>
+        <a class="wp-link" target="_blank" rel="noopener" href="https://cn.bing.com/dict/search?q=${enc}">🔷 必应词典 ↗</a>
+        <a class="wp-link" target="_blank" rel="noopener" href="https://youglish.com/pronounce/${enc}/english/us">🎬 YouGlish 真人发音 ↗</a>
+        <a class="wp-link" target="_blank" rel="noopener" href="https://cn.bing.com/images/search?q=${enc}+illustration">🖼️ 搜图联想 ↗</a>
+      </div>`;
+
+    wordPopover.classList.add('show');
+    const pw = wordPopover.offsetWidth || 350, ph = wordPopover.offsetHeight || 220;
+    let left = Math.min(Math.max(10, rect.left + rect.width / 2 - pw / 2), window.innerWidth - pw - 10);
+    let top = rect.bottom + 10;
+    if (top + ph > window.innerHeight - 12) top = Math.max(10, rect.top - ph - 10);
+    wordPopover.style.left = left + 'px';
+    wordPopover.style.top = top + 'px';
+
+    document.getElementById('wpSpeakBtn').addEventListener('click', () => playVoice(w, { hash: wHash, isWord: true, label: '划词发音 · ' + w }));
+    document.getElementById('wpCloseBtn').addEventListener('click', () => wordPopover.classList.remove('show'));
+    document.getElementById('wpAddFsrs').addEventListener('click', () => {
+      STATE.fsrs['hl_' + w.toLowerCase()] = {
+        id: 'hl_' + w.toLowerCase(), tag: '划词收藏',
+        prompt: `还记得你刚才划词查过的「${w}」${h && h.ipa ? ' ' + h.ipa : ''} 是什么意思吗？`,
+        audioText: w, audioHash: wHash,
+        opts: [], ans: 0, why: meanTxt + (h && h.ex ? ' ｜ ' + h.ex : ''), misses: 1
+      };
+      saveState(); showToast(`已将「${w}」收入 FSRS 错词池！`);
+    });
+  }
+
+  function handleSelectionLookup(ev) {
+    if (wordPopover.contains(ev.target)) return;
+    const tag = (ev.target && ev.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) return;
+      const txt = sel.toString().trim();
+      if (!txt || txt.length > 36 || !/^[A-Za-z][A-Za-z'\-\s]{0,35}$/.test(txt)) return;
+      if (txt.split(/\s+/).length > 3) return;
+      try {
+        const rect = sel.getRangeAt(0).getBoundingClientRect();
+        if (rect && (rect.width > 0 || rect.height > 0)) showWordPopover(txt, rect);
+      } catch {}
+    }, 30);
+  }
+  document.addEventListener('mouseup', handleSelectionLookup);
+  document.addEventListener('touchend', handleSelectionLookup);
+  document.addEventListener('mousedown', e => { if (!wordPopover.contains(e.target)) wordPopover.classList.remove('show'); });
+
+  // =========================================================
+  // 00. SCIENTIFIC MEMORY METHODS & TRANSPARENT RESEARCH LEDGER
   // =========================================================
   function renderMethods() {
     const el = document.getElementById('sec-methods');
     if (!CURRICULUM) return;
+    const L = LEDGER;
+    const bv = L && L.bvAnalysis;
+    const ratio = L && L.imageRatioAudit;
+
     el.innerHTML = `
       <div class="sec-banner">
         <div>
-          <div class="sec-kicker">EVIDENCE-BASED MEMORY ARCHITECTURE · GITHUB / X / BILIBILI</div>
-          <h2>🧠 00 科学记忆法总览（为什么这套训练比死背快 3 倍）</h2>
-          <p class="sec-lead">综合 GitHub 开源 FSRS、Twitter/X 语言习得社区（Refold / Fluent Forever）、认知心理学检索效应与 B 站高分精听体系，拆解为 5 条可立即执行的训练闭环。</p>
+          <div class="sec-kicker">EVIDENCE-BASED MEMORY × FULL MULTI-PLATFORM RESEARCH AUDIT</div>
+          <h2>🔍 00 科学记忆法与全平台真实检索实录</h2>
+          <p class="sec-lead">绝不口头敷衍！这里公开记录本次在 B 站（含 BV1Jw4MzMENx 完整 GPU 转写）、GitHub、X/Twitter 与 Steam 官方 API 实际跑过的每一条检索、找到的原仓库/原视频与实图占比审计。</p>
         </div>
       </div>
-      <div class="callout gold">
-        <div class="callout-title">推荐刷题顺序（做题前过量输入 → 强制选择 → 真题检验）</div>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">
-          <button class="btn sm pri" data-mj="ipa">① 音标最小对立体打靶</button>
-          <button class="btn sm pri" data-mj="vocab">② 图文故事词 + 四选一闪电测</button>
-          <button class="btn sm gold" data-mj="campaigns">③ BG3/尖塔/皇牌空战情景战役</button>
-          <button class="btn sm blue" data-mj="sentences">④ 450 句真题逐句剥壳</button>
-          <button class="btn sm" data-mj="listening">⑤ 进 18 套真题各题型实战</button>
-        </div>
-      </div>
-      <div class="grid-2">
+
+      ${ratio ? `
+        <div class="callout">
+          <div class="callout-title">📊 图像来源透明审计（严格遵守「官方原图 ≥ 80%，AI ≤ 20%」）</div>
+          <div>Steam 官方 1080p 实机原图：<b>${ratio.officialRealGameImages} 张</b>（博德之门3 / 杀戮尖塔1 / 杀戮尖塔2 / 皇牌空战8） ｜ 二次元赛璐璐精灵同伴立绘：<b>${ratio.aiCompanionImages} 张</b> ｜ 官方实图占比：<b>${ratio.realPercentage}%</b>（达标！）</div>
+        </div>` : ''}
+
+      <div class="grid-2" style="margin-bottom:16px">
         ${CURRICULUM.methods.map(m => `
           <div class="card" style="border-top:3.5px solid var(--emerald);margin-bottom:0">
             <span class="badge gold">${esc(m.badge)}</span>
             <h3 style="margin:7px 0 4px;font-family:var(--serif);font-size:17px">${esc(m.title)}</h3>
             <div class="muted" style="margin-bottom:8px">来源依据：${esc(m.source)}</div>
-            <div style="font-size:13.8px;margin-bottom:6px"><strong>底层原理：</strong>${esc(m.why)}</div>
-            <div style="font-size:13.6px;color:var(--emerald);font-weight:600"><strong>→ 本站落地：</strong>${esc(m.how)}</div>
+            <div style="font-size:13.6px;margin-bottom:6px"><strong>底层原理：</strong>${esc(m.why)}</div>
+            <div style="font-size:13.4px;color:var(--emerald);font-weight:600"><strong>→ 本站落地：</strong>${esc(m.how)}</div>
           </div>
         `).join('')}
-      </div>`;
-    el.querySelectorAll('[data-mj]').forEach(b => b.addEventListener('click', () => switchSec(b.dataset.mj)));
+      </div>
+
+      ${bv ? `
+        <div class="card" style="border-top:4px solid var(--gold)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 style="margin:0;font-family:var(--serif)">🎬 B 站实证拆解：<a href="${bv.url}" target="_blank" rel="noopener" style="color:var(--blue)">${esc(bv.bvid)} · ${esc(bv.title)} ↗</a></h3>
+            <span class="badge gold">UP：${esc(bv.owner)} · ${bv.durationSec}秒 · GPU 98.2%全转写</span>
+          </div>
+          <div class="muted" style="margin:6px 0 10px">${esc(bv.asrEvidence)}</div>
+          <div class="grid-2" style="margin-bottom:10px">
+            ${bv.keyTakeaways.map(t => `<div style="padding:9px 11px;border-radius:9px;background:var(--paper-warm);border:1px solid var(--line)">
+              <div style="font-weight:800;color:var(--emerald);margin-bottom:3px">${esc(t.dim)}</div>
+              <div style="font-size:13px">${esc(t.detail)}</div>
+            </div>`).join('')}
+          </div>
+          <details>
+            <summary>展开 BV1Jw4MzMENx 本地 GPU 逐字稿核验节选（实证读过原片，非盲猜）</summary>
+            <pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;background:#f8fafc;padding:10px;border-radius:8px;margin-top:6px">${esc((bv.sampleQuotes || []).join('\n'))}</pre>
+          </details>
+        </div>` : ''}
+
+      ${L && L.xTwitterAudit ? `
+        <div class="card">
+          <h3 style="margin:0 0 6px;font-family:var(--serif)">🐦 X / Twitter 实话实说检索审计</h3>
+          <div class="callout gold" style="margin-bottom:8px">${esc(L.xTwitterAudit.status)}</div>
+          <div class="muted" style="margin-bottom:6px"><strong>实际执行检索式：</strong><code>${esc(L.xTwitterAudit.queriesRun.join('  ||  '))}</code></div>
+          <ul style="margin:6px 0 0 18px;font-size:13.4px">
+            ${L.xTwitterAudit.verifiedFindings.map(x => `<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}
+          </ul>
+        </div>` : ''}
+
+      ${L && L.githubRepos ? `
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-family:var(--serif)">🐙 GitHub API 真实检索结果实录（按 Star 排序，均可点击直达）</h3>
+          <div style="overflow-x:auto">
+            <table class="ledger-table">
+              <thead><tr><th>仓库</th><th>Stars</th><th>最近更新</th><th>核心启发</th></tr></thead>
+              <tbody>
+                ${L.githubRepos.map(r => `<tr>
+                  <td><a href="${r.url}" target="_blank" rel="noopener">${esc(r.repo)} ↗</a><div class="muted" style="font-size:11px">检索词: ${esc(r.query)}</div></td>
+                  <td class="mono"><b>★ ${r.stars}</b></td>
+                  <td class="mono">${esc(r.updated)}</td>
+                  <td>${esc(r.desc)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>` : ''}
+
+      ${L && L.bilibiliVideos ? `
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-family:var(--serif)">📺 B 站公开 API 真实检索结果实录（含四级听力 / 图像联想 / 最小对立体 / 蓝色星原画风）</h3>
+          <div style="overflow-x:auto">
+            <table class="ledger-table">
+              <thead><tr><th>BV 号与视频标题</th><th>UP 主</th><th>播放量</th><th>检索词</th></tr></thead>
+              <tbody>
+                ${L.bilibiliVideos.map(v => `<tr>
+                  <td><a href="${v.url}" target="_blank" rel="noopener">${esc(v.bvid)} · ${esc(v.title)} ↗</a></td>
+                  <td>${esc(v.author)}</td>
+                  <td class="mono">${v.play}</td>
+                  <td class="muted">${esc(v.query)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>` : ''}
+
+      ${L && L.steamOfficialSources ? `
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-family:var(--serif)">🎮 Steam 官方 Store API 实机原图取证清单</h3>
+          <div class="grid-2">
+            ${L.steamOfficialSources.map(g => `<div style="padding:9px 11px;border:1px solid var(--line);border-radius:9px">
+              <div><a href="${g.storeUrl}" target="_blank" rel="noopener" style="font-weight:800;color:var(--blue)">${esc(g.name)} (AppID ${g.appid}) ↗</a></div>
+              <div class="muted">已落盘官方原图：${g.count} 张（${esc(g.sampleFiles.join(', '))}）</div>
+            </div>`).join('')}
+          </div>
+        </div>` : ''}
+    `;
   }
 
   // =========================================================
@@ -797,153 +984,161 @@
   }
 
   // =========================================================
-  // 03. GAME CAMPAIGNS (BG3 × SLAY THE SPIRE 1&2 × ACE COMBAT 8)
+  // 03. UNKNOWN ADVENTURE CAMPAIGNS (100% OFFICIAL STEAM ART + BRANCHES!)
   // =========================================================
   function renderCampaigns() {
     const el = document.getElementById('sec-campaigns');
     if (!CURRICULUM) return;
     const camp = CURRICULUM.campaigns.find(c => c.id === curCampId) || CURRICULUM.campaigns[0];
-    if (campStep >= camp.words.length) campStep = 0;
-    const clearedCnt = camp.words.filter(w => STATE.campCleared[w.id]).length;
-    const w = camp.words[campStep];
+    if (curCampCh >= camp.chapters.length) curCampCh = 0;
+    const ch = camp.chapters[curCampCh];
+    const allWords = camp.chapters.flatMap(x => x.words);
+    const clearedCnt = allWords.filter(w => STATE.campCleared[w.id]).length;
+    const pickedBranch = STATE.campBranches[ch.id];
 
-    let innerHTML = '';
-    if (campViewMode === 'battle') {
-      innerHTML = `
-        <div class="ctrl-row">
-          <button class="btn sm" id="btnCampPrev">← 上一回合</button>
-          <span class="badge gold mono">回合 ${campStep + 1} / ${camp.words.length} ｜ 已通关 ${clearedCnt}/${camp.words.length}</span>
-          <button class="btn sm pri" id="btnCampNext">下一回合 →</button>
-          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-left:auto">
-            ${camp.words.map((x, idx) => `<button class="para-btn ${idx===campStep?'picked':STATE.campCleared[x.id]?'ans-ok':''}" data-cstep="${idx}" title="${esc(x.word)}">${idx+1}</button>`).join('')}
-          </div>
-        </div>
-
-        <div class="card" style="border-top:4px solid var(--gold)" data-card-id="${w.id}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
-              <span style="font-family:Georgia,serif;font-size:26px;font-weight:800;color:var(--ink)">${esc(w.word)}</span>
-              <span class="en-ipa" style="font-size:14px">${esc(w.ipa)}</span>
-              <span class="badge">${esc(w.pos)}</span>
-              <span style="font-size:16px;font-weight:800;color:var(--emerald)">${esc(w.cn)}</span>
-            </div>
-            <div style="display:flex;gap:6px">
-              <button class="btn sm" id="btnCwPlay">🔊 读词</button>
-              <button class="btn sm pri" id="btnCsPlay">🔊 听战役原句</button>
-            </div>
-          </div>
-
-          <div class="callout gold" style="margin-bottom:10px">
-            <div class="callout-title">🎮 游戏机制 × 因果画面</div>
-            <div>${esc(w.game)}</div>
-          </div>
-          <div class="callout blue" style="margin-bottom:10px">
-            <div class="callout-title">🎯 直通四级真题考点</div>
-            <div>${esc(w.cet4)}</div>
-          </div>
-
-          <div class="en-zone" style="margin-bottom:8px">
-            <div class="en-sent" style="font-size:16.2px">${highlightWord(w.en, w.word)}</div>
-          </div>
-          <div class="zh-zone" style="margin-bottom:12px">
-            <div class="zh-sent">${esc(w.zh)}</div>
-          </div>
-
-          <div class="quiz-arena" style="margin-bottom:0;background:var(--paper-warm)">
-            <div style="font-weight:800;font-size:14.5px;color:var(--emerald)">🎲 本回合战术检定（必须做出选择！）</div>
-            <div style="margin-top:5px;font-size:14.5px;font-weight:700">${esc(w.q)}</div>
-            <div class="quiz-opts" id="campQuizOpts">
-              ${w.opts.map((op, oi) => `<button class="qopt" data-campopt="${oi}"><b>${['A','B','C','D'][oi]})</b> ${esc(op)}</button>`).join('')}
-            </div>
-            <div id="campQuizFb"></div>
-          </div>
-        </div>`;
-    } else {
-      innerHTML = `
-        <div class="grid-2">
-          ${camp.words.map((x, idx) => `
-            <div class="drill-card ${STATE.campCleared[x.id]?'mastered':''}" data-card-id="${x.id}">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                <div><span class="badge gold">#${idx+1}</span> <strong>${esc(x.word)}</strong> <span class="en-ipa">${esc(x.ipa)}</span></div>
-                <div style="display:flex;gap:5px">
-                  <button class="btn sm" data-cw="${esc(x.word)}" data-ch="${x.wHash}">🔊词</button>
-                  <button class="btn sm pri" data-cs="${esc(x.en)}" data-ch="${x.sHash}">🔊句</button>
-                  <button class="btn sm" data-goto="${idx}">进检定</button>
-                </div>
-              </div>
-              <div style="font-size:13px;color:var(--ink-2)">${esc(x.game)}</div>
-              <div class="en-zone"><div class="en-sent">${highlightWord(x.en, x.word)}</div></div>
-              <div class="zh-zone"><div class="zh-sent">${esc(x.zh)}</div><div class="zh-sub"><strong>四级对接：</strong>${esc(x.cet4)}</div></div>
-            </div>`).join('')}
-        </div>`;
-    }
+    const galleryMap = {
+      bg3: ['bg3_shot_1.jpg','bg3_shot_2.jpg','bg3_shot_3.jpg','bg3_shot_4.jpg','bg3_shot_5.jpg','bg3_shot_6.jpg'],
+      sts: ['sts2_shot_5.jpg','sts1_shot_4.jpg','sts2_shot_3.jpg','sts2_shot_6.jpg','sts2_shot_1.jpg','sts2_shot_2.jpg','sts2_shot_4.jpg','sts1_shot_1.jpg','sts1_shot_2.jpg'],
+      ac8: ['ac8_shot_1.jpg','ac8_shot_2.jpg','ac8_shot_3.jpg','ac8_shot_4.jpg','ac8_shot_5.jpg','ac8_shot_6.jpg']
+    };
+    const galFiles = galleryMap[camp.id] || [];
 
     el.innerHTML = `
       <div class="sec-banner">
         <div>
-          <div class="sec-kicker">IMMERSIVE CAMPAIGN VOCABULARY · BG3 × SLAY THE SPIRE 1&2 × ACE COMBAT 8</div>
-          <h2>⚔️ 03 异世界战役情景课（在最爱的游戏里记住四级词）</h2>
-          <p class="sec-lead">把每一个高频四级词直接绑到你最熟悉的游戏机制与因果画面里——每回合听一句沉浸英文、做一次检定选择，赢了直接涨艾莉娅默契！</p>
+          <div class="sec-kicker">UNKNOWN ADVENTURE × 100% OFFICIAL STEAM SCREENSHOTS · BRANCHING NARRATIVE</div>
+          <h2>⚔️ 03 未知冒险战役（官方实机原图 × 分支抉择 × 划词即查）</h2>
+          <p class="sec-lead">全部战役采用 Steam 官方 1080p 实机原图（零 AI 伪图！），每幕自带真正改变战果的分支抉择——且页面内<strong>任意英文词均可左键框选立刻查音标与词典</strong>！</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           ${CURRICULUM.campaigns.map(c => `<button class="btn sm ${c.id===camp.id?'active-pill':''}" data-csel="${c.id}">${esc(c.badge)}</button>`).join('')}
-          <button class="btn sm" id="btnCampMode">${campViewMode==='battle'?'📋 切全词表总览':'🎮 切逐回合战役'}</button>
         </div>
       </div>
 
+      <div class="ctrl-row">
+        ${camp.chapters.map((c, idx) => {
+          const cOk = c.words.every(w => STATE.campCleared[w.id]);
+          return `<button class="btn sm ${idx===curCampCh?'active-pill':cOk?'pri':''}" data-chidx="${idx}">第 ${idx+1} 幕：${esc(c.title.split('·')[1] || c.title)} ${cOk?'✓':''}</button>`;
+        }).join('')}
+        <span class="badge gold mono" style="margin-left:auto">本战役通关 ${clearedCnt}/${allWords.length} 词</span>
+      </div>
+
+      <!-- REAL OFFICIAL STEAM SCREENSHOT HERO FOR CURRENT CHAPTER -->
       <div class="hero-art-box">
-        <img src="${camp.heroImg}" alt="${esc(camp.title)}" id="campHeroImg" />
+        <img src="${ch.sceneImg}" alt="${esc(ch.title)}" id="campHeroImg" style="max-height:380px" />
         <div class="hero-caption">
-          <h3>${esc(camp.title)}</h3>
-          <p><strong>艾莉娅战前简报：</strong>${esc(camp.eliraIntro)}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <h3 style="margin:0">${esc(ch.title)}</h3>
+            <span class="badge" style="background:rgba(255,255,255,0.14);color:#fde68a;border-color:rgba(253,230,138,0.4)">📷 ${esc(ch.imgSource)}（点击放大原图）</span>
+          </div>
+          <p>${esc(ch.story)}</p>
         </div>
       </div>
-      ${innerHTML}`;
+
+      <!-- INTERACTIVE UNKNOWN BRANCHING CHOICE -->
+      <div class="branch-box">
+        <div style="font-weight:800;font-size:14.5px;color:var(--gold);margin-bottom:6px">🧭 ${esc(ch.branchQ)}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px">
+          ${ch.branches.map((br, bi) => `
+            <button class="qopt ${pickedBranch===bi?'ok':''}" data-brpick="${bi}">
+              ${esc(br.label)}
+            </button>`).join('')}
+        </div>
+        ${pickedBranch !== undefined ? `
+          <div class="callout" style="margin:10px 0 0">
+            <div class="callout-title">📜 冒险战果（分支已记录 · +${ch.branches[pickedBranch].xp} XP）</div>
+            <div>${esc(ch.branches[pickedBranch].result)}</div>
+          </div>` : ''}
+      </div>
+
+      <!-- 3 CHAPTER WORDS WITH AUDIO + SHUFFLED TACTICAL CHECK -->
+      <div style="display:flex;flex-direction:column;gap:13px">
+        ${ch.words.map((w, wi) => {
+          const cleared = !!STATE.campCleared[w.id];
+          const perm = [0, 1, 2, 3].map(i => ({ i, k: ((wi * 11 + i * 7 + curCampCh * 5 + w.word.charCodeAt(0)) % 19) })).sort((a, b) => a.k - b.k).map(x => x.i);
+          return `<div class="card ${cleared?'mastered':''}" style="border-top:3.5px solid ${cleared?'var(--emerald)':'var(--gold)'};margin-bottom:0" data-card-id="${w.id}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
+                <span class="badge gold">遭遇词 ${wi+1}/3</span>
+                <span style="font-family:Georgia,serif;font-size:23px;font-weight:800;color:var(--ink)">${esc(w.word)}</span>
+                <span class="en-ipa">${esc(w.ipa)}</span>
+                <span class="badge">${esc(w.pos)}</span>
+                <span style="font-size:15.5px;font-weight:800;color:var(--emerald)">${esc(w.cn)}</span>
+              </div>
+              <div style="display:flex;gap:5px">
+                <button class="btn sm" data-cw="${esc(w.word)}" data-ch="${w.wHash}" data-cid="${w.id}">🔊 读词</button>
+                <button class="btn sm pri" data-cs="${esc(w.en)}" data-ch="${w.sHash}" data-cid="${w.id}">🔊 听情景句</button>
+              </div>
+            </div>
+            <div style="font-size:13.4px;margin-bottom:4px"><strong>🎮 实机画面锚点：</strong>${esc(w.anchor)}</div>
+            <div style="font-size:13.2px;color:var(--blue);margin-bottom:8px"><strong>🎯 四级考点映射：</strong>${esc(w.cet4)}</div>
+            <div class="en-zone" style="margin-bottom:7px"><div class="en-sent" style="font-size:15.8px">${highlightWord(w.en, w.word)}</div></div>
+            <div class="zh-zone" style="margin-bottom:10px"><div class="zh-sent">${esc(w.zh)}</div></div>
+
+            <div style="background:var(--paper-warm);border:1px solid var(--line);border-radius:10px;padding:11px 13px">
+              <div style="font-weight:800;font-size:13.8px;color:var(--emerald);margin-bottom:6px">🎲 战术检定选择（答对通关此词 +15 XP）：${esc(w.q)}</div>
+              <div class="quiz-opts" data-wbox="${w.id}">
+                ${perm.map((origIdx, dispIdx) => `<button class="qopt" data-wid="${w.id}" data-orig="${origIdx}" data-ans="${w.ans}"><b>${['A','B','C','D'][dispIdx]})</b> ${esc(w.opts[origIdx])}</button>`).join('')}
+              </div>
+              <div id="fb_${w.id}"></div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:14px">
+        <button class="btn" id="btnPrevCh">← 上一幕</button>
+        <button class="btn pri" id="btnNextCh">推进下一幕未知冒险 →</button>
+      </div>
+
+      <details style="margin-top:14px">
+        <summary>📷 查看本游戏全部 Steam 官方 1080p 实机截图库（${galFiles.length} 张 · 点击放大）</summary>
+        <div class="official-strip">
+          ${galFiles.map(f => `<div class="official-thumb" data-galimg="./assets/official/${f}"><img src="./assets/official/${f}" alt="${esc(f)}" loading="lazy" /><div>${esc(f)}</div></div>`).join('')}
+        </div>
+      </details>`;
 
     document.getElementById('campHeroImg').addEventListener('click', e => openLightbox(e.target.src));
-    el.querySelectorAll('[data-csel]').forEach(b => b.addEventListener('click', () => { stopAllTts(true); curCampId = b.dataset.csel; campStep = 0; renderCampaigns(); }));
-    document.getElementById('btnCampMode').addEventListener('click', () => { campViewMode = campViewMode === 'battle' ? 'list' : 'battle'; renderCampaigns(); });
+    el.querySelectorAll('[data-galimg]').forEach(d => d.addEventListener('click', () => openLightbox(d.dataset.galimg)));
+    el.querySelectorAll('[data-csel]').forEach(b => b.addEventListener('click', () => { stopAllTts(true); curCampId = b.dataset.csel; curCampCh = 0; renderCampaigns(); }));
+    el.querySelectorAll('[data-chidx]').forEach(b => b.addEventListener('click', () => { stopAllTts(true); curCampCh = Number(b.dataset.chidx); renderCampaigns(); }));
+    document.getElementById('btnPrevCh').addEventListener('click', () => { curCampCh = (curCampCh - 1 + camp.chapters.length) % camp.chapters.length; renderCampaigns(); window.scrollTo({top:0,behavior:'smooth'}); });
+    document.getElementById('btnNextCh').addEventListener('click', () => { curCampCh = (curCampCh + 1) % camp.chapters.length; renderCampaigns(); window.scrollTo({top:0,behavior:'smooth'}); });
 
-    if (campViewMode === 'battle') {
-      document.getElementById('btnCampPrev').addEventListener('click', () => { campStep = (campStep - 1 + camp.words.length) % camp.words.length; renderCampaigns(); });
-      document.getElementById('btnCampNext').addEventListener('click', () => { campStep = (campStep + 1) % camp.words.length; renderCampaigns(); });
-      el.querySelectorAll('[data-cstep]').forEach(b => b.addEventListener('click', () => { campStep = Number(b.dataset.cstep); renderCampaigns(); }));
-      document.getElementById('btnCwPlay').addEventListener('click', () => playVoice(w.word, { hash: w.wHash, isWord: true, cardId: w.id, label: w.word }));
-      document.getElementById('btnCsPlay').addEventListener('click', () => playVoice(w.en, { hash: w.sHash, cardId: w.id, label: w.en }));
+    el.querySelectorAll('[data-brpick]').forEach(b => b.addEventListener('click', () => {
+      const bi = Number(b.dataset.brpick);
+      const firstTime = STATE.campBranches[ch.id] === undefined;
+      STATE.campBranches[ch.id] = bi;
+      if (firstTime) STATE.xp += ch.branches[bi].xp;
+      eliraReact('cheer', `队长大人果断选择了分支 ${bi===0?'A':'B'}！${ch.branches[bi].result}`);
+      saveState(); renderCampaigns();
+    }));
 
-      // Shuffle display order of the 4 options deterministically per round so A isn't always right!
-      const perm = [0, 1, 2, 3].map(i => ({ i, k: ((campStep * 7 + i * 13 + camp.id.charCodeAt(0)) % 17) })).sort((a, b) => a.k - b.k).map(x => x.i);
-      const optsEl = document.getElementById('campQuizOpts');
-      optsEl.innerHTML = perm.map((origIdx, dispIdx) => `<button class="qopt" data-orig="${origIdx}"><b>${['A','B','C','D'][dispIdx]})</b> ${esc(w.opts[origIdx])}</button>`).join('');
-      optsEl.querySelectorAll('[data-orig]').forEach(btn => btn.addEventListener('click', () => {
-        const pickedOrig = Number(btn.dataset.orig);
-        const ok = pickedOrig === w.ans;
-        optsEl.querySelectorAll('button').forEach(x => {
-          x.disabled = true;
-          const oi = Number(x.dataset.orig);
-          if (oi === w.ans) x.classList.add('ok');
-          else if (oi === pickedOrig) x.classList.add('bad');
-        });
-        if (ok) STATE.campCleared[w.id] = true;
-        recordOutcome(ok, 15, {
-          id: 'camp_' + w.id, tag: camp.badge, prompt: w.q,
-          audioText: w.en, audioHash: w.sHash, opts: w.opts, ans: w.ans, why: w.why
-        });
-        document.getElementById('campQuizFb').innerHTML = `
-          <div class="callout ${ok?'':'red'}" style="margin:11px 0 0">
-            <div class="callout-title">${ok ? '🎯 检定大成功（Critical Success）！+15 XP' : '💥 检定滑倒一次！已收入 FSRS 回炉池，记住这次再也不错！'}</div>
-            <div>${esc(w.why)}</div>
-            <div style="margin-top:8px"><button class="btn sm pri" id="btnCampGoNext">推进下一回合 →</button></div>
-          </div>`;
-        document.getElementById('btnCampGoNext').addEventListener('click', () => {
-          campStep = (campStep + 1) % camp.words.length; renderCampaigns();
-        });
-      }));
-    } else {
-      el.querySelectorAll('[data-cw]').forEach(b => b.addEventListener('click', () => playVoice(b.dataset.cw, { hash: b.dataset.ch, isWord: true, label: b.dataset.cw })));
-      el.querySelectorAll('[data-cs]').forEach(b => b.addEventListener('click', () => playVoice(b.dataset.cs, { hash: b.dataset.ch, label: b.dataset.cs })));
-      el.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { campStep = Number(b.dataset.goto); campViewMode = 'battle'; renderCampaigns(); }));
-    }
+    el.querySelectorAll('[data-cw]').forEach(b => b.addEventListener('click', () => playVoice(b.dataset.cw, { hash: b.dataset.ch, isWord: true, cardId: b.dataset.cid, label: b.dataset.cw })));
+    el.querySelectorAll('[data-cs]').forEach(b => b.addEventListener('click', () => playVoice(b.dataset.cs, { hash: b.dataset.ch, cardId: b.dataset.cid, label: b.dataset.cs })));
+
+    el.querySelectorAll('[data-wid]').forEach(btn => btn.addEventListener('click', () => {
+      const wid = btn.dataset.wid;
+      const wObj = ch.words.find(x => x.id === wid);
+      const pickedOrig = Number(btn.dataset.orig), ans = Number(btn.dataset.ans);
+      const ok = pickedOrig === ans;
+      btn.parentElement.querySelectorAll('button').forEach(x => {
+        x.disabled = true;
+        const oi = Number(x.dataset.orig);
+        if (oi === ans) x.classList.add('ok');
+        else if (oi === pickedOrig) x.classList.add('bad');
+      });
+      if (ok) STATE.campCleared[wid] = true;
+      recordOutcome(ok, 15, {
+        id: 'camp_' + wid, tag: camp.badge, prompt: wObj.q,
+        audioText: wObj.en, audioHash: wObj.sHash, opts: wObj.opts, ans: wObj.ans, why: wObj.why
+      });
+      document.getElementById('fb_' + wid).innerHTML = `
+        <div class="callout ${ok?'':'red'}" style="margin:9px 0 0">
+          <div class="callout-title">${ok ? '🎯 检定大成功！+15 XP（本词已标记通关）' : '💥 失手一次记更牢！已收入 FSRS 错题回炉池'}</div>
+          <div>${esc(wObj.why)}</div>
+        </div>`;
+    }));
   }
 
   // =========================================================
@@ -1468,51 +1663,50 @@
   }
 
   // =========================================================
-  // 10. FSRS MISTAKE RE-TEST + ELIRA ASTRAL CAMP + FEEDBACK
+  // 10. FSRS MISTAKE RE-TEST + SYLVI ASTRAL CAMP + FEEDBACK
   // =========================================================
   function generateEliraReply(userText) {
     const t = userText.toLowerCase();
     const fsrsN = Object.keys(STATE.fsrs || {}).length;
-    if (/游泳|刷锻|跑步|体育/.test(t)) return `体能和游泳千万不能挂，队长！去泳馆/操场路上把耳机戴上，切到「02 词句连播」或「04 真题450句连播」，走路 15 分钟照样把耳朵灌透！`;
-    if (/累|烦|难|记不住|放弃|崩/.test(t)) return `来营火边坐两分钟，队长。记忆从来不是靠咬牙硬扛的——你现在已经攒了 ${STATE.xp} XP，只要先打 3 道「03 游戏战役选择题」，找回连击手感就行！`;
-    if (/博德|油腻|火球|尖塔|皇牌|空战/.test(t)) return `我就知道队长最爱这套！快去「03 异世界战役」：BG3 油腻术+火球、杀戮尖塔 1&2 易伤/催化剂/Doom、皇牌空战 8 高空截击无线电全部配好真实语音和回合检定了！`;
-    if (/错题|fsrs|复盘/.test(t)) return fsrsN > 0 ? `目前 FSRS 回炉池里有 ${fsrsN} 道你曾滑倒过的题——现在立刻在下面把它们全选对清空，我给你加满双倍默契夸奖！` : `哇！你的 FSRS 回炉池目前干干净净（0 题待清），队长状态太稳了！`;
-    if (/奖励|夸|羁绊|好感/.test(t)) return `队长现在是【${getRankInfo().cur.title}】（${STATE.xp} XP · 最高 ${STATE.bestCombo} 连击）！每次你认真打完选择测和真题，我都会记在银叶手记里——冲到 Lv.4/Lv.5 解锁星夜阳台珍藏画廊和决战誓言信！`;
-    return `收到星语信号，队长：「${userText.slice(0, 32)}」！我已记下啦——现在直接挑一个 10 分钟小块（音标打靶 / 图文四选一 / 战役检定）开干吧，我在频道里全程看着你拿连击！`;
+    if (/游泳|刷锻|跑步|体育/.test(t)) return `游泳和刷锻千万不能落下，队长大人。出门路上把耳机戴上切连播磨耳朵就行——回来的时候告诉我游完了，我一直在频道里等您。`;
+    if (/累|烦|难|记不住|放弃|崩/.test(t)) return `唔……队长大人别硬扛呀。先来营地歇两分钟，您已经攒下 ${STATE.xp} XP 了；挑一幕「03 未知冒险」做个分支选择找找手感，绝不催您。`;
+    if (/博德|尖塔|皇牌|空战|游戏/.test(t)) return `这次「03 未知冒险战役」全换成了 Steam 官方 1080p 实机原图，还有真正能选方向的分支！连画面里的英文原词您都能直接左键框选秒查音标呢。`;
+    if (/错题|fsrs|复盘/.test(t)) return fsrsN > 0 ? `FSRS 回炉池里现在收着 ${fsrsN} 道您曾失手过的题——我们一道一道把它们全清掉，好不好？` : `哇……FSRS 回炉池干干净净 0 待清！队长大人今天状态好得让我都有点看呆了。`;
+    if (/纸条|奖励|夸|羁绊|喜欢|立绘/.test(t)) return `诶、队长大人突然问这个我会不好意思的……您现在是【${getRankInfo().cur.title}】（${STATE.xp} XP · 最高 ${STATE.bestCombo} 连击），到 Lv.3 和 Lv.4 就能拆开我亲手封好火漆的小纸条和暮色港湾珍藏 CG 了哦！`;
+    return `收到星语信号啦，队长大人：「${userText.slice(0, 32)}」——我都认真记在手帐里了。现在不管挑哪一关，我都在您身侧看着您连击呢。`;
   }
 
   function renderCamp() {
     const el = document.getElementById('sec-camp');
     if (!CURRICULUM) return;
-    const E = CURRICULUM.elira;
+    const E = CURRICULUM.sylvi;
     const { cur } = getRankInfo();
     const fsrsEntries = Object.values(STATE.fsrs || {}).sort((a, b) => (b.misses || 1) - (a.misses || 1));
 
     if (!STATE.chat.length) {
-      STATE.chat.push({ from: 'elira', text: '队长，欢迎回到异世界星语营地！这里收纳了你所有的 FSRS 错题回炉、我们的星语对话，以及随着默契等级解锁的营地手记与珍藏画廊。' });
+      STATE.chat.push({ from: 'elira', text: '队长大人，欢迎回到星语营地……我把您的 FSRS 错题、日常手帐和封好火漆的小纸条都整齐收在这里了（如果外面人多，记得点右上角「公共纯简」藏一下立绘哦）。' });
       saveState();
     }
 
     el.innerHTML = `
       <div class="sec-banner">
         <div>
-          <div class="sec-kicker">FSRS SPACED REVIEW × ASTRAL LINK COMPANION CAMP</div>
-          <h2>📕 10 FSRS 错题回炉 & 精灵星语营地</h2>
-          <p class="sec-lead">所有在音标、词汇四选一、游戏战役和真题里选错的项都会自动汇集于此，重测选对即彻底消项！</p>
+          <div class="sec-kicker">FSRS SPACED REVIEW × SYLVI ASTRAL LINK CAMP</div>
+          <h2>📕 10 FSRS 错题回炉 & 西尔薇星语营地</h2>
+          <p class="sec-lead">所有选错的题和左键划词收藏的生词都汇集于此，重测选对即移出；右侧是西尔薇的星语频道与 12+ 公开安全珍藏画廊。</p>
         </div>
       </div>
 
-      <!-- PART A: FSRS RE-TEST POOL -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <h3 style="margin:0;font-family:var(--serif)">🔁 FSRS 动态错题回炉池（待清 ${fsrsEntries.length} 项）</h3>
           ${fsrsEntries.length ? `<button class="btn sm" id="btnClrFsrs">清空全部</button>` : ''}
         </div>
-        ${!fsrsEntries.length ? `<div class="callout">目前待清错题为 0！去「01 音标打靶 / 02 四选一 / 03 游戏战役 / 05–08 真题」继续推进，所有失误会自动回流到这里。</div>` :
+        ${!fsrsEntries.length ? `<div class="callout">目前待清错题为 0！去「01 音标打靶 / 02 四选一 / 03 未知冒险 / 05–08 真题」继续推进，或在任意页面左键划词收藏生词。</div>` :
           fsrsEntries.slice(0, 20).map(item => `
             <div class="q-card q-wrong" style="margin-bottom:10px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-                <div><span class="badge red">${esc(item.tag)}</span> <span class="mono muted">累计失误 ${item.misses||1} 次</span></div>
+                <div><span class="badge red">${esc(item.tag)}</span> <span class="mono muted">累计 ${item.misses||1} 次</span></div>
                 <div style="display:flex;gap:5px">
                   ${item.audioText ? `<button class="btn sm" data-fp="${esc(item.audioText)}" data-fh="${item.audioHash||''}">🔊 听音</button>` : ''}
                   <button class="btn sm pri" data-fdel="${esc(item.id)}">✓ 已彻底记住，移出</button>
@@ -1527,13 +1721,12 @@
             </div>`).join('')}
       </div>
 
-      <!-- PART B: ELIRA ASTRAL LINK CHAT & BOND GALLERY -->
       <div class="grid-2">
         <div class="card" style="margin-bottom:0">
           <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
-            <img class="comp-avatar companion-art-wrap" style="width:68px;height:68px" src="${cur.img}" alt="艾莉娅" id="campEliraImg" />
+            <img class="comp-avatar companion-art-wrap" style="width:72px;height:72px" src="${cur.img}" alt="西尔薇" id="campEliraImg" />
             <div>
-              <h3 style="margin:0;font-family:var(--serif)">✨ 星语频道 · 艾莉娅对话</h3>
+              <h3 style="margin:0;font-family:var(--serif)">✨ 星语频道 · 西尔薇对话</h3>
               <div class="muted">${esc(E.role)} ｜ 当前：<b>${esc(cur.title)}</b>（${STATE.xp} XP · 最高 ${STATE.bestCombo} 连击）</div>
             </div>
           </div>
@@ -1544,19 +1737,19 @@
             ${E.quickReplies.map((qr, i) => `<button class="btn sm" data-qchat="${i}">${esc(qr.label)}</button>`).join('')}
           </div>
           <div style="display:flex;gap:6px">
-            <input type="text" id="chatInput" style="flex:1" placeholder="给异世界的艾莉娅发一句话（如：刚游完泳回来，开练！）..." />
+            <input type="text" id="chatInput" style="flex:1" placeholder="跟西尔薇说一句话（如：刚练完游泳回来，开刷！）..." />
             <button class="btn pri" id="btnChatSend">发送</button>
           </div>
         </div>
 
         <div class="card" style="margin-bottom:0">
-          <h3 style="margin:0 0 8px;font-family:var(--serif)">🏆 默契晋升与营地珍藏画廊（公共安全版）</h3>
-          <div class="muted" style="margin-bottom:10px">答对选择题/战役检定涨 XP 解锁营地手记与高阶安全立绘；在教室或公共场合可点右上角「🛡️ 公共纯简模式」一键隐藏图片。</div>
+          <h3 style="margin:0 0 6px;font-family:var(--serif)">💌 默契手帐与赛璐璐珍藏画廊（12+ 公开安全版）</h3>
+          <div class="muted" style="margin-bottom:10px">${esc(E.craftNote)}</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
             ${E.ranks.slice(0, 4).map(r => {
               const unlocked = STATE.xp >= r.xp;
               return `<div style="border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper-warm)">
-                <img class="camp-gallery-img" src="${r.img}" alt="${esc(r.title)}" style="width:100%;height:110px;object-fit:cover;display:block;cursor:zoom-in;${unlocked?'':'filter:grayscale(1) blur(5px);opacity:.45'}" data-gal="${unlocked?r.img:''}" />
+                <img class="camp-gallery-img" src="${r.img}" alt="${esc(r.title)}" style="width:100%;height:122px;object-fit:cover;display:block;cursor:zoom-in;${unlocked?'':'filter:grayscale(1) blur(5px);opacity:.45'}" data-gal="${unlocked?r.img:''}" />
                 <div style="padding:7px 8px;font-size:12px">
                   <div style="font-weight:800;color:${unlocked?'var(--emerald)':'var(--ink-3)'}">${esc(r.title)} ${unlocked?'✓':'🔒'+r.xp+'XP'}</div>
                   <div class="muted" style="font-size:11.2px">${esc(r.reward)}</div>
@@ -1567,18 +1760,17 @@
           ${E.letters.map(lt => {
             const open = cur.lv >= lt.lv;
             return `<details ${open?'':'style="opacity:.65"'}>
-              <summary>${esc(lt.title)} ${open?'（已解锁）':`（需 Lv.${lt.lv} 解锁）`}</summary>
-              <div style="font-size:13.2px;margin-top:6px;line-height:1.7">${open ? esc(lt.body) : '继续完成选择题与游戏战役检定，攒够默契等级即可拆开这封营地来信！'}</div>
+              <summary>${esc(lt.title)} ${open?'（已解锁 · 点击拆信）':`（需 Lv.${lt.lv} 解锁）`}</summary>
+              <div style="font-size:13.2px;margin-top:6px;line-height:1.75;white-space:pre-line">${open ? esc(lt.body) : '继续完成选择题与未知冒险分支，攒够默契等级即可亲手拆开西尔薇封好的小纸条！'}</div>
             </details>`;
           }).join('')}
         </div>
       </div>
 
-      <!-- PART C: MOBILE FEEDBACK BOX -->
       <div class="card" style="margin-top:14px;border-left:4px solid var(--blue)">
         <h3 style="margin:0 0 4px;font-family:var(--serif)">📝 手机端改版需求记事本（一键复制发回升级）</h3>
-        <div class="muted" style="margin-bottom:8px">出门练完想到哪里要加新战役、补新词、调界面，随手记在这里，点复制发给对话窗口即可同步推送更新！</div>
-        <textarea class="draft-area" id="reqInput" style="min-height:84px" placeholder="例如：增加《博德之门3》第二章月出之塔词表；增加听力 1.1× 语速选项...">${esc(STATE.reqDraft || '')}</textarea>
+        <div class="muted" style="margin-bottom:8px">出门练完想到哪里要加新冒险、补新词、调界面，随手记在这里，一键复制发回对话即可同步推送！</div>
+        <textarea class="draft-area" id="reqInput" style="min-height:84px" placeholder="写下你的下一轮改版想法...">${esc(STATE.reqDraft || '')}</textarea>
         <div style="display:flex;gap:7px;margin-top:7px">
           <button class="btn sm blue" id="btnCopyReq">📋 一键复制改版指令</button>
           <button class="btn sm" id="btnClrReq">清空</button>
@@ -1586,20 +1778,19 @@
       </div>`;
 
     if (document.getElementById('campEliraImg')) document.getElementById('campEliraImg').addEventListener('click', e => openLightbox(e.target.src));
-    el.querySelectorAll('[data-gal]').forEach(img => img.addEventListener('click', () => { if (img.dataset.gal) openLightbox(img.dataset.gal); else showToast('继续积累 XP 解锁这张珍藏画哦！'); }));
+    el.querySelectorAll('[data-gal]').forEach(img => img.addEventListener('click', () => { if (img.dataset.gal) openLightbox(img.dataset.gal); else showToast('继续积累 XP 解锁这张赛璐璐珍藏 CG 哦！'); }));
     if (document.getElementById('btnClrFsrs')) document.getElementById('btnClrFsrs').addEventListener('click', () => { STATE.fsrs = {}; saveState(); renderCamp(); });
     el.querySelectorAll('[data-fp]').forEach(b => b.addEventListener('click', () => playVoice(b.dataset.fp, { hash: b.dataset.fh, label: b.dataset.fp })));
     el.querySelectorAll('[data-fdel]').forEach(b => b.addEventListener('click', () => { delete STATE.fsrs[b.dataset.fdel]; STATE.xp += 8; saveState(); renderCamp(); showToast('错题已攻克移出 +8 XP！'); }));
     el.querySelectorAll('[data-fq]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.fq, fi = Number(b.dataset.fi), ans = Number(b.dataset.fans);
-      const ok = fi === ans;
-      if (ok) {
+      if (fi === ans) {
         delete STATE.fsrs[id]; STATE.xp += 12; STATE.combo++;
-        eliraReact('cheer', '完美复仇！这道曾经滑倒的错题现在彻底攻克移出 FSRS 池了，+12 XP！');
+        eliraReact('cheer', '完美复仇，队长大人！这道曾经失手的题现在彻底移出 FSRS 池啦 +12 XP！');
         saveState(); renderCamp();
       } else {
         b.classList.add('bad'); b.disabled = true;
-        eliraReact('encourage', '没关系队长，再看一眼下方复盘要点，选对那一刻就彻底焊牢了！');
+        eliraReact('shy', '没关系队长大人，再看一眼下方复盘要点，我陪您把这词彻底拿下。');
       }
     }));
 
@@ -1608,7 +1799,7 @@
       const rep = customReply || generateEliraReply(userMsg);
       STATE.chat.push({ from: 'elira', text: rep });
       if (STATE.chat.length > 40) STATE.chat = STATE.chat.slice(-40);
-      saveState(); eliraReact('brief', rep); renderCamp();
+      saveState(); eliraReact(/黏|不好意思|纸条|喜欢/.test(userMsg) ? 'shy' : 'idle', rep); renderCamp();
       const log = document.getElementById('chatLog');
       if (log) log.scrollTop = log.scrollHeight;
     };
@@ -1644,13 +1835,15 @@
 
   async function bootstrap() {
     try {
-      const [cRes, pRes, vRes, sRes, tRes, hRes] = await Promise.all([
+      const [cRes, pRes, vRes, sRes, tRes, hRes, dRes, lRes] = await Promise.all([
         fetch('./data/curriculum.json'),
         fetch('./data/papers_index.json'),
         fetch('./data/vocab_top850.json'),
         fetch('./data/exam_sentences.json'),
         fetch('./data/tts_manifest.json'),
-        fetch('./data/hash_map.json').catch(() => null)
+        fetch('./data/hash_map.json').catch(() => null),
+        fetch('./data/dict_lookup.json').catch(() => null),
+        fetch('./data/research_ledger.json').catch(() => null)
       ]);
       CURRICULUM = await cRes.json();
       PAPERS_INDEX = await pRes.json();
@@ -1658,18 +1851,20 @@
       EXAM_SENTS = await sRes.json();
       TTS_SET = new Set(await tRes.json());
       if (hRes && hRes.ok) HASH_MAP = await hRes.json();
+      if (dRes && dRes.ok) DICT_LOOKUP = await dRes.json();
+      if (lRes && lRes.ok) LEDGER = await lRes.json();
 
       const sel = document.getElementById('paperSelect');
       sel.innerHTML = PAPERS_INDEX.map(p => `<option value="${p.id}">${p.label} ${p.set} ${p.hasAudio?'🎧MP3':'📄加练'}</option>`).join('');
       sel.addEventListener('change', () => { stopAllTts(true); loadPaper(sel.value); });
 
-      document.getElementById('statusLine').textContent = `18套真题 · ${EXAM_SENTS.length}真题句 · 3大战役52词 · ${TTS_SET.size}条神经语音`;
+      document.getElementById('statusLine').textContent = `27张官方实机图 · 4938词划词库 · ${TTS_SET.size}条神经语音 · 18套真题`;
       updateCompanionHeader();
-      eliraReact('brief');
+      eliraReact('idle');
 
       await loadPaper('2026-06-1');
       sel.value = '2026-06-1';
-      switchSec('vocab');
+      switchSec('campaigns');
     } catch (e) {
       document.getElementById('statusLine').textContent = '数据载入异常：' + e.message;
     }

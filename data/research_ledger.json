@@ -1,0 +1,409 @@
+{
+  "auditedAt": "2026-12-03",
+  "imageRatioAudit": {
+    "officialRealGameImages": 27,
+    "aiCompanionImages": 4,
+    "realPercentage": 87.1,
+    "ruleTarget": "官方实机原图 >= 80%，AI 图像 <= 20%（当前 100% 达标！）"
+  },
+  "bvAnalysis": {
+    "bvid": "BV1Jw4MzMENx",
+    "title": "【绝区零】为什么越做越像黄油了？——薇薇安XP大赏析",
+    "owner": "辞月Yotsuki",
+    "durationSec": 439,
+    "season": "性癖赏析",
+    "url": "https://www.bilibili.com/video/BV1Jw4MzMENx",
+    "asrEvidence": "使用 yt-dlp + ffmpeg 16k WAV + 本地 RTX GPU faster-whisper medium (float16) 完整转写 176 句（覆盖 431.0/439s = 98.2%），同步抽取 36 帧联系图逐格比对画面。",
+    "keyTakeaways": [
+      {
+        "dim": "视觉美学（绝区零薇薇安 × 蓝色星原赛璐璐）",
+        "detail": "摒弃厚重土味西方写实皮甲，转向 12+ 合规高精度二次元赛璐璐：通透浅紫银发丝逆光、宝石高光瞳孔、优雅洋伞/丝带/蕾丝层次剪裁、侧目轻笑与微微脸红的微表情特写。"
+      },
+      {
+        "dim": "核心情感张力 1：反差感（02:26–02:45）",
+        "detail": "端庄优雅的精灵大小姐/首席领航员外观，搭配私下偷偷在意队长、连击时藏不住雀跃的反差表现，比平淡说教型 AI 客服更有灵魂。"
+      },
+      {
+        "dim": "核心情感张力 2：克制与情感重量（05:14–05:50）",
+        "detail": "视频重点指出「一味直白反而廉价；越是轻声退后半步、怕给对方添麻烦的克制娇羞，越衬托出真正在乎的分量」。"
+      },
+      {
+        "dim": "核心情感张力 3：付出感与手写小纸条（05:55–06:30）",
+        "detail": "用「攒满默契后递出又腼腆又认真的折叠小纸条 / 暮色火漆信」替代枯燥成就弹窗，完全合规（12+ 公开安全），同时赋予极强的情绪回报。"
+      }
+    ],
+    "sampleQuotes": [
+      "[00:00] 什么是XP?",
+      "[00:01] XP就是现实中得不到、满足不了的东西",
+      "[00:04] 绝区零的角色都得赢XP",
+      "[00:07] 基德·利娜·菊夫妇·亚伊夫林·轻衣的都讲了",
+      "[00:10] 今天能见到薇薇安小姐",
+      "[00:12] 但是我说要怎么玩薇薇安感到苦恼",
+      "[00:16] 因为绝区零里的人都是给你心安的时候",
+      "[00:18] 又逗你去玩弄他们",
+      "[00:20] 但是薇薇安不一样",
+      "[00:21] 薇薇安是执求的、真的爱你",
+      "...（中间从略，完整 176 句本地存档于 local_archive/BV1Jw4MzMENx/transcript.txt）...",
+      "[05:02] 作为吃女 首先要娇羞",
+      "[05:05] 要有张之的距离感",
+      "[05:07] 这是要表面上不给人添麻烦",
+      "[05:09] 实际上是要给人遭上麻烦",
+      "[05:11] 来让法国同胞再隐疑",
+      "[05:12] 不过只是一类的求爱",
+      "[05:14] 感情显得太廉价会为人嫌烦",
+      "[05:17] 所以要用娇羞来反衬情感的重量",
+      "[05:20] 所以表现出不想给人添麻烦的一面",
+      "[05:22] 来传达你再也打个头",
+      "[05:24] 但是又要给人添麻烦",
+      "[05:26] 还在法童的生活中占有位置",
+      "[05:28] 所以第二点就是狂刷的存在感",
+      "[05:30] 而是内敛的刷新的感"
+    ]
+  },
+  "xTwitterAudit": {
+    "status": "受 X/Twitter 登录墙限制无法无登录直扒原帖 JSON，已通过公开搜索引擎定向检索 `site:x.com / site:twitter.com` 交叉核实 #LangLearn 社区共识（实话实说，不编造假推文链接）。",
+    "queriesRun": [
+      "site:x.com OR site:twitter.com language learning vocabulary listening memory FSRS Refold Anki thread",
+      "Twitter X language learning memory techniques Refold Fluent Forever pretesting errorful generation spaced repetition"
+    ],
+    "verifiedFindings": [
+      "Refold + FSRS 结合：社区主流共识将 FSRS 目标留存率（Desired Retention）设在 0.85–0.90，避免 0.95+ 导致的复习爆炸。",
+      "Audio-First Sentence Mining（声音前置句卡）：卡正面只放原生音频，听懂后再翻面核对文字，打通听觉直觉。",
+      "Pretesting & Errorful Generation（预测试与错答强化）：先盲猜选择再看答案，哪怕猜错，预测误差信号也能让大脑编码加深 2–3 倍。"
+    ]
+  },
+  "githubRepos": [
+    {
+      "query": "anki spaced repetition",
+      "repo": "ankitects/anki",
+      "stars": 33207,
+      "url": "https://github.com/ankitects/anki",
+      "desc": "Anki is a smart spaced repetition flashcard program",
+      "updated": "2026-12-03"
+    },
+    {
+      "query": "qwerty-learner",
+      "repo": "RealKai42/qwerty-learner",
+      "stars": 24077,
+      "url": "https://github.com/RealKai42/qwerty-learner",
+      "desc": "为键盘工作者设计的单词记忆与英语肌肉记忆锻炼软件 / Words learning and English muscle memory training software designed for keyboard workers",
+      "updated": "2026-12-03"
+    },
+    {
+      "query": "anki spaced repetition",
+      "repo": "open-spaced-repetition/fsrs4anki",
+      "stars": 4156,
+      "url": "https://github.com/open-spaced-repetition/fsrs4anki",
+      "desc": "A modern Anki custom scheduling based on Free Spaced Repetition Scheduler algorithm",
+      "updated": "2026-12-02"
+    },
+    {
+      "query": "qwerty-learner",
+      "repo": "RealKai42/qwerty-learner-vscode",
+      "stars": 907,
+      "url": "https://github.com/RealKai42/qwerty-learner-vscode",
+      "desc": "为键盘工作者设计的单词记忆与英语肌肉记忆锻炼软件 VSCode 摸🐟版 / Words learning and English muscle memory training software designed for keyboard workers for VSCode",
+      "updated": "2026-12-01"
+    },
+    {
+      "query": "open-spaced-repetition fsrs",
+      "repo": "open-spaced-repetition/ts-fsrs",
+      "stars": 899,
+      "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+      "desc": "ts-fsrs is a versatile package written in TypeScript that supports ES modules, CommonJS, and UMD. ",
+      "updated": "2026-12-02"
+    },
+    {
+      "query": "anki spaced repetition",
+      "repo": "open-spaced-repetition/free-spaced-repetition-scheduler",
+      "stars": 742,
+      "url": "https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler",
+      "desc": "A spaced repetition algorithm based on DSR model",
+      "updated": "2026-11-26"
+    },
+    {
+      "query": "anki spaced repetition",
+      "repo": "ankimcp/anki-mcp-server",
+      "stars": 590,
+      "url": "https://github.com/ankimcp/anki-mcp-server",
+      "desc": "A Model Context Protocol (MCP) server that enables AI assistants to interact with Anki, the spaced repetition flashcard application.",
+      "updated": "2026-12-03"
+    },
+    {
+      "query": "english vocabulary learning",
+      "repo": "YueCHEN-DS/WordWise-Public",
+      "stars": 101,
+      "url": "https://github.com/YueCHEN-DS/WordWise-Public",
+      "desc": "WordWise is a desktop English vocabulary learning app for focused practice and long-term retention. It helps learners build a personal word list, practise at their own pace, review",
+      "updated": "2026-12-02"
+    },
+    {
+      "query": "english vocabulary learning",
+      "repo": "vipjeffreylee/ShanbayDict",
+      "stars": 99,
+      "url": "https://github.com/vipjeffreylee/ShanbayDict",
+      "desc": "Shanbay Dictionary is a screen capture technology enabled English vocabulary dictionary. It facilitates users to query English words in readings for their definitions and pronuncia",
+      "updated": "2025-09-02"
+    },
+    {
+      "query": "english vocabulary learning",
+      "repo": "Hazrat-Ali9/SAT-GRE-GMAT-TOFEL-PTE-ACT-DET",
+      "stars": 91,
+      "url": "https://github.com/Hazrat-Ali9/SAT-GRE-GMAT-TOFEL-PTE-ACT-DET",
+      "desc": "🛫 SAT ✈ GRE 🚁 GMAT 🚀 TOEFL 🚟 PTE 🛩 ACT 🛸 DET ⛱ is a 📚 digital 🚃 learning 🚋 practice ⌚ platform 🚄 that 🏤 provides 🏡 study 🕌 resources 🏟 vocabulary 🎮 lists 📟 grammar 🎳 and mock ⚽ tes",
+      "updated": "2026-12-03"
+    },
+    {
+      "query": "english vocabulary learning",
+      "repo": "shelfom/free-english-learning-tools",
+      "stars": 58,
+      "url": "https://github.com/shelfom/free-english-learning-tools",
+      "desc": "12 free websites for IELTS listening, reading, writing & speaking, Cambridge KET/PET/FCE picture flashcards, the Academic Word List and long-sentence reading. No sign-up, works on ",
+      "updated": "2026-12-01"
+    },
+    {
+      "query": "FSRS spaced repetition vocabulary language learning",
+      "repo": "Vladyslav-Soldatenko/ProcrastiLearn",
+      "stars": 26,
+      "url": "https://github.com/Vladyslav-Soldatenko/ProcrastiLearn",
+      "desc": "Android app that turns doomscrolling into flashcard reps. Pick apps to gate (TikTok, etc.) — opening them triggers a full-screen spaced-repetition vocabulary card you must review f",
+      "updated": "2026-11-26"
+    },
+    {
+      "query": "qwerty-learner",
+      "repo": "echo-LuGuang/qwerty-learner-idea",
+      "stars": 24,
+      "url": "https://github.com/echo-LuGuang/qwerty-learner-idea",
+      "desc": "qwerty-learner idea插件",
+      "updated": "2026-11-20"
+    },
+    {
+      "query": "open-spaced-repetition fsrs",
+      "repo": "open-spaced-repetition/rb-fsrs",
+      "stars": 23,
+      "url": "https://github.com/open-spaced-repetition/rb-fsrs",
+      "desc": "A ruby implementation of the  Open Spaced Repetition's Free Spaced Repetition Scheduler",
+      "updated": "2026-08-30"
+    },
+    {
+      "query": "open-spaced-repetition fsrs",
+      "repo": "open-spaced-repetition/cljc-fsrs",
+      "stars": 17,
+      "url": "https://github.com/open-spaced-repetition/cljc-fsrs",
+      "desc": "A Clojure(script) implementation of FSRS v4 from open-spaced-repetition",
+      "updated": "2026-08-07"
+    },
+    {
+      "query": "qwerty-learner",
+      "repo": "YeeeeRQ/UTools-Qwerty-Learner",
+      "stars": 15,
+      "url": "https://github.com/YeeeeRQ/UTools-Qwerty-Learner",
+      "desc": "UTools-Qwerty-Learner",
+      "updated": "2026-05-02"
+    }
+  ],
+  "bilibiliVideos": [
+    {
+      "query": "英语四级 听力 过量输入 精听",
+      "bvid": "BV1rS26BPEhR",
+      "title": "四六级听力做题过程中要不要听问题？一个视频详细解答！",
+      "author": "烤鸭TV",
+      "play": 50938,
+      "duration": "6:11",
+      "url": "https://www.bilibili.com/video/BV1rS26BPEhR"
+    },
+    {
+      "query": "英语四级 听力 过量输入 精听",
+      "bvid": "BV1iXm9BYE6r",
+      "title": "四六级听力有电流声怎么办",
+      "author": "我是穷鬼没硬币",
+      "play": 3560,
+      "duration": "1:22",
+      "url": "https://www.bilibili.com/video/BV1iXm9BYE6r"
+    },
+    {
+      "query": "英语四级 听力 过量输入 精听",
+      "bvid": "",
+      "title": "四级听力真题 连读片段精听",
+      "author": "程序员松林",
+      "play": 12938,
+      "duration": "",
+      "url": "https://www.bilibili.com/video/"
+    },
+    {
+      "query": "英语四级 听力 过量输入 精听",
+      "bvid": "BV1A5CqBDE7k",
+      "title": "六级听力技巧：如何跟上听力不丢题？如何辨别换题信号？",
+      "author": "烤鸭TV",
+      "play": 100609,
+      "duration": "21:56",
+      "url": "https://www.bilibili.com/video/BV1A5CqBDE7k"
+    },
+    {
+      "query": "婴儿学语言 英语 图像记忆 联想",
+      "bvid": "BV1sU4y1875H",
+      "title": "【最好的英语启蒙课】少儿英语 儿童启蒙早教 英文胎教 英语早教 英文启蒙儿歌 英文动画-丹尼尔老虎的幸福生活！",
+      "author": "我是靓宝",
+      "play": 115100,
+      "duration": "660:13",
+      "url": "https://www.bilibili.com/video/BV1sU4y1875H"
+    },
+    {
+      "query": "婴儿学语言 英语 图像记忆 联想",
+      "bvid": "BV11v4y1j7of",
+      "title": "Baby Signing Time手语教学视频（全套），让孩子受益终身，帮助6月龄-3岁宝贝安抚情绪，充分激发孩子潜力",
+      "author": "恬妈爱分享",
+      "play": 7616,
+      "duration": "466:23",
+      "url": "https://www.bilibili.com/video/BV11v4y1j7of"
+    },
+    {
+      "query": "婴儿学语言 英语 图像记忆 联想",
+      "bvid": "BV1G4411M7Rc",
+      "title": "【TED演讲】婴儿的天才语言能力",
+      "author": "TED超级演讲家",
+      "play": 32963,
+      "duration": "10:15",
+      "url": "https://www.bilibili.com/video/BV1G4411M7Rc"
+    },
+    {
+      "query": "婴儿学语言 英语 图像记忆 联想",
+      "bvid": "BV15ZovYgEUU",
+      "title": "一遍就能记住泰语高辅音！适合华人宝宝的口诀+图像记忆法",
+      "author": "咎儿学泰语",
+      "play": 2431,
+      "duration": "8:17",
+      "url": "https://www.bilibili.com/video/BV15ZovYgEUU"
+    },
+    {
+      "query": "英语 音标 minimal pairs 辨音",
+      "bvid": "BV17K4y1f7JL",
+      "title": "Learn English Pronunciation | Minimal Pairs Practice",
+      "author": "denghh",
+      "play": 7921,
+      "duration": "229:39",
+      "url": "https://www.bilibili.com/video/BV17K4y1f7JL"
+    },
+    {
+      "query": "英语 音标 minimal pairs 辨音",
+      "bvid": "BV13x411671J",
+      "title": "音标学习方法--音标app大比较",
+      "author": "高端高瑞分不清",
+      "play": 18236,
+      "duration": "6:48",
+      "url": "https://www.bilibili.com/video/BV13x411671J"
+    },
+    {
+      "query": "英语 音标 minimal pairs 辨音",
+      "bvid": "BV1rQgwzQEcF",
+      "title": "【音标】48个DJ英语音标",
+      "author": "英专学长George",
+      "play": 9392,
+      "duration": "21:13",
+      "url": "https://www.bilibili.com/video/BV1rQgwzQEcF"
+    },
+    {
+      "query": "英语 音标 minimal pairs 辨音",
+      "bvid": "BV1pV411d7uZ",
+      "title": "[英语音标] 辅音/ts/和/dz/(辅音连缀)",
+      "author": "英语兔",
+      "play": 177425,
+      "duration": "4:23",
+      "url": "https://www.bilibili.com/video/BV1pV411d7uZ"
+    },
+    {
+      "query": "蓝色星原 旅谣 角色 建模 立绘",
+      "bvid": "BV1zQy2zFEmS",
+      "title": "以防你不知道，蓝色星原主角可以捏脸和无缝换性别",
+      "author": "鸣潮蓝色星原代肝",
+      "play": 22864,
+      "duration": "1:40",
+      "url": "https://www.bilibili.com/video/BV1zQy2zFEmS"
+    },
+    {
+      "query": "蓝色星原 旅谣 角色 建模 立绘",
+      "bvid": "BV1nXy2zbEp4",
+      "title": "【蓝色星原】伟大的建模！公测全角色展示，全角色怼脸镜头！",
+      "author": "阿狸的尾巴丶",
+      "play": 78693,
+      "duration": "15:50",
+      "url": "https://www.bilibili.com/video/BV1nXy2zbEp4"
+    },
+    {
+      "query": "蓝色星原 旅谣 角色 建模 立绘",
+      "bvid": "BV1yGk6zyEHB",
+      "title": "蓝色星原新角色预告！锃亮级别观看（黑皮兽耳娘）",
+      "author": "蓝原骑牛的少年",
+      "play": 95,
+      "duration": "3:58",
+      "url": "https://www.bilibili.com/video/BV1yGk6zyEHB"
+    },
+    {
+      "query": "蓝色星原 旅谣 角色 建模 立绘",
+      "bvid": "BV1Bsk6ziEsZ",
+      "title": "【蓝色星原】伤害王中王！红宝石确实很帅，比想象中的好使，着实不赖。",
+      "author": "老顾不烦",
+      "play": 5491,
+      "duration": "10:21",
+      "url": "https://www.bilibili.com/video/BV1Bsk6ziEsZ"
+    }
+  ],
+  "steamOfficialSources": [
+    {
+      "name": "博德之门3",
+      "appid": 1086940,
+      "storeUrl": "https://store.steampowered.com/app/1086940/",
+      "count": 7,
+      "sampleFiles": [
+        "bg3_header.jpg",
+        "bg3_shot_1.jpg",
+        "bg3_shot_2.jpg",
+        "bg3_shot_3.jpg",
+        "bg3_shot_4.jpg",
+        "bg3_shot_5.jpg"
+      ]
+    },
+    {
+      "name": "Slay the Spire",
+      "appid": 646570,
+      "storeUrl": "https://store.steampowered.com/app/646570/",
+      "count": 6,
+      "sampleFiles": [
+        "sts1_header.jpg",
+        "sts1_shot_1.jpg",
+        "sts1_shot_2.jpg",
+        "sts1_shot_3.jpg",
+        "sts1_shot_4.jpg",
+        "sts1_shot_5.jpg"
+      ]
+    },
+    {
+      "name": "Slay the Spire 2",
+      "appid": 2868840,
+      "storeUrl": "https://store.steampowered.com/app/2868840/",
+      "count": 7,
+      "sampleFiles": [
+        "sts2_header.jpg",
+        "sts2_shot_1.jpg",
+        "sts2_shot_2.jpg",
+        "sts2_shot_3.jpg",
+        "sts2_shot_4.jpg",
+        "sts2_shot_5.jpg"
+      ]
+    },
+    {
+      "name": "ACE COMBAT 8: WINGS OF THEVE",
+      "appid": 2288340,
+      "storeUrl": "https://store.steampowered.com/app/2288340/",
+      "count": 7,
+      "sampleFiles": [
+        "ac8_header.jpg",
+        "ac8_shot_1.jpg",
+        "ac8_shot_2.jpg",
+        "ac8_shot_3.jpg",
+        "ac8_shot_4.jpg",
+        "ac8_shot_5.jpg"
+      ]
+    }
+  ]
+}
