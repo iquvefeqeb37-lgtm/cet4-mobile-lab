@@ -43,6 +43,7 @@
     combo: 0,
     bestCombo: 0,
     publicSafe: false,
+    voice: 'kokoro_wingman',
     vocabOk: {},
     vocabHard: {},
     sentOk: {},
@@ -63,6 +64,7 @@
   }
 
   let CURRICULUM = null;
+  let PHONETICS_LAB = null;
   let DICT_LOOKUP = {};
   let LEDGER = null;
   let PAPERS_INDEX = [], CUR_PAPER = null, CUR_META = null;
@@ -70,6 +72,8 @@
   let CUR_SEC = 'campaigns';
 
   // Module sub-states
+  let ipaTab = 'bridge'; // 'bridge' | 'linking' | 'pairs' | 'voices'
+  let decoderWord = 'comprehension';
   let vocabTab = 'quiz'; // 'quiz' | 'stories' | 'list'
   let vocabGroup = 0, blindModeV = 0, onlyHardVocab = false;
   let vocabQuizMode = 'audio'; // 'audio' | 'cloze' | 'story'
@@ -79,6 +83,112 @@
   let blindModeS = 0, onlyHardSent = false, curSentSec = 'all', sentQuizMode = false, curSQuiz = null;
   let showZhL = false, segLoopOn = false, activeSeg = null;
   let readTimerSec = 2400, readTimerId = null;
+
+  const VOICE_CATALOG = [
+    { id: 'kokoro_wingman', name: '僚机清亮女声 (Tasha质感)', badge: '⭐ 主力默认 · 手机电脑全预制', engine: 'Kokoro-82M 本地24kHz向量融合', recipe: '0.42·Bella + 0.36·Heart + 0.22·British Emma', desc: '吐字干脆利落、声线微磁自信又带一点温柔亲近感，还原《皇牌空战8》塔莎耳麦对话的声学质感（不克隆真人声优），慢速/原速清晰度拉满。', featured: true },
+    { id: 'kokoro_sylvi', name: '西尔薇微磁轻语 (近场温润)', badge: '✨ 陪伴感拉满 · 电脑实时', engine: 'Kokoro-82M 本地24kHz向量融合', recipe: '0.48·Heart + 0.34·Bella + 0.18·Nicole(气声)', desc: '更柔和近场的耳畔女声，加入 18% 轻度气声颗粒，久听完全不刺耳，晚间刷句最有沉浸陪伴感。', featured: true },
+    { id: 'kokoro_heart', name: '心悦自然美音 (Heart)', badge: '🏆 开源TTS榜首', engine: 'Kokoro-82M 本地24kHz', recipe: 'Apache 2.0 原生 af_heart', desc: 'Kokoro 社区评分最高的自然美式女声，语调起伏流畅、连读衔接极其地道。' },
+    { id: 'kokoro_bella', name: '元气利落女声 (Bella)', badge: '⚡ 明亮清晰', engine: 'Kokoro-82M 本地24kHz', recipe: 'Apache 2.0 原生 af_bella', desc: '偏青春明亮的美音女声，辅音起音干脆，听单词和短语边界感很强。' },
+    { id: 'kokoro_bf_emma', name: '典雅英伦女声 (Emma)', badge: '🇬🇧 清脆英音', engine: 'Kokoro-82M 本地24kHz', recipe: 'Apache 2.0 原生 bf_emma', desc: '优雅清脆的英式女声，用来提前适应四级听力里偶尔出现的英音播音员。' },
+    { id: 'edge_ava', name: '微软旗舰自然女声 (Ava)', badge: '☁️ 云端高保真', engine: 'Microsoft Edge Neural', recipe: 'en-US-AvaMultilingualNeural', desc: '微软旗舰级多语种神经女声，情感自然、长句停顿接近真实播客主播。' },
+    { id: 'edge_emma', name: '微软元气对话女声 (Emma)', badge: '☁️ 清晰对话', engine: 'Microsoft Edge Neural', recipe: 'en-US-EmmaMultilingualNeural', desc: '偏清爽愉快的日常对话音色，适合练 Section B 长对话场景。' },
+    { id: 'edge_aria', name: '微软自信播音女声 (Aria)', badge: '☁️ 新闻播音', engine: 'Microsoft Edge Neural', recipe: 'en-US-AriaNeural', desc: '标准新闻播报感，自信明快，贴近四级 Section A 新闻语感。' },
+    { id: 'edge_sonia', name: '微软典雅英伦女声 (Sonia)', badge: '☁️ 英音标准', engine: 'Microsoft Edge Neural', recipe: 'en-GB-SoniaNeural', desc: '标准 BBC 式优雅英音女声，咬字工整清晰。' },
+    { id: 'edge_andrew', name: '原考场沉稳男声 (Andrew)', badge: '🎧 对照参考', engine: 'Microsoft Edge Neural', recipe: 'en-US-AndrewNeural', desc: '保留旧版标准美音男声，方便随时切换做男女声考场适应训练。' },
+  ];
+
+  // Zero-barrier pronunciation helpers (stress highlight + client phoneme decoder)
+  function hlStress(s) {
+    return esc(s || '').replace(/【([^】]+)】/g, '<span class="stress-hl">$1</span>');
+  }
+
+  const PHONEME_META = {
+    'tʃ': { py: 'ch', alien: true, hint: '翘舌爆破“奇”' },
+    'dʒ': { py: 'j', alien: true, hint: '浊翘舌“吉”' },
+    'ʃ':  { py: 'sh', alien: true, hint: '嘘声“希”' },
+    'ʒ':  { py: 'zh', alien: true, hint: '浊音“日”' },
+    'θ':  { py: 'th', alien: true, hint: '咬舌吹“思”' },
+    'ð':  { py: 'dh', alien: true, hint: '咬舌震“兹”' },
+    'ŋ':  { py: 'ng', alien: true, hint: '后鼻音“昂”' },
+    'æ':  { py: 'ae', alien: true, hint: '张大两指“爱”' },
+    'ɪ':  { py: 'i', alien: true, hint: '短促放松i' },
+    'ʌ':  { py: 'a', alien: true, hint: '短促收腹a' },
+    'ə':  { py: 'ə', alien: true, hint: '偷懒轻“呃”' },
+    'ɜːr':{ py: 'er', alien: true, hint: '美式长卷舌尔' },
+    'ɜː': { py: 'er', alien: true, hint: '长“尔”' },
+    'ər': { py: 'er', alien: true, hint: '轻卷舌尔' },
+    'v':  { py: 'v', alien: true, hint: '咬下唇震动' },
+    'r':  { py: 'r', alien: true, hint: '圆唇悬空卷舌' },
+    'ɔːr':{ py: 'or', alien: true, hint: '圆唇奥尔' },
+    'ɔː': { py: 'aw', alien: true, hint: '圆唇长奥' },
+    'ɑːr':{ py: 'ar', alien: false, hint: '阿尔' },
+    'ɑː': { py: 'aa', alien: false, hint: '张口长阿' },
+    'iː': { py: 'ee', alien: false, hint: '微笑长衣' },
+    'uː': { py: 'oo', alien: false, hint: '圆唇长屋' },
+    'aɪ': { py: 'ai', alien: false, hint: '白送：爱' },
+    'aʊ': { py: 'ao', alien: false, hint: '白送：奥' },
+    'eɪ': { py: 'ei', alien: false, hint: '白送：诶' },
+    'oʊ': { py: 'ou', alien: false, hint: '白送：欧' },
+    'ɔɪ': { py: 'oi', alien: false, hint: '白送：奥伊' },
+    'j':  { py: 'y', alien: false, hint: '白送：耶(不是鸡!)' },
+    'e':  { py: 'e', alien: true, hint: '一指宽短埃' },
+    'ʊ':  { py: 'u', alien: true, hint: '短促松弛乌' },
+    'p': { py: 'p', alien: false, hint: '白送：泼' }, 'b': { py: 'b', alien: false, hint: '白送：波' },
+    't': { py: 't', alien: false, hint: '白送：特' }, 'd': { py: 'd', alien: false, hint: '白送：德' },
+    'k': { py: 'k', alien: false, hint: '白送：克' }, 'g': { py: 'g', alien: false, hint: '白送：格' },
+    'f': { py: 'f', alien: false, hint: '白送：夫' }, 's': { py: 's', alien: false, hint: '白送：斯' },
+    'z': { py: 'z', alien: false, hint: '白送：兹' }, 'm': { py: 'm', alien: false, hint: '白送：姆' },
+    'n': { py: 'n', alien: false, hint: '白送：呢' }, 'l': { py: 'l', alien: false, hint: '白送：勒' },
+    'h': { py: 'h', alien: false, hint: '白送：喝' }, 'w': { py: 'w', alien: false, hint: '白送：乌' },
+  };
+  const PHONEME_KEYS = Object.keys(PHONEME_META).sort((a, b) => b.length - a.length);
+
+  function extractUsIpaJs(raw) {
+    const s = String(raw || '').trim();
+    const m1 = s.match(/美\s*\[([^\]]+)\]/);
+    if (m1) return m1[1].trim();
+    const m2 = s.match(/\/([^/]+)\//);
+    if (m2) return m2[1].trim();
+    const m3 = s.match(/\[([^\]]+)\]/);
+    if (m3) return m3[1].trim();
+    return s.replace(/[/[\]]/g, '').trim();
+  }
+
+  function decodePhonemeTokens(rawIpa) {
+    let s = extractUsIpaJs(rawIpa)
+      .replace(/ɹ/g, 'r').replace(/ɐ/g, 'ə').replace(/ɚ/g, 'ər').replace(/ɝ/g, 'ɜːr')
+      .replace(/ɾ/g, 'd').replace(/ᵻ/g, 'ɪ').replace(/ɛ/g, 'e').replace(/ɡ/g, 'g').replace(/:/g, 'ː');
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      if (ch === 'ˈ') { out.push({ sym: 'ˈ', py: '重音起点', alien: false, hint: '后面音节抬高加响！', isStress: true }); i++; continue; }
+      if (ch === 'ˌ') { out.push({ sym: 'ˌ', py: '次重音', alien: false, hint: '轻微着力', isStress: true }); i++; continue; }
+      let hit = null;
+      for (const k of PHONEME_KEYS) {
+        if (s.startsWith(k, i)) { hit = k; break; }
+      }
+      if (hit) {
+        out.push(Object.assign({ sym: '/' + hit + '/' }, PHONEME_META[hit]));
+        i += hit.length;
+      } else {
+        i++;
+      }
+    }
+    return out;
+  }
+
+  function renderPronGuide(ipa, py, cn, compact = false) {
+    const us = extractUsIpaJs(ipa);
+    if (!py && !cn && !us) return '';
+    return `<div class="pron-stack" style="${compact ? 'margin:3px 0 4px' : ''}">
+      <div class="pron-row">
+        ${py ? `<span class="py-chip" title="按汉语拼音直觉拼读，红框为重读音节">拼音：${hlStress(py)}</span>` : ''}
+        ${us ? `<span class="en-ipa" title="美式标准音标对照">美 /${esc(us)}/</span>` : ''}
+      </div>
+      ${cn ? `<div class="cn-cue-line"><span class="cn-cue-tag">找调子</span><span>${hlStress(cn)}</span></div>` : ''}
+    </div>`;
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -239,27 +349,53 @@
     ttsAudio.playbackRate = Number(e.target.value || 1.0);
     showToast(`语速 ${e.target.value}×`);
   });
+  const ttsVoiceEl = document.getElementById('ttsVoice');
+  if (ttsVoiceEl) {
+    ttsVoiceEl.value = STATE.voice || 'kokoro_wingman';
+    ttsVoiceEl.addEventListener('change', e => {
+      STATE.voice = e.target.value || 'kokoro_wingman';
+      saveState();
+      const vMeta = VOICE_CATALOG.find(v => v.id === STATE.voice);
+      if (!IS_LOCAL && STATE.voice !== 'kokoro_wingman') {
+        showToast('手机云端默认全量内置「僚机清亮女声」；去「01→试音室」可盲听全部10种，回电脑端可实时全站换声！');
+      } else {
+        showToast(`已切换音色：${vMeta ? vMeta.name : STATE.voice}`);
+      }
+      if (CUR_SEC === 'ipa' && ipaTab === 'voices') renderIpa();
+    });
+  }
+  const btnAudJump = document.getElementById('btnAuditionJump');
+  if (btnAudJump) {
+    btnAudJump.addEventListener('click', () => { ipaTab = 'voices'; switchSec('ipa'); });
+  }
 
   function normVoiceText(t) {
     return String(t || '').replace(/<<|>>|\[\[|\]\]/g, '').replace(/\s*\/\s*/g, ', ').replace(/\s+/g, ' ').trim();
   }
 
-  function playVoice(text, { hash = '', isWord = false, cardId = null, loop = false, label = '', onEnd = null } = {}) {
+  function playVoice(text, { hash = '', isWord = false, cardId = null, loop = false, label = '', onEnd = null, rateOverride = null, directUrl = '' } = {}) {
     const clean = normVoiceText(text);
-    if (!clean) return;
+    if (!clean && !directUrl) return;
     const examA = document.getElementById('mainAudio');
     if (examA) { try { examA.pause(); } catch {} }
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
-    const rate = Number(document.getElementById('ttsRate').value || 1.0);
+    const rate = rateOverride != null ? Number(rateOverride) : Number(document.getElementById('ttsRate').value || 1.0);
+    const voice = STATE.voice || 'kokoro_wingman';
     const resolvedHash = hash || HASH_MAP[clean] || '';
     setPlayingCard(cardId);
-    ttsNowLabel.textContent = (loop ? '🔁 循环：' : '🔊 ') + (label || clean).slice(0, 48);
+    const speedTag = rateOverride != null ? `[${rateOverride}×慢拆] ` : '';
+    ttsNowLabel.textContent = (loop ? '🔁 循环：' : '🔊 ') + speedTag + (label || clean).slice(0, 46);
 
     let url = '';
-    if (resolvedHash && TTS_SET.has(resolvedHash)) {
+    if (directUrl) {
+      url = directUrl;
+    } else if (voice === 'kokoro_wingman' && resolvedHash && TTS_SET.has(resolvedHash)) {
       url = `./tts/${resolvedHash}.mp3`;
     } else if (IS_LOCAL) {
-      url = `/api/tts?text=${encodeURIComponent(clean)}`;
+      url = `/api/tts?voice=${encodeURIComponent(voice)}&text=${encodeURIComponent(clean)}`;
+    } else if (resolvedHash && TTS_SET.has(resolvedHash)) {
+      // Mobile cloud always has full kokoro_wingman bundle ready
+      url = `./tts/${resolvedHash}.mp3`;
     } else if (isWord && clean.split(' ').length <= 3) {
       url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`;
     }
@@ -275,7 +411,7 @@
         ttsAudio.currentTime = 0;
       }
       ttsAudio.playbackRate = rate;
-      ttsAudio.onloadedmetadata = () => { ttsAudio.playbackRate = Number(document.getElementById('ttsRate').value || 1.0); };
+      ttsAudio.onloadedmetadata = () => { ttsAudio.playbackRate = rate; };
       if (onEnd && !loop) ttsAudio.onended = () => onEnd();
       ttsAudio.onerror = () => fallbackSpeak(clean, rate, loop, cardId, onEnd);
       const pr = ttsAudio.play();
@@ -385,10 +521,12 @@
           <div class="wp-ipa" id="wpIpaTxt">${esc(ipaTxt)}</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center">
+          <button class="btn sm" id="wpSlowBtn" title="0.70×慢速拆音">🐢</button>
           <button class="btn sm pri" id="wpSpeakBtn">🔊 读词</button>
           <button class="btn sm" id="wpCloseBtn">✕</button>
         </div>
       </div>
+      ${h && (h.py || h.cn) ? renderPronGuide(h.ipa, h.py, h.cn, true) : ''}
       <div id="wpMeanTxt" style="font-weight:700;color:var(--ink);margin-bottom:5px">${esc(meanTxt)}</div>
       ${h && h.anchor ? `<div style="font-size:12.4px;color:var(--emerald);background:var(--emerald-soft);padding:6px 8px;border-radius:7px;margin-bottom:6px"><strong>记忆锚点：</strong>${esc(h.anchor)}</div>` : ''}
       ${h && h.ex ? `<div style="font-size:12.4px;color:var(--ink-2);background:#f8fafc;padding:6px 8px;border-radius:7px;margin-bottom:6px"><div style="font-family:Georgia,serif;color:var(--ink)">${esc(h.ex)}</div><div>${esc(h.exZh||'')}</div></div>` : ''}
@@ -430,6 +568,7 @@
     wordPopover.style.top = top + 'px';
 
     document.getElementById('wpSpeakBtn').addEventListener('click', () => playVoice(w, { hash: wHash, isWord: true, label: '划词发音 · ' + w }));
+    document.getElementById('wpSlowBtn').addEventListener('click', () => playVoice(w, { hash: wHash, isWord: true, rateOverride: 0.7, label: '慢拆发音 · ' + w }));
     document.getElementById('wpCloseBtn').addEventListener('click', () => wordPopover.classList.remove('show'));
     document.getElementById('wpAddFsrs').addEventListener('click', () => {
       STATE.fsrs['hl_' + w.toLowerCase()] = {
@@ -564,6 +703,17 @@
           </div>
         </div>` : ''}
 
+      ${L && L.voiceEngineAudit ? `
+        <div class="card" style="border-top:4px solid var(--emerald)">
+          <h3 style="margin:0 0 6px;font-family:var(--serif)">🎙️ 开源神经语音引擎实录（Kokoro-82M 向量融合 × 微软神经女声）</h3>
+          <div class="callout" style="margin-bottom:8px"><strong>声学目标与合规边界：</strong>${esc(L.voiceEngineAudit.targetVibe)}</div>
+          <div style="font-size:13.2px;margin-bottom:6px"><strong>本机离线引擎：</strong>${esc(L.voiceEngineAudit.localEngine)}</div>
+          <ul style="margin:4px 0 6px 18px;font-size:13px">
+            ${(L.voiceEngineAudit.customBlends || []).map(x => `<li><code>${esc(x)}</code></li>`).join('')}
+          </ul>
+          <div class="muted"><strong>云端对照音色：</strong>${esc((L.voiceEngineAudit.cloudAlternatives || []).join(' · '))}</div>
+        </div>` : ''}
+
       ${L && L.steamOfficialSources ? `
         <div class="card">
           <h3 style="margin:0 0 8px;font-family:var(--serif)">🎮 Steam 官方 Store API 实机原图取证清单</h3>
@@ -578,7 +728,7 @@
   }
 
   // =========================================================
-  // 01. IPA & MINIMAL PAIRS (BLIND AUDIO 2-CHOICE QUIZ!)
+  // 01. ZERO-BARRIER PINYIN PHONETICS + CONNECTED SPEECH + 10-VOICE AUDITION
   // =========================================================
   function pickNextMpQuiz() {
     if (!CURRICULUM) return null;
@@ -590,123 +740,412 @@
 
   function renderIpa() {
     const el = document.getElementById('sec-ipa');
-    if (!CURRICULUM) return;
-    if (!curMpQuiz) curMpQuiz = pickNextMpQuiz();
-    const q = curMpQuiz;
-    const ansWord = q.target === 'a' ? q.item.a : q.item.b;
-    const ansHash = q.target === 'a' ? q.item.aHash : q.item.bHash;
+    if (!CURRICULUM || !PHONETICS_LAB) return;
 
-    el.innerHTML = `
+    const tabsHtml = `
       <div class="sec-banner">
         <div>
-          <div class="sec-kicker">PHONETICS & MINIMAL PAIRS · FLUENT FOREVER</div>
-          <h2>🎵 01 音标与最小对立体（盲听二选一辨音打靶）</h2>
-          <p class="sec-lead">听不清一字之差（sheep/ship、bad/bed、worth/worse），整道听力就会选反。先在上方「盲听打靶」强制二选一，无论对错都会把口型边界刻进耳朵！</p>
+          <div class="sec-kicker">PINYIN BRIDGE × CONNECTED SPEECH ANATOMY × NEURAL VOICE STUDIO</div>
+          <h2>🎵 01 零基础拼音音标桥 & 连读弱读解剖室</h2>
+          <p class="sec-lead">先用「汉语拼音对照 + 土黄汉字找调子」把“外星符号”3 分钟全看懂，再解剖为什么连读弱读听起来和单个词完全不一样，顺带在「试音室」挑一个最好听清晰的女声全程陪你刷！</p>
         </div>
-      </div>
-
-      <div class="quiz-arena">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <div><span class="badge gold">⚡ 盲听打靶 · ${esc(q.item.group)}</span> <span class="muted">先点播放听音，再盲选你听到的词！</span></div>
-          <div style="display:flex;gap:6px">
-            <button class="btn sm pri" id="btnMpPlay">🔊 播放目标音</button>
-            <button class="btn sm" id="btnMpNext">下一题 →</button>
-          </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn sm ${ipaTab==='bridge'?'active-pill':''}" data-ipatab="bridge">🔤 音标→拼音速通桥</button>
+          <button class="btn sm ${ipaTab==='linking'?'active-pill':''}" data-ipatab="linking">🔗 连读弱读解剖室</button>
+          <button class="btn sm ${ipaTab==='pairs'?'active-pill':''}" data-ipatab="pairs">🎯 24组盲听打靶</button>
+          <button class="btn sm ${ipaTab==='voices'?'active-pill':''}" data-ipatab="voices">🎙️ 10声线试音室</button>
         </div>
-        <div class="quiz-opts" style="grid-template-columns:1fr 1fr">
-          <button class="qopt ${q.picked ? (q.target==='a'?'ok':q.picked==='a'?'bad':'') : ''}" data-mpans="a" ${q.picked?'disabled':''}>
-            <div style="font-size:18px;font-family:Georgia,serif">${esc(q.item.a)}</div>
-            <div class="mono muted">${esc(q.item.aIpa)} · ${esc(q.item.aCn)}</div>
-          </button>
-          <button class="qopt ${q.picked ? (q.target==='b'?'ok':q.picked==='b'?'bad':'') : ''}" data-mpans="b" ${q.picked?'disabled':''}>
-            <div style="font-size:18px;font-family:Georgia,serif">${esc(q.item.b)}</div>
-            <div class="mono muted">${esc(q.item.bIpa)} · ${esc(q.item.bCn)}</div>
-          </button>
-        </div>
-        ${q.picked ? `
-          <div class="callout ${q.picked === q.target ? '' : 'red'}" style="margin:12px 0 0">
-            <div class="callout-title">${q.picked === q.target ? '✅ 辨音命中！+10 XP' : `❌ 你选了 ${q.picked==='a'?q.item.a:q.item.b}，实际播放的是 ${ansWord}（已收进 FSRS 回炉池）`}</div>
-            <div><strong>发音口型解剖：</strong>${esc(q.item.tip)}</div>
-            <div style="margin-top:3px"><strong>四级听力陷阱：</strong>${esc(q.item.trap)}</div>
-            <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap">
-              <button class="btn sm" id="btnMpCmp">🔊 对比连播 (${esc(q.item.a)} → ${esc(q.item.b)})</button>
-              <button class="btn sm pri" id="btnMpNext2">继续下一组 →</button>
-            </div>
-          </div>` : ''}
-      </div>
-
-      <h3 style="font-family:var(--serif);margin:16px 0 10px">全部 24 组中国学生致命对立音表（点击任意词听标准神经语音）</h3>
-      <div class="grid-2">
-        ${CURRICULUM.minimalPairs.map(m => `
-          <div class="drill-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-              <span class="badge">${esc(m.group)}</span>
-              <button class="btn sm" data-mpab="${m.id}">🔊 对比连播</button>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <div class="en-zone" style="cursor:pointer" data-mpw="${esc(m.a)}" data-mph="${m.aHash}">
-                <div class="en-word">${esc(m.a)} 🔊</div>
-                <div class="en-ipa">${esc(m.aIpa)}</div>
-                <div style="font-size:13px;font-weight:700;color:var(--emerald)">${esc(m.aCn)}</div>
-              </div>
-              <div class="en-zone" style="border-left-color:var(--gold);cursor:pointer" data-mpw="${esc(m.b)}" data-mph="${m.bHash}">
-                <div class="en-word">${esc(m.b)} 🔊</div>
-                <div class="en-ipa">${esc(m.bIpa)}</div>
-                <div style="font-size:13px;font-weight:700;color:var(--gold)">${esc(m.bCn)}</div>
-              </div>
-            </div>
-            <div class="zh-zone">
-              <div class="zh-sub" style="margin-top:0"><strong>口型：</strong>${esc(m.tip)}</div>
-              <div class="zh-sub"><strong>四级陷阱：</strong>${esc(m.trap)}</div>
-            </div>
-          </div>
-        `).join('')}
       </div>`;
 
-    document.getElementById('btnMpPlay').addEventListener('click', () => {
-      playVoice(ansWord, { hash: ansHash, isWord: true, label: '盲听打靶目标音（先猜再揭晓）' });
-    });
-    const goNext = () => {
-      curMpQuiz = pickNextMpQuiz();
-      renderIpa();
-      const nw = curMpQuiz.target === 'a' ? curMpQuiz.item.a : curMpQuiz.item.b;
-      const nh = curMpQuiz.target === 'a' ? curMpQuiz.item.aHash : curMpQuiz.item.bHash;
-      playVoice(nw, { hash: nh, isWord: true, label: '盲听打靶目标音' });
-    };
-    document.getElementById('btnMpNext').addEventListener('click', goNext);
-    if (document.getElementById('btnMpNext2')) document.getElementById('btnMpNext2').addEventListener('click', goNext);
-    if (document.getElementById('btnMpCmp')) {
-      document.getElementById('btnMpCmp').addEventListener('click', () => {
-        playVoice(q.item.a, { hash: q.item.aHash, isWord: true, label: q.item.a, onEnd: () => setTimeout(() => playVoice(q.item.b, { hash: q.item.bHash, isWord: true, label: q.item.b }), 450) });
-      });
+    let bodyHtml = '';
+
+    if (ipaTab === 'bridge') {
+      // Interactive word phoneme decoder
+      const decRes = lookupWordOffline(decoderWord);
+      const dh = decRes && decRes.hit;
+      const dIpa = (dh && dh.ipa) || '';
+      const dToks = decodePhonemeTokens(dIpa);
+      const demoWords = ['comprehension', 'expedition', 'authority', 'salary', 'celery', 'weather', 'disrupt', 'questions', 'passage', 'listening'];
+
+      bodyHtml = `
+        <div class="callout gold">
+          <div class="callout-title">💡 零基础铁律（先看汉字找调子 → 立刻点 🔊 跟原声改嘴型！）</div>
+          <div>别背 48 个外星符号！其中 <b>22 个跟汉语拼音几乎一模一样</b>，真正陌生、汉语里没有的只有 <b>14 个陷阱音</b>。下方每张卡的<b style="color:#9a6700">土黄色汉字行</b>只用来帮你 2 秒找准<span class="stress-hl">重音</span>和大概调子（绝不是标准注音），看完必须立刻点旁边 <b>🔊 播放</b> 把嘴型贴向原声！</div>
+        </div>
+
+        <!-- INTERACTIVE WORD DECODER -->
+        <div class="card" style="border-top:4px solid var(--blue)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <h3 style="margin:0;font-family:var(--serif)">🔎 实时单词拆音台（任意四级词一键拆成「拼音 + 汉字 + 逐符号口型」）</h3>
+            <span class="badge">覆盖 4,957 词全美式音标</span>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">
+            <input type="text" id="decInput" value="${esc(decoderWord)}" placeholder="输入任意英文词，如 comprehension / weather..." style="flex:1;min-width:180px" />
+            <button class="btn sm pri" id="btnDecGo">拆解此词</button>
+            <button class="btn sm" id="btnDecSlow">🐢 0.70× 慢拆听音</button>
+            <button class="btn sm blue" id="btnDecPlay">🔊 1.0× 原速听音</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">
+            <span class="muted" style="align-self:center">点试拆：</span>
+            ${demoWords.map(dw => `<button class="btn sm ${dw===decoderWord.toLowerCase()?'active-pill':''}" data-decw="${dw}">${dw}</button>`).join('')}
+          </div>
+          ${dh ? `
+            <div style="padding:11px 13px;border-radius:10px;background:var(--paper-warm);border:1px solid var(--line)">
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+                <span style="font-family:Georgia,serif;font-size:24px;font-weight:800">${esc(decRes.query)}</span>
+                <span style="font-weight:700;color:var(--emerald)">${esc(dh.m)}</span>
+              </div>
+              ${renderPronGuide(dh.ipa, dh.py, dh.cn)}
+              <div class="muted" style="margin-top:6px">逐音素拆解（<b style="color:var(--emerald)">绿框=汉语拼音白送音</b> ｜ <b style="color:var(--red)">红框=英语独有陷阱音，盯紧口型！</b>）：</div>
+              <div class="phoneme-strip">
+                ${dToks.map(tk => `<div class="ph-box ${tk.alien ? 'alien' : ''}" style="${tk.isStress ? 'border-color:var(--gold);background:var(--gold-soft)' : ''}">
+                  <div class="ph-s">${esc(tk.sym)}</div>
+                  <div class="ph-p">${esc(tk.py)}</div>
+                  <div class="ph-t">${esc(tk.hint)}</div>
+                </div>`).join('')}
+              </div>
+            </div>` : `<div class="callout red">词库里未找到「${esc(decoderWord)}」，换一个四级常见词试试（或在页面里左键划词自动在线查）。</div>`}
+        </div>
+
+        <!-- STEP 1: 22 PINYIN FREEBIES -->
+        <div class="card">
+          <h3 style="margin:0 0 4px;font-family:var(--serif)">第一步：22 个「汉语拼音白送音」（30 秒扫完建立信心 · 点任意格听真人女声）</h3>
+          <div class="muted" style="margin-bottom:10px">下面这 22 个符号跟你小学学过的汉语拼音/汉字基本一一对应，唯一注意 <b>/j/ 读 y（耶），绝不是“鸡”</b>！</div>
+          <div class="easy-grid">
+            ${PHONETICS_LAB.easyZone.map(z => `
+              <button class="easy-tile" data-pplay="${esc(z.ex)}" data-ph="${z.exHash||''}" data-pw="1">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span class="easy-sym">${esc(z.sym)}</span>
+                  <span style="font-size:11px;color:var(--ink-3)">🔊</span>
+                </div>
+                <div class="easy-py">= ${esc(z.py)}</div>
+                <div class="easy-cn">${esc(z.cn)}</div>
+                <div style="font-size:11.6px;color:var(--ink-2);margin-top:3px"><b>${esc(z.ex)}</b> ${hlStress(z.exCn)}</div>
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <!-- STEP 2: 14 ALIEN SYMBOLS -->
+        <h3 style="font-family:var(--serif);margin:14px 0 8px">第二步：真正要攻克的 14 个「汉语拼音缺位音」（每张卡 1 句口型 + 3 个高频例词点播）</h3>
+        <div class="grid-2">
+          ${PHONETICS_LAB.alien14.map(a => `
+            <div class="drill-card" style="border-top:3.5px solid var(--red)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+                  <span style="font-family:var(--mono);font-size:22px;font-weight:900;color:var(--red)">${esc(a.sym)}</span>
+                  <span class="py-chip">${esc(a.py)}</span>
+                </div>
+                <span class="badge red">${esc(a.kind)}</span>
+              </div>
+              <div class="cn-cue-line"><span class="cn-cue-tag">找调子</span><span>${esc(a.cn)}</span></div>
+              <div style="font-size:13.2px"><strong>👄 一句话口型：</strong>${esc(a.mouth)}</div>
+              <div style="font-size:12.8px;color:var(--ink-2)"><strong>⚠️ 和汉语拼音差在哪：</strong>${esc(a.diff)}</div>
+              <div class="muted"><strong>常见字母拼写：</strong>${esc(a.spellings)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+                ${a.words.map(w => `
+                  <button class="btn sm" style="flex-direction:column;align-items:flex-start;gap:1px;padding:6px 9px;height:auto" data-pplay="${esc(w.w)}" data-ph="${w.h||''}" data-pw="1">
+                    <span><b>${esc(w.w)}</b> <span class="mono" style="font-size:11px;color:var(--blue)">${esc(w.ipa)}</span> 🔊</span>
+                    <span style="font-size:11.2px;color:#9a6700">${hlStress(w.py)} · ${hlStress(w.cn)}</span>
+                  </button>`).join('')}
+              </div>
+            </div>`).join('')}
+        </div>`;
+    } else if (ipaTab === 'linking') {
+      const anatMap = PHONETICS_LAB.linking30Anatomy || {};
+      bodyHtml = `
+        <div class="callout blue">
+          <div class="callout-title">🤯 为什么「单独单词认识、放进句子完全听不懂」？</div>
+          <div>因为英语说话时<b>根本不按单个单词的字典音标念</b>！老外用 5 条固定的“省力偷懒法则”把相邻词焊在一起、把虚词压扁成 0.05 秒的“ə”。下面给你看清<b>「书面原形 → 考场真声」</b>的对照轨道，每条都配 <b>🐢 0.70×慢拆</b> 与 <b>🔊 1.0×真声</b>！</div>
+        </div>
+
+        <h3 style="font-family:var(--serif);margin:12px 0 8px">一、5 大考场变音罪魁祸首（看懂这 5 条，连读瞬间通透！）</h3>
+        <div class="grid-2" style="margin-bottom:16px">
+          ${PHONETICS_LAB.connectedLaws.map(law => `
+            <div class="card" style="border-top:3.5px solid var(--blue);margin-bottom:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+                <span class="badge">${esc(law.badge)}</span>
+                <div style="display:flex;gap:5px">
+                  <button class="btn sm" data-pplay="${esc(law.audio)}" data-ph="${law.audioHash||''}" data-rate="0.7">🐢 0.7×慢拆</button>
+                  <button class="btn sm pri" data-pplay="${esc(law.audio)}" data-ph="${law.audioHash||''}">🔊 1.0×真声</button>
+                </div>
+              </div>
+              <h4 style="margin:2px 0 6px;font-family:var(--serif);font-size:16.5px">${esc(law.title)}</h4>
+              <div style="font-size:13.2px;margin-bottom:6px">${esc(law.rule)}</div>
+              <div class="conn-track">
+                <div class="conn-written">📝 书面逐词：<b>${esc(law.demoWritten)}</b></div>
+                <div class="conn-spoken">🎧 考场真声：${hlStress(law.demoSpoken)}</div>
+                <div class="cn-cue-line"><span class="cn-cue-tag">汉字找调</span><span>${hlStress(law.demoCn)}</span></div>
+              </div>
+              <div class="muted" style="margin-top:4px"><strong>卡壳原因：</strong>${esc(law.why)}</div>
+            </div>`).join('')}
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;font-family:var(--serif)">二、12 个考场高频“隐身虚词”对照表（点任意行听它在句子里被压扁的声音）</h3>
+          <div style="overflow-x:auto">
+            <table class="ledger-table">
+              <thead><tr><th>虚词</th><th>字典孤立音（考场很少读）</th><th>考场真实弱读</th><th>高频连读示例</th><th>点听真声</th></tr></thead>
+              <tbody>
+                ${PHONETICS_LAB.weakWords12.map(ww => `<tr>
+                  <td><b>${esc(ww.w)}</b></td>
+                  <td class="mono muted">${esc(ww.dict)}</td>
+                  <td><b style="color:var(--red)">${esc(ww.real)}</b></td>
+                  <td class="mono" style="font-size:12.2px">${esc(ww.ex)}</td>
+                  <td><button class="btn sm pri" data-pplay="${esc(ww.audio)}" data-ph="${ww.audioHash||''}">🔊 听句</button></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--serif);margin:14px 0 8px">三、10 句四级高频真题句「意群切分 + 连读流 + 土黄汉字调子 + 语调箭头」示范</h3>
+        <div class="callout gold" style="margin-bottom:10px">用法顺序：先扫一眼土黄汉字与 <b>↗(微扬) / ↘(下落)</b> 找准节奏 → 立刻点 <b>🐢 0.7×慢拆</b> 跟读一遍 → 再切 <b>🔊 1.0×原速</b> 听懂整句连读流！</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+          ${PHONETICS_LAB.examConnected.map(ec => `
+            <div class="drill-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                <span class="badge green">${esc(ec.tag)}</span>
+                <div style="display:flex;gap:5px">
+                  <button class="btn sm" data-pplay="${esc(ec.en)}" data-ph="${ec.audioHash||''}" data-rate="0.7">🐢 0.7×慢拆</button>
+                  <button class="btn sm pri" data-pplay="${esc(ec.en)}" data-ph="${ec.audioHash||''}">🔊 1.0×听整句</button>
+                </div>
+              </div>
+              <div class="en-zone"><div class="en-sent" style="font-size:16px">${esc(ec.en)}</div></div>
+              <div class="conn-track" style="margin:0">
+                <div class="conn-spoken">🎧 意群与连读：${hlStress(ec.chunks)}</div>
+                <div class="cn-cue-line"><span class="cn-cue-tag">汉字调子</span><span>${hlStress(ec.cnCue)}</span></div>
+              </div>
+              <div class="zh-zone">
+                <div class="zh-sent">${esc(ec.zh)}</div>
+                <div class="zh-sub"><strong>变音拆解：</strong>${esc(ec.notes)}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+
+        <h3 style="font-family:var(--serif);margin:14px 0 8px">四、四级 30 组致命连读「书面 vs 真声」双轨解剖墙</h3>
+        <div class="grid-2">
+          ${LINKING_30.map(d => {
+            const an = anatMap[d.id] || {};
+            const wh = HASH_MAP[normVoiceText(d.word)] || '';
+            const sh = HASH_MAP[normVoiceText(d.exEn)] || '';
+            return `<div class="drill-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap">
+                <span class="badge gold">${esc(an.ruleTag || d.cat)}</span>
+                <div style="display:flex;gap:5px">
+                  <button class="btn sm" data-pplay="${esc(d.word)}" data-ph="${wh}" data-rate="0.7">🐢 慢</button>
+                  <button class="btn sm" data-pplay="${esc(d.word)}" data-ph="${wh}">🔊 短语</button>
+                  <button class="btn sm pri" data-pplay="${esc(d.exEn)}" data-ph="${sh}">🔊 听句</button>
+                </div>
+              </div>
+              <div class="conn-track" style="margin:0">
+                <div class="conn-written">📝 书面：<b>${esc(an.written || d.word)}</b></div>
+                <div class="conn-spoken">🎧 真声：${hlStress(an.spoken || d.ipa)} <span class="tail-arrow">${esc(an.tail || '')}</span></div>
+                ${an.cnCue ? `<div class="cn-cue-line"><span class="cn-cue-tag">找调子</span><span>${hlStress(an.cnCue)} ${esc(an.tail || '')}</span></div>` : ''}
+              </div>
+              <div style="font-size:12.6px;color:var(--ink-2)"><strong>为什么听起来不同：</strong>${esc(an.whyDiff || d.meaning)}</div>
+              <div class="zh-zone" style="padding:7px 10px">
+                <div style="font-family:Georgia,serif;font-size:13.8px;color:var(--ink)">${esc(d.exEn)}</div>
+                <div style="font-size:12.6px;color:var(--emerald);font-weight:700">${esc(d.exZh)}</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    } else if (ipaTab === 'pairs') {
+      if (!curMpQuiz) curMpQuiz = pickNextMpQuiz();
+      const q = curMpQuiz;
+      const ansWord = q.target === 'a' ? q.item.a : q.item.b;
+      const ansHash = q.target === 'a' ? q.item.aHash : q.item.bHash;
+
+      bodyHtml = `
+        <div class="quiz-arena">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div><span class="badge gold">⚡ 盲听打靶 · ${esc(q.item.group)}</span> <span class="muted">先点播放听女声读音，再二选一锁定你听到的词！</span></div>
+            <div style="display:flex;gap:6px">
+              <button class="btn sm" id="btnMpSlow">🐢 慢速听</button>
+              <button class="btn sm pri" id="btnMpPlay">🔊 播放目标音</button>
+              <button class="btn sm" id="btnMpNext">下一题 →</button>
+            </div>
+          </div>
+          <div class="quiz-opts" style="grid-template-columns:1fr 1fr">
+            <button class="qopt ${q.picked ? (q.target==='a'?'ok':q.picked==='a'?'bad':'') : ''}" data-mpans="a" ${q.picked?'disabled':''}>
+              <div style="font-size:19px;font-family:Georgia,serif">${esc(q.item.a)}</div>
+              <div class="mono muted">${esc(q.item.aIpa)} · ${hlStress(q.item.aPy || '')}</div>
+              <div style="font-size:12.5px;color:#9a6700;font-weight:700">${hlStress(q.item.aCue || '')} · ${esc(q.item.aCn)}</div>
+            </button>
+            <button class="qopt ${q.picked ? (q.target==='b'?'ok':q.picked==='b'?'bad':'') : ''}" data-mpans="b" ${q.picked?'disabled':''}>
+              <div style="font-size:19px;font-family:Georgia,serif">${esc(q.item.b)}</div>
+              <div class="mono muted">${esc(q.item.bIpa)} · ${hlStress(q.item.bPy || '')}</div>
+              <div style="font-size:12.5px;color:#9a6700;font-weight:700">${hlStress(q.item.bCue || '')} · ${esc(q.item.bCn)}</div>
+            </button>
+          </div>
+          ${q.picked ? `
+            <div class="callout ${q.picked === q.target ? '' : 'red'}" style="margin:12px 0 0">
+              <div class="callout-title">${q.picked === q.target ? '✅ 辨音命中！+10 XP' : `❌ 你选了 ${q.picked==='a'?q.item.a:q.item.b}，实际播放的是 ${ansWord}（已收进 FSRS 回炉池）`}</div>
+              <div><strong>发音口型解剖：</strong>${esc(q.item.tip)}</div>
+              <div style="margin-top:3px"><strong>四级听力陷阱：</strong>${esc(q.item.trap)}</div>
+              <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn sm" id="btnMpCmp">🔊 对比连播 (${esc(q.item.a)} → ${esc(q.item.b)})</button>
+                <button class="btn sm pri" id="btnMpNext2">继续下一组 →</button>
+              </div>
+            </div>` : ''}
+        </div>
+
+        <h3 style="font-family:var(--serif);margin:16px 0 10px">全部 24 组中国学生致命对立音表（带拼音+汉字找调子 · 点击听清亮女声）</h3>
+        <div class="grid-2">
+          ${CURRICULUM.minimalPairs.map(m => `
+            <div class="drill-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <span class="badge">${esc(m.group)}</span>
+                <button class="btn sm" data-mpab="${m.id}">🔊 对比连播</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="en-zone" style="cursor:pointer" data-mpw="${esc(m.a)}" data-mph="${m.aHash}">
+                  <div class="en-word">${esc(m.a)} 🔊</div>
+                  ${renderPronGuide(m.aIpa, m.aPy, m.aCue, true)}
+                  <div style="font-size:13px;font-weight:700;color:var(--emerald)">${esc(m.aCn)}</div>
+                </div>
+                <div class="en-zone" style="border-left-color:var(--gold);cursor:pointer" data-mpw="${esc(m.b)}" data-mph="${m.bHash}">
+                  <div class="en-word">${esc(m.b)} 🔊</div>
+                  ${renderPronGuide(m.bIpa, m.bPy, m.bCue, true)}
+                  <div style="font-size:13px;font-weight:700;color:var(--gold)">${esc(m.bCn)}</div>
+                </div>
+              </div>
+              <div class="zh-zone">
+                <div class="zh-sub" style="margin-top:0"><strong>口型：</strong>${esc(m.tip)}</div>
+                <div class="zh-sub"><strong>四级陷阱：</strong>${esc(m.trap)}</div>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    } else if (ipaTab === 'voices') {
+      const curV = STATE.voice || 'kokoro_wingman';
+      bodyHtml = `
+        <div class="callout">
+          <div class="callout-title">🎙️ 关于「像《皇牌空战8》Tasha 一样清晰、好听又有吸引力的声音」是怎么做出来的？</div>
+          <div>
+            1. <b>透明合规边界</b>：《皇牌空战8》塔莎（Tasha）的英文配音演员是真人声优 <b>Emi Lo</b>，我们<b>不未经授权抽取或克隆真人声优原声</b>。<br/>
+            2. <b>开源神经声学向量融合方案</b>：我们直接把 2025–2026 开源 TTS 榜首模型 <b>Kokoro-82M v1.0（Apache 2.0，24kHz 棚录级）</b> 部署到了你的本机 E 盘（完全离线、0.2 秒出声），并用数学向量把 <code>af_bella</code>（清亮自信）、<code>af_heart</code>（温润自然）、<code>bf_emma</code>（优雅清晰辅音）与 <code>af_nicole</code>（近场微气声）调和出了两套专属女声：<br/>
+            　• <b>⭐ 僚机清亮女声 (Tasha质感)</b>：已批量预生成全站 <b>1,300+ 条 MP3</b>，电脑端 8242 与手机云端打开即用！<br/>
+            　• <b>✨ 西尔薇微磁轻语</b>：更柔和近场的耳畔陪伴声线，电脑端 8242 一键切换即刻全站生效！<br/>
+            3. 下方 <b>10 种音色全部预录好了同一组 3 条试听样音</b>（电脑和手机都能立刻盲听对比！），听到最顺耳的直接点「设为当前音色」。
+          </div>
+        </div>
+
+        <div class="grid-2">
+          ${VOICE_CATALOG.map(v => {
+            const isAct = curV === v.id;
+            return `<div class="voice-card ${isAct ? 'active-voice' : v.featured ? 'featured-voice' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap">
+                <div>
+                  <div style="font-family:var(--serif);font-size:16.5px;font-weight:800;color:var(--ink)">${esc(v.name)}</div>
+                  <div class="muted">${esc(v.engine)} ｜ <code>${esc(v.recipe)}</code></div>
+                </div>
+                <span class="badge ${isAct ? 'green' : v.featured ? 'gold' : ''}">${isAct ? '✓ 当前使用中' : esc(v.badge)}</span>
+              </div>
+              <div style="font-size:13.2px;color:var(--ink-2)">${esc(v.desc)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <button class="btn sm pri" data-aud="./assets/audition/${v.id}_wing.mp3" data-audlbl="${esc(v.name)} · 僚机耳麦台词">✈️ 试听耳麦台词</button>
+                <button class="btn sm" data-aud="./assets/audition/${v.id}_exam.mp3" data-audlbl="${esc(v.name)} · 真题连读句">📝 试听真题连读</button>
+                <button class="btn sm" data-aud="./assets/audition/${v.id}_word.mp3" data-audlbl="${esc(v.name)} · 单词清晰度">🔤 试听单词清晰度</button>
+                <button class="btn sm ${isAct ? 'active-pill' : 'gold'}" data-setvoice="${v.id}" style="margin-left:auto">${isAct ? '✓ 已选中' : '设为当前音色'}</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
     }
-    el.querySelectorAll('[data-mpans]').forEach(b => b.addEventListener('click', () => {
-      q.picked = b.dataset.mpans;
-      const ok = q.picked === q.target;
-      recordOutcome(ok, 10, {
-        id: 'mp_' + q.item.id + '_' + q.target, tag: '音标辨音',
-        prompt: `听音分辨：${q.item.a} (${q.item.aIpa}) vs ${q.item.b} (${q.item.bIpa})`,
-        audioText: ansWord, audioHash: ansHash,
-        opts: [`${q.item.a}（${q.item.aCn}）`, `${q.item.b}（${q.item.bCn}）`],
-        ans: q.target === 'a' ? 0 : 1, why: q.item.tip + ' ｜ ' + q.item.trap
-      });
-      renderIpa();
+
+    el.innerHTML = tabsHtml + bodyHtml;
+
+    el.querySelectorAll('[data-ipatab]').forEach(b => b.addEventListener('click', () => { stopAllTts(true); ipaTab = b.dataset.ipatab; renderIpa(); }));
+    el.querySelectorAll('[data-pplay]').forEach(b => b.addEventListener('click', () => {
+      const r = b.dataset.rate ? Number(b.dataset.rate) : null;
+      playVoice(b.dataset.pplay, { hash: b.dataset.ph || '', isWord: b.dataset.pw === '1', rateOverride: r, label: b.dataset.pplay });
     }));
-    el.querySelectorAll('[data-mpw]').forEach(d => d.addEventListener('click', () => playVoice(d.dataset.mpw, { hash: d.dataset.mph, isWord: true, label: d.dataset.mpw })));
-    el.querySelectorAll('[data-mpab]').forEach(b => b.addEventListener('click', () => {
-      const m = CURRICULUM.minimalPairs.find(x => x.id === b.dataset.mpab);
-      if (m) playVoice(m.a, { hash: m.aHash, isWord: true, label: m.a, onEnd: () => setTimeout(() => playVoice(m.b, { hash: m.bHash, isWord: true, label: m.b }), 450) });
-    }));
+
+    if (ipaTab === 'bridge') {
+      const runDec = () => {
+        const inp = document.getElementById('decInput');
+        if (inp && inp.value.trim()) { decoderWord = inp.value.trim(); renderIpa(); }
+      };
+      document.getElementById('btnDecGo').addEventListener('click', runDec);
+      document.getElementById('decInput').addEventListener('keydown', e => { if (e.key === 'Enter') runDec(); });
+      document.getElementById('btnDecSlow').addEventListener('click', () => playVoice(decoderWord, { isWord: true, rateOverride: 0.7, label: '慢拆 · ' + decoderWord }));
+      document.getElementById('btnDecPlay').addEventListener('click', () => playVoice(decoderWord, { isWord: true, label: '原速 · ' + decoderWord }));
+      el.querySelectorAll('[data-decw]').forEach(b => b.addEventListener('click', () => {
+        decoderWord = b.dataset.decw; renderIpa();
+        playVoice(decoderWord, { isWord: true, label: decoderWord });
+      }));
+    }
+
+    if (ipaTab === 'pairs' && curMpQuiz) {
+      const q = curMpQuiz;
+      const ansWord = q.target === 'a' ? q.item.a : q.item.b;
+      const ansHash = q.target === 'a' ? q.item.aHash : q.item.bHash;
+      document.getElementById('btnMpPlay').addEventListener('click', () => playVoice(ansWord, { hash: ansHash, isWord: true, label: '盲听打靶目标音' }));
+      document.getElementById('btnMpSlow').addEventListener('click', () => playVoice(ansWord, { hash: ansHash, isWord: true, rateOverride: 0.7, label: '慢速盲听目标音' }));
+      const goNext = () => {
+        curMpQuiz = pickNextMpQuiz(); renderIpa();
+        const nw = curMpQuiz.target === 'a' ? curMpQuiz.item.a : curMpQuiz.item.b;
+        const nh = curMpQuiz.target === 'a' ? curMpQuiz.item.aHash : curMpQuiz.item.bHash;
+        playVoice(nw, { hash: nh, isWord: true, label: '盲听打靶目标音' });
+      };
+      document.getElementById('btnMpNext').addEventListener('click', goNext);
+      if (document.getElementById('btnMpNext2')) document.getElementById('btnMpNext2').addEventListener('click', goNext);
+      if (document.getElementById('btnMpCmp')) {
+        document.getElementById('btnMpCmp').addEventListener('click', () => {
+          playVoice(q.item.a, { hash: q.item.aHash, isWord: true, label: q.item.a, onEnd: () => setTimeout(() => playVoice(q.item.b, { hash: q.item.bHash, isWord: true, label: q.item.b }), 450) });
+        });
+      }
+      el.querySelectorAll('[data-mpans]').forEach(b => b.addEventListener('click', () => {
+        q.picked = b.dataset.mpans;
+        const ok = q.picked === q.target;
+        recordOutcome(ok, 10, {
+          id: 'mp_' + q.item.id + '_' + q.target, tag: '音标辨音',
+          prompt: `听音分辨：${q.item.a} (${q.item.aIpa}) vs ${q.item.b} (${q.item.bIpa})`,
+          audioText: ansWord, audioHash: ansHash,
+          opts: [`${q.item.a}（${q.item.aCn}）`, `${q.item.b}（${q.item.bCn}）`],
+          ans: q.target === 'a' ? 0 : 1, why: q.item.tip + ' ｜ ' + q.item.trap
+        });
+        renderIpa();
+      }));
+      el.querySelectorAll('[data-mpw]').forEach(d => d.addEventListener('click', () => playVoice(d.dataset.mpw, { hash: d.dataset.mph, isWord: true, label: d.dataset.mpw })));
+      el.querySelectorAll('[data-mpab]').forEach(b => b.addEventListener('click', () => {
+        const m = CURRICULUM.minimalPairs.find(x => x.id === b.dataset.mpab);
+        if (m) playVoice(m.a, { hash: m.aHash, isWord: true, label: m.a, onEnd: () => setTimeout(() => playVoice(m.b, { hash: m.bHash, isWord: true, label: m.b }), 450) });
+      }));
+    }
+
+    if (ipaTab === 'voices') {
+      el.querySelectorAll('[data-aud]').forEach(b => b.addEventListener('click', () => {
+        stopAllTts(true);
+        playVoice('', { directUrl: b.dataset.aud, label: b.dataset.audlbl });
+      }));
+      el.querySelectorAll('[data-setvoice]').forEach(b => b.addEventListener('click', () => {
+        STATE.voice = b.dataset.setvoice;
+        if (ttsVoiceEl) ttsVoiceEl.value = STATE.voice;
+        saveState();
+        const vm = VOICE_CATALOG.find(x => x.id === STATE.voice);
+        if (!IS_LOCAL && STATE.voice !== 'kokoro_wingman') {
+          showToast(`已记录偏好「${vm ? vm.name : STATE.voice}」；手机端全站默认用预装的「僚机清亮女声」，回电脑端 8242 立即可实时用该声线！`);
+        } else {
+          showToast(`已将全局朗读切换为：${vm ? vm.name : STATE.voice}`);
+        }
+        renderIpa();
+      }));
+    }
   }
 
   // =========================================================
   // 02. VISUAL STORIES + ACTIVE 4-CHOICE QUIZ + 850 VOCAB
   // =========================================================
   function getVocabPoolByGroup(g) {
-    if (g === 0) return LINKING_30.map(d => ({ ...d, wHash: HASH_MAP[normVoiceText(d.word)] || '', sHash: HASH_MAP[normVoiceText(d.exEn)] || '' }));
+    const anatMap = (PHONETICS_LAB && PHONETICS_LAB.linking30Anatomy) || {};
+    if (g === 0) return LINKING_30.map(d => {
+      const an = anatMap[d.id] || {};
+      return { ...d, py: an.spoken || '', cn: an.cnCue ? `${an.cnCue} ${an.tail||''}`.trim() : '', written: an.written || '', whyDiff: an.whyDiff || '', wHash: HASH_MAP[normVoiceText(d.word)] || '', sHash: HASH_MAP[normVoiceText(d.exEn)] || '' };
+    });
     return VOCAB_850.slice((g - 1) * 50, g * 50).map(v => ({
       id: 'v_' + v.rank, cat: `${v.df}/31套 · ${v.tf}次`,
-      word: v.word, ipa: v.ipa, meaning: v.meaning,
+      word: v.word, ipa: v.usIpa || v.ipa, py: v.py || '', cn: v.cn || '', meaning: v.meaning,
       exEn: v.exampleEn || v.example || '', exZh: v.exampleZh || '',
       wHash: v.wHash || '', sHash: v.sHash || ''
     }));
@@ -830,7 +1269,8 @@
                 <div style="font-size:13.2px;line-height:1.55"><strong>画面联想：</strong>${esc(vs.scene)}</div>
               </div>
               <div class="en-zone">
-                <div class="en-word-row"><span class="en-word">${esc(vs.word)}</span><span class="en-ipa">${esc(vs.ipa)}</span></div>
+                <div class="en-word-row"><span class="en-word">${esc(vs.word)}</span></div>
+                ${renderPronGuide(vs.ipa, vs.py, vs.cnCue, true)}
                 <div class="en-sent">${highlightWord(vs.en, vs.word)}</div>
               </div>
               <div class="zh-zone">
@@ -879,7 +1319,8 @@
                 </div>
               </div>
               <div class="en-zone ${enMask}">
-                <div class="en-word-row"><span class="en-word">${esc(d.word)}</span><span class="en-ipa">${esc(d.ipa)}</span></div>
+                <div class="en-word-row"><span class="en-word">${esc(d.word)}</span></div>
+                ${d.written ? `<div class="conn-track" style="margin:3px 0 5px;padding:7px 9px"><div class="conn-spoken" style="font-size:13.2px">🎧 连读真声：${hlStress(d.py)}</div>${d.cn ? `<div class="cn-cue-line"><span class="cn-cue-tag">找调子</span><span>${hlStress(d.cn)}</span></div>` : ''}</div>` : renderPronGuide(d.ipa, d.py, d.cn, true)}
                 <div class="en-sent">${highlightWord(d.exEn, d.word)}</div>
               </div>
               <div class="zh-zone ${zhMask}">
@@ -1079,7 +1520,6 @@
               <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
                 <span class="badge gold">遭遇词 ${wi+1}/3</span>
                 <span style="font-family:Georgia,serif;font-size:23px;font-weight:800;color:var(--ink)">${esc(w.word)}</span>
-                <span class="en-ipa">${esc(w.ipa)}</span>
                 <span class="badge">${esc(w.pos)}</span>
                 <span style="font-size:15.5px;font-weight:800;color:var(--emerald)">${esc(w.cn)}</span>
               </div>
@@ -1088,6 +1528,7 @@
                 <button class="btn sm pri" data-cs="${esc(w.en)}" data-ch="${w.sHash}" data-cid="${w.id}">🔊 听情景句</button>
               </div>
             </div>
+            ${renderPronGuide(w.ipa, w.py, w.cnCue, true)}
             <div style="font-size:13.4px;margin-bottom:4px"><strong>🎮 实机画面锚点：</strong>${esc(w.anchor)}</div>
             <div style="font-size:13.2px;color:var(--blue);margin-bottom:8px"><strong>🎯 四级考点映射：</strong>${esc(w.cet4)}</div>
             <div class="en-zone" style="margin-bottom:7px"><div class="en-sent" style="font-size:15.8px">${highlightWord(w.en, w.word)}</div></div>
@@ -1853,8 +2294,9 @@
 
   async function bootstrap() {
     try {
-      const [cRes, pRes, vRes, sRes, tRes, hRes, dRes, lRes] = await Promise.all([
+      const [cRes, plRes, pRes, vRes, sRes, tRes, hRes, dRes, lRes] = await Promise.all([
         fetch('./data/curriculum.json'),
+        fetch('./data/phonetics_lab.json'),
         fetch('./data/papers_index.json'),
         fetch('./data/vocab_top850.json'),
         fetch('./data/exam_sentences.json'),
@@ -1864,6 +2306,7 @@
         fetch('./data/research_ledger.json').catch(() => null)
       ]);
       CURRICULUM = await cRes.json();
+      PHONETICS_LAB = await plRes.json();
       PAPERS_INDEX = await pRes.json();
       VOCAB_850 = await vRes.json();
       EXAM_SENTS = await sRes.json();
@@ -1876,13 +2319,13 @@
       sel.innerHTML = PAPERS_INDEX.map(p => `<option value="${p.id}">${p.label} ${p.set} ${p.hasAudio?'🎧MP3':'📄加练'}</option>`).join('');
       sel.addEventListener('change', () => { stopAllTts(true); loadPaper(sel.value); });
 
-      document.getElementById('statusLine').textContent = `27张官方实机图 · 4938词划词库 · ${TTS_SET.size}条神经语音 · 18套真题`;
+      document.getElementById('statusLine').textContent = `4957词拼音+汉字注音 · 10声线试音 · ${TTS_SET.size}条清亮女声MP3 · 27张实机图 · 18套真题`;
       updateCompanionHeader();
       eliraReact('idle');
 
       await loadPaper('2026-06-1');
       sel.value = '2026-06-1';
-      switchSec('campaigns');
+      switchSec('ipa');
     } catch (e) {
       document.getElementById('statusLine').textContent = '数据载入异常：' + e.message;
     }

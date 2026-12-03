@@ -53,8 +53,12 @@
       "bCn": "轮船",
       "tip": "长音 /iː/ 嘴角向两侧拉紧像微笑；短音 /ɪ/ 嘴唇放松短促收尾，切忌读成中文“衣”。",
       "trap": "四级新闻常考 shipping（航运）vs sheep farming（养羊）。",
-      "aHash": "6e53394d6492eca2406f",
-      "bHash": "8d29d93fa6a37acb034b"
+      "aHash": "07980b6cf7aae720cd69",
+      "bHash": "3be8a13d38744df492ea",
+      "aPy": "【SHEEP】",
+      "aCue": "【希普】",
+      "bPy": "【SHIP】",
+      "bCue": "【希普】"
     },
     {
       "id": "mp2",
@@ -67,8 +71,12 @@
       "bCn": "居住；生活",
       "tip": "leave 拉长紧绷；live 短促松弛，听力对话里 I'll leave here vs I live here 一字定生死。",
       "trap": "租房与出行长对话第一高频混音！",
-      "aHash": "b87aac7c89734460e15f",
-      "bHash": "4192e4906adf437e7b36"
+      "aHash": "dc45fd5261616e1a96cf",
+      "bHash": "290f6274221150fc1853",
+      "aPy": "【LEEV】",
+      "aCue": "【利弗】",
+      "bPy": "【LIV】",
+      "bCue": "【利弗】"
     },
     {
       "id": "mp3",
@@ -81,8 +89,12 @@
       "bCn": "富有的；丰富的",
       "tip": "reach 口腔拉紧发长音；rich 短促利落。",
       "trap": "听力里 reach an agreement 极易听糊。",
-      "aHash": "6643b26a9c5553a2af41",
-      "bHash": "78ac32b26c4249512879"
+      "aHash": "ee56cc96f785a93c5dd7",
+      "bHash": "0b0d68158be58e01fee0",
+      "aPy": "【REECH】",
+      "aCue": "【瑞奇】",
+      "bPy": "【RICH】",
+      "bCue": "【瑞奇】"
     },
     {
       "id": "mp4",
@@ -95,8 +107,12 @@
       "bCn": "坐下",
       "tip": "take a seat 拉长；sit down 极短。",
       "trap": "机场/火车/讲座场景高频。",
-      "aHash": "50f0d8998ac3dcde6b14",
-      "bHash": "3e2bdfcf5dcae3820a82"
+      "aHash": "0bb77531fca875311b34",
+      "bHash": "c06594374ce96a38bcf1",
+      "aPy": "【SEET】",
+      "aCue": "【西特】",
+      "bPy": "【SIT】",
+      "bCue": "【西特】"
     },
     {
       "id": "mp5",
@@ -109,8 +125,12 @@
       "bCn": "床",
       "tip": "/æ/ 嘴巴张大到能塞进两根手指，舌尖压下齿；/e/ 仅张开一指宽。",
       "trap": "中国学生头号元音盲区，必须靠张口度切开！",
-      "aHash": "4b296d0edc9c7db95098",
-      "bHash": "d0f049640b267d42c70e"
+      "aHash": "da6a4395767e47005656",
+      "bHash": "c7130f2e4a4c33aa7753",
+      "aPy": "【BAED】",
+      "aCue": "【拜德】",
+      "bPy": "【BED】",
+      "bCue": "【贝德】"
     },
     {
       "id": "mp6",
@@ -123,8 +143,12 @@
       "bCn": "钢笔",
       "tip": "pan 嘴张大偏“爱”的起始；pen 嘴小而短。",
       "trap": "生活对话用品辨音。",
-      "aHash": "7e56b1a0c4559fd159cc",
-      "bHash": "2d32738e2da8d24cfbfb"
+      "aHash": "cadf40242e689056d4ab",
+      "bHash": "e37e7eb49372f0ca76a6",
+      "aPy": "【PAEN】",
+      "aCue": "【派恩】",
+      "bPy": "【PEN】",
+      "bCue": "【佩恩】"
     },
     {
       "id": "mp7",
@@ -137,8 +161,12 @@
       "bCn": "芹菜",
       "tip": "职场谈涨薪是 /æ/ 张大口；蔬菜是 /e/。",
       "trap": "职场对话 & 饮食健康高频对子。",
-      "aHash": "8ad51fc75e5ac7df77dd",
-      "bHash": "8b7516daf291850c2842"
+      "aHash": "8b5fea425842e22a7424",
+      "bHash": "9e97acb0030de106d77c",
+      "aPy": "【SAE】·ler·i",
+      "aCue": "【赛】-勒-伊",
+      "bPy": "【SE】·ler·i",
+      "bCue": "【塞】-勒-伊"
     },
     {
       "id": "mp8",
@@ -151,8 +179,12 @@
       "bCn": "肉体；果肉",
       "tip": "flash news 突发新闻张大口；flesh 小口。",
       "trap": "科普与新闻听力。",
-      "aHash": "d546575c9bb27c6b528d",
-      "bHash": "7baa6e5f36bd97a35e06"
+      "aHash": "afe7be2903459ac4a24d",
+      "bHash": "31c0ac1cae31062d637d",
+      "aPy": "【FLAESH】",
+      "aCue": "【夫莱什】",
+      "bPy": "【FLESH】",
+      "bCue": "【夫莱什】"
     },
     {
       "id": "mp9",
@@ -165,8 +197,12 @@
       "bCn": "下沉；水槽",
       "tip": "/θ/ 舌尖轻咬在上下齿间送气；/s/ 舌尖藏在牙后不露头。",
       "trap": "不咬舌就会把 I think 听成 I sink！",
-      "aHash": "ac97489b03863b24b5a0",
-      "bHash": "e2889c02836386a4d92e"
+      "aHash": "03b3a7f0d4f19e47a92b",
+      "bHash": "65f2e6565cb0fbf62b91",
+      "aPy": "【THINGK】",
+      "aCue": "【思伊昂克】",
+      "bPy": "【SINGK】",
+      "bCue": "【西昂克】"
     },
     {
       "id": "mp10",
@@ -179,8 +215,12 @@
       "bCn": "通过；通行证",
       "tip": "词尾轻咬舌头是 path；平舌擦音是 pass。",
       "trap": "career path（职业路径）vs pass the exam！",
-      "aHash": "58368455a039d3839ae9",
-      "bHash": "a8a7af495be291f07ee7"
+      "aHash": "6a0372ab2ae39755eea3",
+      "bHash": "599dcd54cd1b1db2de8a",
+      "aPy": "【PAETH】",
+      "aCue": "【派思】",
+      "bPy": "【PAES】",
+      "bCue": "【派斯】"
     },
     {
       "id": "mp11",
@@ -193,8 +233,12 @@
       "bCn": "更糟糕的",
       "tip": "worth 尾音咬舌；worse 尾音平舌 /s/——听力表态题一词反义！",
       "trap": "四级长对话观点题超级陷阱：worth it vs getting worse！",
-      "aHash": "4e1fd1d5c75820645f26",
-      "bHash": "91361cf08616e02f0503"
+      "aHash": "c90cd787cca7ff3b96ae",
+      "bHash": "5021a85bf1f0b5e79dff",
+      "aPy": "【WERTH】",
+      "aCue": "【沃思】",
+      "bPy": "【WERS】",
+      "bCue": "【沃斯】"
     },
     {
       "id": "mp12",
@@ -207,8 +251,12 @@
       "bCn": "微风",
       "tip": "breathe 咬舌震动声带；breeze 不咬舌。",
       "trap": "天气与健康科普篇章常见。",
-      "aHash": "66fbab17570cb5ee4055",
-      "bHash": "03afd5d4d3ebef1c49f6"
+      "aHash": "4f237e72f5a9661cb0d4",
+      "bHash": "656e28da251783ae7150",
+      "aPy": "【BREEDH】",
+      "aCue": "【布瑞兹】",
+      "bPy": "【BREEZ】",
+      "bCue": "【布瑞兹】"
     },
     {
       "id": "mp13",
@@ -221,8 +269,12 @@
       "bCn": "灯光；轻的",
       "tip": "/r/ 舌尖悬空向后微卷且略圆唇；/l/ 舌尖明确抵住上齿龈。",
       "trap": "指路与状态描述高频混音。",
-      "aHash": "c41645f0a6f02d3a5b8e",
-      "bHash": "c0088ad3c8e9cb64e9d2"
+      "aHash": "40b1406a0ab5185d1057",
+      "bHash": "a6bbf2a92b2f8770cbc6",
+      "aPy": "【RAIT】",
+      "aCue": "【莱特】",
+      "bPy": "【LAIT】",
+      "bCue": "【莱特】"
     },
     {
       "id": "mp14",
@@ -235,8 +287,12 @@
       "bCn": "纠正；正确的",
       "tip": "中间音节顶上齿龈是 collect，微卷舌是 correct！",
       "trap": "四级选项同音干扰常客（collect data vs correct errors）。",
-      "aHash": "c1da588b6e281e2bd625",
-      "bHash": "791727ba4d8e2e45a497"
+      "aHash": "b78807e2d330ef33f129",
+      "bHash": "962147a630343fd906fe",
+      "aPy": "kə·【LEKT】",
+      "aCue": "克-【莱克特】",
+      "bPy": "kə·【REKT】",
+      "bCue": "克-【雷克特】"
     },
     {
       "id": "mp15",
@@ -249,8 +305,12 @@
       "bCn": "草地",
       "tip": "gl 舌尖弹上齿龈；gr 嘴唇微撅卷舌。",
       "trap": "校园与环保新闻常见。",
-      "aHash": "6a6fbf3f64337b4972e8",
-      "bHash": "c192248e49ce116b7bcb"
+      "aHash": "a2bc8ceabf45c194e4b0",
+      "bHash": "d3d7cca961640cae2fc5",
+      "aPy": "【GLAES】",
+      "aCue": "【格莱斯】",
+      "bPy": "【GRAES】",
+      "bCue": "【格莱斯】"
     },
     {
       "id": "mp16",
@@ -263,8 +323,12 @@
       "bCn": "潮湿的",
       "tip": "/v/ 上门牙轻咬下嘴唇震动；/w/ 双唇撅圆像吹蜡烛，绝不碰牙！",
       "trap": "动物新闻与天气新闻常见。",
-      "aHash": "d7327ca37b0a76c1865a",
-      "bHash": "1da20353da696b6264f6"
+      "aHash": "6f184a7b32e96de2b8d3",
+      "bHash": "0612306be811db8fdddc",
+      "aPy": "【VET】",
+      "aCue": "【韦特】",
+      "bPy": "【WET】",
+      "bCue": "【韦特】"
     },
     {
       "id": "mp17",
@@ -277,8 +341,12 @@
       "bCn": "西方",
       "tip": "咬下唇震动 vest；双唇圆撅 west。",
       "trap": "方位与衣物听力词。",
-      "aHash": "712487f27a20ee1aa963",
-      "bHash": "22552fce3055969304a4"
+      "aHash": "0cbda9b00ff81d9f5525",
+      "bHash": "9b74b0651aaf3c493c03",
+      "aPy": "【VEST】",
+      "aCue": "【韦斯特】",
+      "bPy": "【WEST】",
+      "bCue": "【韦斯特】"
     },
     {
       "id": "mp18",
@@ -291,8 +359,12 @@
       "bCn": "甜点（重音在后）",
       "tip": "单 s 重音在第一音节「沙漠」；双 s 重音在第二音节「甜点」（甜点太好吃想吃两份 s！）。",
       "trap": "餐厅点餐 vs 地理环保高频陷阱！",
-      "aHash": "fdb16dfb1ebcbe3fd8a3",
-      "bHash": "9a8255e6ffda8aad485b"
+      "aHash": "fc5af7aae6d0bae23161",
+      "bHash": "7b3119eaacf0da875ece",
+      "aPy": "【DE】·zert",
+      "aCue": "【戴】-泽特",
+      "bPy": "di·【ZERT】",
+      "bCue": "迪-【泽特】"
     },
     {
       "id": "mp19",
@@ -303,8 +375,12 @@
       "b": "adopt",
       "tip": "adapt 中间是张大口 /æ/（apt=合适→适应）；adopt 中间是圆口 /ɑː/（opt=选择→采纳）。",
       "trap": "四级阅读+听力年年必考双胞胎！",
-      "aHash": "cfbd256d617acbe89939",
-      "bHash": "148c5577f1a948f82921"
+      "aHash": "c6ffaaf98fb828e74659",
+      "bHash": "a0652059df11077978fb",
+      "aPy": "ə·【DAAPT】",
+      "aCue": "呃-【达普特】",
+      "bPy": "",
+      "bCue": ""
     },
     {
       "id": "mp20",
@@ -316,8 +392,12 @@
       "bCn": "效果；影响（名词）",
       "tip": "affect 开头弱读 /ə/，作动词；effect 开头略清脆 /ɪ/，常配 have an effect on。",
       "trap": "四级选词填空与听力高频词性陷阱。",
-      "aHash": "aa0565b2414117ab547a",
-      "bHash": "0bf1664b22206f320539"
+      "aHash": "8929f348bf5ac644608b",
+      "bHash": "8a873734eef7f640bed5",
+      "aPy": "i·【FEKT】",
+      "aCue": "伊-【费克特】",
+      "bPy": "",
+      "bCue": ""
     },
     {
       "id": "mp21",
@@ -329,8 +409,12 @@
       "bCn": "满的；饱的",
       "tip": "fool 嘴撅得很圆且拉长；full 短促放松。",
       "trap": "听力对话常考 full schedule / fully booked。",
-      "aHash": "43488d1fd06b7731547c",
-      "bHash": "0843ab9c26330e50be57"
+      "aHash": "3285cff27bbee6beb46a",
+      "bHash": "603b2897d6b6cd94a902",
+      "aPy": "【FUL】",
+      "aCue": "【福欧】",
+      "bPy": "",
+      "bCue": ""
     },
     {
       "id": "mp22",
@@ -343,8 +427,12 @@
       "bCn": "削减；切",
       "tip": "caught 嘴圆拉长 /ɔː/；cut 短促干脆 /ʌ/（cut costs 削减成本）。",
       "trap": "职场与新闻听力高频动词辨音。",
-      "aHash": "ad07cd9bf62151d69b73",
-      "bHash": "876404d48dae9db9f969"
+      "aHash": "581c3fc1e7d2805947cc",
+      "bHash": "96ac51499711505a95e2",
+      "aPy": "【KAWT】",
+      "aCue": "【科特】",
+      "bPy": "【KAT】",
+      "bCue": "【卡特】"
     },
     {
       "id": "mp23",
@@ -356,8 +444,12 @@
       "bCn": "事物",
       "tip": "thin 舌尖顶前上齿龈收尾；thing 舌根后抬鼻腔共鸣。",
       "trap": "词尾鼻音听不清会漏掉关键主语。",
-      "aHash": "346656c8543aefe0880f",
-      "bHash": "5a57f08045ef991675cf"
+      "aHash": "c19a271e7a691b935acb",
+      "bHash": "e6f13a0068ac315c2d6e",
+      "aPy": "【THING】",
+      "aCue": "【思伊ng】",
+      "bPy": "",
+      "bCue": ""
     },
     {
       "id": "mp24",
@@ -370,8 +462,12 @@
       "bCn": "安静的",
       "tip": "quite 单音节一气呵成；quiet 两个音节中间有明显 /ə/ 滑动！",
       "trap": "四级选项高频拼写+辨音陷阱。",
-      "aHash": "277e9ec780ca77cae01a",
-      "bHash": "45bf5baf9de06dd8d162"
+      "aHash": "75129f4aff3df42d70d2",
+      "bHash": "b9920a0bd7bc4197d2b1",
+      "aPy": "【KWAIT】",
+      "aCue": "【快特】",
+      "bPy": "【KWAI】·ət",
+      "bCue": "【快】-呃特"
     }
   ],
   "campaigns": [
@@ -422,8 +518,10 @@
               ],
               "ans": 0,
               "why": "em(进入)+bark(帆船)= 登船出航 → 启程、着手开展！",
-              "wHash": "f458a98aac2f5764ddef",
-              "sHash": "5f5a98d9fd918ce63e4a"
+              "wHash": "dd1c5d7b862aeba2230a",
+              "sHash": "5cedd963e7e9e15dc82f",
+              "py": "im·【BARK】",
+              "cnCue": "伊姆-【巴尔克】"
             },
             {
               "id": "nbg2",
@@ -444,8 +542,10 @@
               ],
               "ans": 0,
               "why": "un(不)+certain(确定) = 未知/不确定！",
-              "wHash": "a304cced57bc2abb281a",
-              "sHash": "ef6dd0d71080c65c70f1"
+              "wHash": "bb244dd04ffa8c441205",
+              "sHash": "e44c590a312e67d170d6",
+              "py": "an·【SER】·tən",
+              "cnCue": "阿恩-【瑟】-腾"
             },
             {
               "id": "nbg3",
@@ -466,8 +566,10 @@
               ],
               "ans": 0,
               "why": "已经出现在地平线上了（on the horizon）= 就在眼前、即将来临！",
-              "wHash": "dede989eb1199d7ea367",
-              "sHash": "e6a3876b123d1a50b9d9"
+              "wHash": "c8583a8b37fcd22695b5",
+              "sHash": "ff3eb4a24c301eac6357",
+              "py": "hə·【RAI】·zən",
+              "cnCue": "赫-【莱】-兹恩"
             }
           ]
         },
@@ -510,8 +612,10 @@
               ],
               "ans": 0,
               "why": "con(完全)+ceal(盖住，同 ceiling 天花板)= 盖得严严实实 → 隐瞒/隐藏！",
-              "wHash": "61aa537a80d0c82ff6f6",
-              "sHash": "f375021f4e0c53f9d490"
+              "wHash": "c2ca4b8ee7672e9959d8",
+              "sHash": "7a7edef4b07a526e7705",
+              "py": "kən·【SEEL】",
+              "cnCue": "肯-【西欧】"
             },
             {
               "id": "nbg5",
@@ -532,8 +636,10 @@
               ],
               "ans": 0,
               "why": "con(共同)+front(正面/额头)= 面对面顶上去 → 直面/对质！",
-              "wHash": "b50d1699947020606f44",
-              "sHash": "e1b7c3a8b65beb9c906b"
+              "wHash": "5102318d4e67930e9d3c",
+              "sHash": "544a87687b67afb1a9e3",
+              "py": "kən·【FRANT】",
+              "cnCue": "肯-【夫拉恩特】"
             },
             {
               "id": "nbg6",
@@ -554,8 +660,10 @@
               ],
               "ans": 0,
               "why": "sus(在下面)+spic(看)= 偷偷从底下斜眼打量 → 起疑/可疑！",
-              "wHash": "653534d9f70ef8e6bf51",
-              "sHash": "30db625a491d623cc49e"
+              "wHash": "0e1dc19d8bd69704949e",
+              "sHash": "f932beb8c7ef8b4a3394",
+              "py": "sə·【SPI】·shəs",
+              "cnCue": "斯-【斯匹】-什斯"
             }
           ]
         },
@@ -598,8 +706,10 @@
               ],
               "ans": 0,
               "why": "游戏里的麻痹定身术 → 现实里交通/网络完全动弹不得的「瘫痪」！",
-              "wHash": "8aea4ca90ec9032a34a8",
-              "sHash": "e77dcdd40b1f7ff0e933"
+              "wHash": "b6b2635efb78ac18a41f",
+              "sHash": "daec9bf3d79181778724",
+              "py": "【PAER】·laiz",
+              "cnCue": "【派尔】-莱兹"
             },
             {
               "id": "nbg8",
@@ -620,8 +730,10 @@
               ],
               "ans": 0,
               "why": "re(回敬)+tali(同等代价)= 以牙还牙 → 反击/报复！",
-              "wHash": "72a1b186d370f4c026a6",
-              "sHash": "5e162bc1d12bda41565a"
+              "wHash": "585aaf628ee4567447c4",
+              "sHash": "a47f1fc41c84882c9fb1",
+              "py": "ri·【TAE】·li·eit",
+              "cnCue": "瑞-【泰】-利-诶特"
             },
             {
               "id": "nbg9",
@@ -642,8 +754,10 @@
               ],
               "ans": 0,
               "why": "露出弱点一打就掉大血 = vulnerable！",
-              "wHash": "df9233330079bd0c65e0",
-              "sHash": "65b0e25570efb8b95743"
+              "wHash": "fffc164bcfd6b0e32133",
+              "sHash": "bcc866275798c412f406",
+              "py": "【VAL】·ner·ə·bəl",
+              "cnCue": "【瓦欧】-呢-呃-伯欧"
             }
           ]
         },
@@ -686,8 +800,10 @@
               ],
               "ans": 0,
               "why": "in(进入)+filtr(过滤渗透，同 filter 滤镜)= 像液体一样渗进去 → 潜入/渗透！",
-              "wHash": "b21cbc51e98c752e1d70",
-              "sHash": "2c69cec5e7acf5f58ac1"
+              "wHash": "28033ce4117bea6b81e8",
+              "sHash": "99f0b1bae1cab7b3130f",
+              "py": "【IN】·fil·treit",
+              "cnCue": "【伊恩】-菲欧-吹特"
             },
             {
               "id": "nbg11",
@@ -708,8 +824,10 @@
               ],
               "ans": 0,
               "why": "穿着伪装（disguise）的好运（blessing）= 表面看是坏事，实际因祸得福！",
-              "wHash": "326ff6f100c09d89d363",
-              "sHash": "dbb5f30eaf1e377835f7"
+              "wHash": "1f791ff1a69c0ecc1422",
+              "sHash": "cd28ee68998858c5323e",
+              "py": "dis·【GAIZ】",
+              "cnCue": "迪斯-【盖兹】"
             },
             {
               "id": "nbg12",
@@ -730,8 +848,10 @@
               ],
               "ans": 0,
               "why": "ver(真实，同 verify)+dict(说)= 说出真相定论 → 裁决/最终结论！",
-              "wHash": "fd0c035d68c511485afc",
-              "sHash": "19c8ad4aa74927b9baf1"
+              "wHash": "e437513db473212aa608",
+              "sHash": "f6417ee6bc70a4267789",
+              "py": "【VER】·dikt",
+              "cnCue": "【沃】-迪克特"
             }
           ]
         }
@@ -784,8 +904,10 @@
               ],
               "ans": 0,
               "why": "ob(朝向)+tain(握住)= 伸手拿到手里 → 获得！截图里亲眼见过就忘不掉！",
-              "wHash": "7f33e74c467c36170679",
-              "sHash": "df4baf888b5e94980394"
+              "wHash": "88646fb7291e1d8850f0",
+              "sHash": "d2e196627602a4983e01",
+              "py": "əb·【TEIN】",
+              "cnCue": "呃布-【泰恩】"
             },
             {
               "id": "nst2",
@@ -806,8 +928,10 @@
               ],
               "ans": 0,
               "why": "pre(提前)+cise(切，同 scissors 剪刀)= 提前精准切好 → 精确的！",
-              "wHash": "98d9e5921dbd84338335",
-              "sHash": "b8215cbc416ab52c4a68"
+              "wHash": "b0ecbf93a14c72447d2b",
+              "sHash": "c0c21aabdbd419591653",
+              "py": "pri·【SAIS】",
+              "cnCue": "普瑞-【赛斯】"
             },
             {
               "id": "nst3",
@@ -828,8 +952,10 @@
               ],
               "ans": 0,
               "why": "尖塔 2 截图里亲自刷到化学本命词 Silver Crucible，双倍记忆锁定！",
-              "wHash": "b8664b2e419e847e9757",
-              "sHash": "d78e762a649a912b8716"
+              "wHash": "21d6d0b0f9a2d0dd83de",
+              "sHash": "88be2f4dfe5797de88d8",
+              "py": "【KROO】·sə·bəl",
+              "cnCue": "【克鲁】-斯-伯欧"
             }
           ]
         },
@@ -872,8 +998,10 @@
               ],
               "ans": 0,
               "why": "幽灵议会笑眯眯递来的血之交易 = temptation（诱惑）！",
-              "wHash": "747cc17b659b37993763",
-              "sHash": "0fde3ec4ed809262f894"
+              "wHash": "bd4269f9108c43a5bb19",
+              "sHash": "e64b8599ff108bf2bda3",
+              "py": "temp·【TEI】·shən",
+              "cnCue": "特姆普-【泰】-申"
             },
             {
               "id": "nst5",
@@ -894,8 +1022,10 @@
               ],
               "ans": 0,
               "why": "动词是拒绝，名词是被人拒绝不要的东西 → 垃圾/废弃物！",
-              "wHash": "ff6091acb7be4890c7c7",
-              "sHash": "57b714af772af6cf9235"
+              "wHash": "16858ed0f9c7acf1b4a8",
+              "sHash": "e591a9d802d47101726c",
+              "py": "ri·【FYOOZ】",
+              "cnCue": "瑞-【夫优兹】"
             },
             {
               "id": "nst6",
@@ -916,8 +1046,10 @@
               ],
               "ans": 0,
               "why": "以血换无敌 = sacrifice！",
-              "wHash": "a0832f2c9027bb9fe2fb",
-              "sHash": "d403e9c109f696f4090d"
+              "wHash": "d54d4367dcd63df4e6d1",
+              "sHash": "25e0f882ad361027d44b",
+              "py": "【SAEK】·ri·fais",
+              "cnCue": "【赛克】-瑞-法伊斯"
             }
           ]
         },
@@ -960,8 +1092,10 @@
               ],
               "ans": 0,
               "why": "尖塔 2 巫妖简介 seeks revenge + BG3 遭遇战 retaliate，一次串记一对！",
-              "wHash": "5a79c6edae5c36787e08",
-              "sHash": "f87118d17bcc2c50e104"
+              "wHash": "2563e24bd456006949f0",
+              "sHash": "ca8661727c3bc76cd21a",
+              "py": "ri·【VENJ】",
+              "cnCue": "瑞-【韦恩吉】"
             },
             {
               "id": "nst8",
@@ -982,8 +1116,10 @@
               ],
               "ans": 0,
               "why": "注意力像海绵一样被彻底吸进去了（be absorbed in）= 全神贯注！",
-              "wHash": "1d0efea07b3a7a0670ce",
-              "sHash": "25392cec7a49799f3931"
+              "wHash": "13f166fc8e17bcf89d8c",
+              "sHash": "3c83f681037619592bda",
+              "py": "əb·【ZORB】",
+              "cnCue": "呃布-【佐尔布】"
             },
             {
               "id": "nst9",
@@ -1004,8 +1140,10 @@
               ],
               "ans": 0,
               "why": "血条被 Doom 盖过去 = 注定完蛋！",
-              "wHash": "3b9fef0ea2bbf272b020",
-              "sHash": "4282673b26a6a9f44a85"
+              "wHash": "822fc7e8054f42ecda62",
+              "sHash": "23a8502d6034486b9d91",
+              "py": "【DOOM】",
+              "cnCue": "【杜姆】"
             }
           ]
         },
@@ -1048,8 +1186,10 @@
               ],
               "ans": 0,
               "why": "脚一绊刚好撞见宝贝（stumble upon）= 偶然发现！",
-              "wHash": "2cd10d03a9adf6fd29d5",
-              "sHash": "0e3045b98d064ae05531"
+              "wHash": "1b3a1e0cafae70730fb6",
+              "sHash": "6520d84f25b40eb37631",
+              "py": "【STAM】·bəl",
+              "cnCue": "【斯塔姆】-伯欧"
             },
             {
               "id": "nst11",
@@ -1070,8 +1210,10 @@
               ],
               "ans": 0,
               "why": "cor(全)+rupt(断裂坏掉，同 disrupt)= 彻底腐坏/文件损坏！",
-              "wHash": "5708b583e2397bf113b2",
-              "sHash": "fcf15a32872ea8199b5b"
+              "wHash": "1e5f261f3c4404bf7855",
+              "sHash": "0e6384f5323215c63014",
+              "py": "kə·【RAPT】",
+              "cnCue": "克-【拉普特】"
             },
             {
               "id": "nst12",
@@ -1092,8 +1234,10 @@
               ],
               "ans": 0,
               "why": "trans(跨越改变)+form(形态)= 换一副新形态 → 转化/彻底改造！",
-              "wHash": "4654acad66afd641bee1",
-              "sHash": "2209ca4deb1621fc1ddf"
+              "wHash": "065f5d7652fcfc7296bc",
+              "sHash": "b8a24f064900d1b58eba",
+              "py": "traens·【FORM】",
+              "cnCue": "踹恩斯-【佛尔姆】"
             }
           ]
         }
@@ -1146,8 +1290,10 @@
               ],
               "ans": 0,
               "why": "stand(站着)+by(在旁边)= 站在旁边随时顶上 → 待命/候补！",
-              "wHash": "e3043ef8478e025521ec",
-              "sHash": "c664d3277f9d44e60383"
+              "wHash": "abe6ed0799ec2e7c71e4",
+              "sHash": "ea84c4fae767213c1288",
+              "py": "【STAEND】·bai",
+              "cnCue": "【斯泰恩德】-拜"
             },
             {
               "id": "nac2",
@@ -1168,8 +1314,10 @@
               ],
               "ans": 0,
               "why": "bench(工作台)+mark(刻痕基准)= 测量高低的基准线/标杆！",
-              "wHash": "c198cf4220c1f3cfd40c",
-              "sHash": "e927bdcf4e009a5ef8a3"
+              "wHash": "5bef353582a9c08ab475",
+              "sHash": "f452d5960dc99c46643e",
+              "py": "【BENCH】·mark",
+              "cnCue": "【贝恩奇】-马尔克"
             },
             {
               "id": "nac3",
@@ -1190,8 +1338,10 @@
               ],
               "ans": 0,
               "why": "把编队/装备铺开投入实战 = deploy！",
-              "wHash": "a548bb1123f34021c2cd",
-              "sHash": "1e4e616e08122f56a20d"
+              "wHash": "f9f36133313ea2dce12f",
+              "sHash": "f589580e09a9afe439ea",
+              "py": "di·【PLOI】",
+              "cnCue": "迪-【普洛伊】"
             }
           ]
         },
@@ -1234,8 +1384,10 @@
               ],
               "ans": 0,
               "why": "co(共同)+ordin(顺序，同 order)= 大家排成一致步调 → 协调配合！",
-              "wHash": "62217fa4ae62bb42c228",
-              "sHash": "87003a8cee8f0190e8dd"
+              "wHash": "bf2954935e033d22e0af",
+              "sHash": "8b0dfc0c76ac402a2d22",
+              "py": "kou·【OR】·di·neit",
+              "cnCue": "科-【奥尔】-迪-内特"
             },
             {
               "id": "nac5",
@@ -1256,8 +1408,10 @@
               ],
               "ans": 0,
               "why": "贴身护送保驾护航 = escort！",
-              "wHash": "9091ef58e495c9bf0b6b",
-              "sHash": "305d272ca67862f52fe8"
+              "wHash": "72934c65c76214e8e7ac",
+              "sHash": "bfb7409dc1f3b4bb3882",
+              "py": "i·【SKORT】",
+              "cnCue": "伊-【斯科尔特】"
             },
             {
               "id": "nac6",
@@ -1278,8 +1432,10 @@
               ],
               "ans": 0,
               "why": "brief(简短的)+ing = 简短高效的情况通报 → 简报/发布会！",
-              "wHash": "df03fc27e9f1b8b9ec1a",
-              "sHash": "2f69f4baffc1478eeff9"
+              "wHash": "cd60896008be22c874d7",
+              "sHash": "38a1758b0fa535d146de",
+              "py": "【BREE】·fing",
+              "cnCue": "【布瑞】-芬"
             }
           ]
         },
@@ -1322,8 +1478,10 @@
               ],
               "ans": 0,
               "why": "turb(搅乱，同 disturb 打扰)= 气流剧烈搅动 → 湍流/动荡！",
-              "wHash": "ffac270ca69ade5b436a",
-              "sHash": "d1f9afcffc08ff4bc1bd"
+              "wHash": "3cc1de98d980fa681681",
+              "sHash": "bcaf6752da3741ef3fe2",
+              "py": "【TERBY】·ləns",
+              "cnCue": "【特布】-勒恩斯"
             },
             {
               "id": "nac8",
@@ -1344,8 +1502,10 @@
               ],
               "ans": 0,
               "why": "vis(看)+ability(能力)= 看得清的程度 → 能见度！",
-              "wHash": "4ca6d41d3636e1e234ce",
-              "sHash": "a5e2776513f433d603d3"
+              "wHash": "f211eaa28353d5d30b25",
+              "sHash": "fc9190883eb3234ad7e6",
+              "py": "vi·zə·【BI】·lə·ti",
+              "cnCue": "维-兹-【比】-勒-提"
             },
             {
               "id": "nac9",
@@ -1366,8 +1526,10 @@
               ],
               "ans": 0,
               "why": "急转弯躲导弹 → 说话绕弯子躲问题 = evade！",
-              "wHash": "73b6e09dddf697f8f7e2",
-              "sHash": "fe9045d04385d5f9eb4e"
+              "wHash": "0fbc061dabc694b4ddef",
+              "sHash": "71a384ad761e30abf08e",
+              "py": "i·【VEID】",
+              "cnCue": "伊-【韦德】"
             }
           ]
         },
@@ -1410,8 +1572,10 @@
               ],
               "ans": 0,
               "why": "ad(朝向)+vers(转)= 调转机头冲你而来的强劲敌手！",
-              "wHash": "d7cf013d8b79e76644c2",
-              "sHash": "f1cd42a0034049213422"
+              "wHash": "9e647cd8321c2c6f3854",
+              "sHash": "764c492997e7f7c7a473",
+              "py": "【AED】·ver·ser·i",
+              "cnCue": "【爱德】-沃-瑟-伊"
             },
             {
               "id": "nac11",
@@ -1432,8 +1596,10 @@
               ],
               "ans": 0,
               "why": "inter(中间)+cept(抓)= 半路拦腰截下！",
-              "wHash": "3581d97baecc369862df",
-              "sHash": "a4c02183fb7f2326a8e4"
+              "wHash": "b4ef58fbb3130a75b1b5",
+              "sHash": "0e0c1c997e61c25b209d",
+              "py": "in·ter·【SEPT】",
+              "cnCue": "伊恩-特-【塞普特】"
             },
             {
               "id": "nac12",
@@ -1454,8 +1620,10 @@
               ],
               "ans": 0,
               "why": "高超操杆机动 → 谈判桌上的巧妙斡旋策略 = maneuver！",
-              "wHash": "22b94057fc4fab5a02c3",
-              "sHash": "5635c40424e267db143b"
+              "wHash": "09c052eab901fb58fdc0",
+              "sHash": "e78f63dc5305e12b7b50",
+              "py": "mə·【NOO】·ver",
+              "cnCue": "默-【努】-沃"
             }
           ]
         }
@@ -1481,8 +1649,10 @@
         "热浪期间发电厂停工"
       ],
       "ans": 0,
-      "wHash": "e8d85c428a85fcf38e6a",
-      "sHash": "3dfb7d3e3f107a81e63e"
+      "wHash": "76f28419c6658084c72d",
+      "sHash": "ea3f75fbda6cbbc923e0",
+      "py": "【SERJ】",
+      "cnCue": "【瑟吉】"
     },
     {
       "id": "vs2",
@@ -1502,8 +1672,10 @@
         "详细解释"
       ],
       "ans": 0,
-      "wHash": "afc1fe77ee0bb8e256e1",
-      "sHash": "62fc1b585f2daedb05d5"
+      "wHash": "1b7b2da7ca1ca0a6096d",
+      "sHash": "a5e1ec5660066bebdd3a",
+      "py": "di·【KLAIN】",
+      "cnCue": "迪-【克莱恩】"
     },
     {
       "id": "vs3",
@@ -1524,8 +1696,10 @@
         "手机屏幕亮度影响视力"
       ],
       "ans": 0,
-      "wHash": "298d2653d553b02b1fd1",
-      "sHash": "c1f88a0009d3e77a3ea8"
+      "wHash": "3d111a979f6c3fd6a229",
+      "sHash": "26c4a465a559f4f53637",
+      "py": "dis·【RAPT】",
+      "cnCue": "迪斯-【拉普特】"
     },
     {
       "id": "vs4",
@@ -1545,8 +1719,10 @@
         "人物头衔介绍"
       ],
       "ans": 0,
-      "wHash": "f185e6c59534739a4e40",
-      "sHash": "f2ac591421d2e998b4e7"
+      "wHash": "f132d98257e0c88ebbca",
+      "sHash": "4a77e62661309be98e42",
+      "py": "ə·【TRIB】·yoot",
+      "cnCue": "呃-【吹布】-优特"
     },
     {
       "id": "vs5",
@@ -1566,8 +1742,10 @@
         "清洁能源的出口配额"
       ],
       "ans": 0,
-      "wHash": "392262dec70a8dacd8f6",
-      "sHash": "a729355ed3319e53ad81"
+      "wHash": "85fb067471f1bf2318f4",
+      "sHash": "f830f30dde191fc466fe",
+      "py": "【SAB】·sə·di",
+      "cnCue": "【萨布】-斯-迪"
     },
     {
       "id": "vs6",
@@ -1587,8 +1765,10 @@
         "高耗水灌溉农业"
       ],
       "ans": 0,
-      "wHash": "f4e2e6fa89d534c61ef8",
-      "sHash": "a12f10eb85f5486c229c"
+      "wHash": "1f641ce81c77f802388f",
+      "sHash": "84256d5964621f9f4194",
+      "py": "sə·【STEI】·nə·bəl",
+      "cnCue": "斯-【斯泰】-呢-伯欧"
     },
     {
       "id": "vs7",
@@ -1608,8 +1788,10 @@
         "一项鲜为人知的内部条例"
       ],
       "ans": 0,
-      "wHash": "b58e3898727938c3416a",
-      "sHash": "2a751140fc5a6a5877b8"
+      "wHash": "65c9323524827ebf147d",
+      "sHash": "7e609fe1d1bf669c8ad5",
+      "py": "kaan·trə·【VER】·shəl",
+      "cnCue": "卡恩-特-【沃】-什欧"
     },
     {
       "id": "vs8",
@@ -1629,8 +1811,10 @@
         "旨在增加塑料袋厚度"
       ],
       "ans": 0,
-      "wHash": "c6d2d43fc372a1ef54a1",
-      "sHash": "860a0d95a4e9bdc75c94"
+      "wHash": "d9ae080a5b2237096a19",
+      "sHash": "01a7b25b1520616b8358",
+      "py": "i·【LI】·mi·neit",
+      "cnCue": "伊-【利】-米-内特"
     },
     {
       "id": "vs9",
@@ -1650,8 +1834,10 @@
         "question / doubt（质疑怀疑）"
       ],
       "ans": 0,
-      "wHash": "534e530b17d100af3e32",
-      "sHash": "14583f5e1e92f61d911b"
+      "wHash": "d6475564fc2d84690a84",
+      "sHash": "91340cb11c8eee36d40a",
+      "py": "【IMP】·li·ment",
+      "cnCue": "【伊姆普】-利-梅恩特"
     },
     {
       "id": "vs10",
@@ -1671,8 +1857,10 @@
         "我们取消了整场活动"
       ],
       "ans": 0,
-      "wHash": "323aacb3b75304fdf6f6",
-      "sHash": "475cfedb520e455db1ea"
+      "wHash": "fe1d148536d7a7137cb9",
+      "sHash": "005da6a60233379cedb6",
+      "py": "awl·【TER】·nə·tiv",
+      "cnCue": "奥欧-【特】-呢-提弗"
     },
     {
       "id": "vs11",
@@ -1692,8 +1880,10 @@
         "完全合法的"
       ],
       "ans": 0,
-      "wHash": "b28d40c628536e782e3a",
-      "sHash": "4b9409bf3ae64d2a3ea7"
+      "wHash": "01010e15f19e89c3f332",
+      "sHash": "93f4307adfabfb4e2c11",
+      "py": "pə·【TEN】·shəl",
+      "cnCue": "伯-【特恩】-什欧"
     },
     {
       "id": "vs12",
@@ -1713,8 +1903,10 @@
         "给出财务预算表格"
       ],
       "ans": 0,
-      "wHash": "791b7f7736e07243513d",
-      "sHash": "688444d8d6b8971288cb"
+      "wHash": "385355c50cc58305f09f",
+      "sHash": "6cba01e7aa282fe8f20e",
+      "py": "kən·【VEN】·shənl",
+      "cnCue": "肯-【韦恩】-申欧"
     }
   ],
   "sylvi": {

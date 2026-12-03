@@ -405,5 +405,20 @@
         "ac8_shot_5.jpg"
       ]
     }
-  ]
+  ],
+  "voiceEngineAudit": {
+    "targetVibe": "清亮吐字 + 微磁温润 + 近场耳麦吸引感（参考《皇牌空战8》塔莎 Tasha 声学质感，但严格遵守合规边界，不未经授权克隆真人英文声优 Emi Lo 原声）",
+    "localEngine": "Kokoro-82M v1.0 ONNX（Apache 2.0 开源 24kHz 神经语音，310MB FP32 模型本地离线部署于 E 盘）",
+    "customBlends": [
+      "kokoro_wingman (主力预制 1,183 条全站音频): 0.42*af_bella + 0.36*af_heart + 0.22*bf_emma",
+      "kokoro_sylvi (电脑端实时近场轻语): 0.48*af_heart + 0.34*af_bella + 0.18*af_nicole"
+    ],
+    "cloudAlternatives": [
+      "en-US-AvaMultilingualNeural",
+      "en-US-EmmaMultilingualNeural",
+      "en-US-AriaNeural",
+      "en-GB-SoniaNeural",
+      "en-US-AndrewNeural"
+    ]
+  }
 }

@@ -1,0 +1,1170 @@
+{
+  "easyZone": [
+    {
+      "sym": "/p/",
+      "py": "p",
+      "cn": "泼(轻吐气)",
+      "ex": "part",
+      "exIpa": "/pɑːrt/",
+      "exCn": "【帕尔】特",
+      "exHash": "8e9e2fbea2944f4ba694"
+    },
+    {
+      "sym": "/b/",
+      "py": "b",
+      "cn": "波(不吐气)",
+      "ex": "bank",
+      "exIpa": "/bæŋk/",
+      "exCn": "【拜】昂克",
+      "exHash": "3b1a329676e0875210cf"
+    },
+    {
+      "sym": "/t/",
+      "py": "t",
+      "cn": "特(轻吐气)",
+      "ex": "time",
+      "exIpa": "/taɪm/",
+      "exCn": "【泰】姆",
+      "exHash": "51edbd460400bb256ae9"
+    },
+    {
+      "sym": "/d/",
+      "py": "d",
+      "cn": "德(不吐气)",
+      "ex": "data",
+      "exIpa": "/ˈdeɪtə/",
+      "exCn": "【戴】-特",
+      "exHash": "36a9116904e9bfa5dd24"
+    },
+    {
+      "sym": "/k/",
+      "py": "k",
+      "cn": "克",
+      "ex": "keep",
+      "exIpa": "/kiːp/",
+      "exCn": "【基】普",
+      "exHash": "fc2bf1ec3d0d0bb1b3ac"
+    },
+    {
+      "sym": "/g/",
+      "py": "g",
+      "cn": "格",
+      "ex": "goal",
+      "exIpa": "/ɡoʊl/",
+      "exCn": "【够】欧",
+      "exHash": "c599e8f3bd07f8f3d4b0"
+    },
+    {
+      "sym": "/f/",
+      "py": "f",
+      "cn": "夫",
+      "ex": "find",
+      "exIpa": "/faɪnd/",
+      "exCn": "【法伊】恩德",
+      "exHash": "4b39df97bd18f0686d0e"
+    },
+    {
+      "sym": "/s/",
+      "py": "s",
+      "cn": "斯",
+      "ex": "seat",
+      "exIpa": "/siːt/",
+      "exCn": "【西】特",
+      "exHash": "0bb77531fca875311b34"
+    },
+    {
+      "sym": "/z/",
+      "py": "z",
+      "cn": "兹(声带震)",
+      "ex": "zone",
+      "exIpa": "/zoʊn/",
+      "exCn": "【佐】恩",
+      "exHash": "de0296c3344158e833e2"
+    },
+    {
+      "sym": "/m/",
+      "py": "m",
+      "cn": "姆",
+      "ex": "mark",
+      "exIpa": "/mɑːrk/",
+      "exCn": "【马尔】克",
+      "exHash": "e7188327946926863e0a"
+    },
+    {
+      "sym": "/n/",
+      "py": "n",
+      "cn": "呢",
+      "ex": "need",
+      "exIpa": "/niːd/",
+      "exCn": "【尼】德",
+      "exHash": "5944825bf650aa3f8a27"
+    },
+    {
+      "sym": "/l/",
+      "py": "l",
+      "cn": "勒",
+      "ex": "line",
+      "exIpa": "/laɪn/",
+      "exCn": "【莱】恩",
+      "exHash": "c5ef929b60f51902b1a7"
+    },
+    {
+      "sym": "/h/",
+      "py": "h",
+      "cn": "喝(呵气)",
+      "ex": "help",
+      "exIpa": "/help/",
+      "exCn": "【黑】欧普",
+      "exHash": "6d721808f3c6acd489a0"
+    },
+    {
+      "sym": "/w/",
+      "py": "w",
+      "cn": "乌/哇",
+      "ex": "word",
+      "exIpa": "/wɜːrd/",
+      "exCn": "【沃】德",
+      "exHash": "b2f2f4e44d0c5d4dd68c"
+    },
+    {
+      "sym": "/j/",
+      "py": "y（注意不是鸡！）",
+      "cn": "耶/伊",
+      "ex": "year",
+      "exIpa": "/jɪr/",
+      "exCn": "【伊尔】",
+      "exHash": "f0cc69e77bf2125c8159"
+    },
+    {
+      "sym": "/iː/",
+      "py": "ee",
+      "cn": "长“衣”",
+      "ex": "sheet",
+      "exIpa": "/ʃiːt/",
+      "exCn": "【希】特",
+      "exHash": "fa18972925860fdf14be"
+    },
+    {
+      "sym": "/uː/",
+      "py": "oo",
+      "cn": "长“屋”",
+      "ex": "choose",
+      "exIpa": "/tʃuːz/",
+      "exCn": "【楚】兹",
+      "exHash": "0429ffd189f455bb07e0"
+    },
+    {
+      "sym": "/aɪ/",
+      "py": "ai",
+      "cn": "爱",
+      "ex": "price",
+      "exIpa": "/praɪs/",
+      "exCn": "普【莱】斯",
+      "exHash": "62a5734fd43e6e6f402e"
+    },
+    {
+      "sym": "/aʊ/",
+      "py": "ao",
+      "cn": "奥",
+      "ex": "found",
+      "exIpa": "/faʊnd/",
+      "exCn": "【法奥】恩德",
+      "exHash": "d7d9b85a4d195d286f02"
+    },
+    {
+      "sym": "/eɪ/",
+      "py": "ei",
+      "cn": "诶",
+      "ex": "rate",
+      "exIpa": "/reɪt/",
+      "exCn": "【雷】特",
+      "exHash": "c4ac807c5fbfc8e9e785"
+    },
+    {
+      "sym": "/oʊ/",
+      "py": "ou",
+      "cn": "欧",
+      "ex": "focus",
+      "exIpa": "/ˈfoʊkəs/",
+      "exCn": "【佛】-克斯",
+      "exHash": "890372293292a746e0ed"
+    },
+    {
+      "sym": "/ɔɪ/",
+      "py": "oi",
+      "cn": "奥伊",
+      "ex": "choice",
+      "exIpa": "/tʃɔɪs/",
+      "exCn": "【乔伊】斯",
+      "exHash": "fcb9ebde55b9e2bf3590"
+    }
+  ],
+  "alien14": [
+    {
+      "id": "a1",
+      "sym": "/θ/",
+      "kind": "辅音陷阱",
+      "py": "th (咬舌s)",
+      "cn": "轻咬舌尖吹“思”",
+      "mouth": "舌尖轻轻伸到上下门牙之间夹住（别咬疼），只往外吹气、声带不震动。",
+      "diff": "中文拼音没有咬舌音！读成普通 s 会把 think(想) 变成 sink(下沉)、worth(值得) 变成 worse(更糟)。",
+      "spellings": "th（think, three, author, health, breath）",
+      "words": [
+        {
+          "w": "think",
+          "ipa": "/θɪŋk/",
+          "py": "【THiNGk】",
+          "cn": "【思伊】昂克",
+          "h": "03b3a7f0d4f19e47a92b"
+        },
+        {
+          "w": "author",
+          "ipa": "/ˈɔːθər/",
+          "py": "【AW】·ther",
+          "cn": "【奥】-瑟",
+          "h": "28908ca23e80fdb60641"
+        },
+        {
+          "w": "worth",
+          "ipa": "/wɜːrθ/",
+          "py": "【WERth】",
+          "cn": "【沃】思",
+          "h": "c90cd787cca7ff3b96ae"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "sym": "/ð/",
+      "kind": "辅音陷阱",
+      "py": "dh (咬舌z)",
+      "cn": "轻咬舌尖震“兹”",
+      "mouth": "嘴型和 /θ/ 完全一样（轻夹舌尖），唯一区别是喉咙声带要震动发声！",
+      "diff": "别读成 d 或 z！四级听力里 the/this/that/they/weather 每秒出现，不震动就混成普通 d。",
+      "spellings": "th（the, this, that, those, weather, rather）",
+      "words": [
+        {
+          "w": "those",
+          "ipa": "/ðoʊz/",
+          "py": "【DHOUz】",
+          "cn": "【佐】兹",
+          "h": "cb3a7d87f7b80d8e3c3e"
+        },
+        {
+          "w": "weather",
+          "ipa": "/ˈweðər/",
+          "py": "【WE】·dher",
+          "cn": "【韦】-泽",
+          "h": "f1bc4edfdb81f2caa6fe"
+        },
+        {
+          "w": "rather",
+          "ipa": "/ˈræðər/",
+          "py": "【RAE】·dher",
+          "cn": "【莱】-泽",
+          "h": "db60fc416d9467d30dc4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "sym": "/æ/",
+      "kind": "元音陷阱",
+      "py": "ae (梅花大口音)",
+      "cn": "张大嘴发“哎-阿”",
+      "mouth": "上下牙张大到能竖塞进两根手指，嘴角向两边咧开，舌尖顶住下门牙。",
+      "diff": "中文“爱”嘴太扁太小！它和 /e/（只张一指宽）差出一整根手指宽度，决定 bad/bed、salary/celery。",
+      "spellings": "a（bad, passage, salary, campus, tackle）",
+      "words": [
+        {
+          "w": "passage",
+          "ipa": "/ˈpæsɪdʒ/",
+          "py": "【PAE】·sij",
+          "cn": "【派】-西吉",
+          "h": "c8baf2d4e083a934a250"
+        },
+        {
+          "w": "salary",
+          "ipa": "/ˈsæləri/",
+          "py": "【SAE】·lə·ri",
+          "cn": "【赛】-勒-瑞",
+          "h": "8b5fea425842e22a7424"
+        },
+        {
+          "w": "tackle",
+          "ipa": "/ˈtækl/",
+          "py": "【TAE】·kəl",
+          "cn": "【泰】-克欧",
+          "h": "5d3d73e997d6f6efd059"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "sym": "/ɪ/",
+      "kind": "元音陷阱",
+      "py": "i (短促松弛i)",
+      "cn": "短促“伊(偏诶)”",
+      "mouth": "千万别咧嘴笑！嘴唇完全放松，像懒洋洋地短促哼一声介于“衣”和“诶”之间的音。",
+      "diff": "汉语拼音 i 永远紧绷拉长（像 /iː/）。不松开嘴唇，sheep/ship、leave/live 永远听成同一个词！",
+      "spellings": "i（ship, live, bit, list, initial）",
+      "words": [
+        {
+          "w": "ship",
+          "ipa": "/ʃɪp/",
+          "py": "【SHip】",
+          "cn": "【希】普(短)",
+          "h": "3be8a13d38744df492ea"
+        },
+        {
+          "w": "live",
+          "ipa": "/lɪv/",
+          "py": "【Liv】",
+          "cn": "【利】弗(短)",
+          "h": "290f6274221150fc1853"
+        },
+        {
+          "w": "initial",
+          "ipa": "/ɪˈnɪʃl/",
+          "py": "i·【NI】·shəl",
+          "cn": "伊-【尼】-什欧",
+          "h": "cf13217b6a156f5ba3da"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "sym": "/ə/",
+      "kind": "听力核心魂",
+      "py": "ə (极轻弱“呃”)",
+      "cn": "偷懒轻叹“呃”",
+      "mouth": "全英语最偷懒的音：舌头嘴巴什么都不动，喉咙轻轻吐 0.05 秒极轻的“呃”。",
+      "diff": "英语是「重音节拉长、非重音节全塌成 ə」的节奏！四级听力里 40% 的音节和虚词全塌成了这个音！",
+      "spellings": "所有非重读的 a/e/i/o/u（about, support, campus, to, of, for）",
+      "words": [
+        {
+          "w": "about",
+          "ipa": "/əˈbaʊt/",
+          "py": "ə·【BAOT】",
+          "cn": "呃-【包】特",
+          "h": "7ed586661133912043ac"
+        },
+        {
+          "w": "support",
+          "ipa": "/səˈpɔːrt/",
+          "py": "sə·【PORT】",
+          "cn": "斯-【波尔】特",
+          "h": "c09c5c75f56c315ff70f"
+        },
+        {
+          "w": "official",
+          "ipa": "/əˈfɪʃl/",
+          "py": "ə·【FI】·shəl",
+          "cn": "呃-【菲】-什欧",
+          "h": "c59447a093dd488ab34d"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "sym": "/ʌ/",
+      "kind": "元音陷阱",
+      "py": "a (短促收腹a)",
+      "cn": "短促“阿(嘴小)”",
+      "mouth": "比中文“啊”嘴型小一半，像肚子被人轻戳一下短促发“呃/啊”。",
+      "diff": "总是重读的短音（区别于非重读的 /ə/），注意和 /æ/ 区分：cut vs cat、budget vs badge。",
+      "spellings": "u, o, ou（cut, study, budget, surge, double）",
+      "words": [
+        {
+          "w": "study",
+          "ipa": "/ˈstʌdi/",
+          "py": "【STA】·di",
+          "cn": "【斯塔】-迪",
+          "h": "44aa06601737e9561aa3"
+        },
+        {
+          "w": "budget",
+          "ipa": "/ˈbʌdʒɪt/",
+          "py": "【BA】·jit",
+          "cn": "【巴】-吉特",
+          "h": "912ef01ad1482e6170fb"
+        },
+        {
+          "w": "disrupt",
+          "ipa": "/dɪsˈrʌpt/",
+          "py": "dis·【RAPT】",
+          "cn": "迪斯-【拉】普特",
+          "h": "3d111a979f6c3fd6a229"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "sym": "/ɜːr/",
+      "kind": "美音特色",
+      "py": "er (美式长卷舌)",
+      "cn": "卷舌长“尔”",
+      "mouth": "舌尖向后上方卷起（别碰上颚），嘴唇微微拢圆，稳稳拉长发“尔”。",
+      "diff": "四级听力主力是美音，看到 er/ir/ur/wor 就卷舌！常考 work / walk 辨音。",
+      "spellings": "er, ir, ur, wor, ear（work, research, surge, urge, learn）",
+      "words": [
+        {
+          "w": "research",
+          "ipa": "/rɪˈsɜːrtʃ/",
+          "py": "ri·【SERch】",
+          "cn": "瑞-【瑟】奇",
+          "h": "ae465615b800ce42b1fb"
+        },
+        {
+          "w": "surge",
+          "ipa": "/sɜːrdʒ/",
+          "py": "【SERj】",
+          "cn": "【瑟】吉",
+          "h": "76f28419c6658084c72d"
+        },
+        {
+          "w": "urge",
+          "ipa": "/ɜːrdʒ/",
+          "py": "【ERj】",
+          "cn": "【尔】吉",
+          "h": "ee17d411550fd5058d45"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "sym": "/v/",
+      "kind": "辅音陷阱",
+      "py": "v (咬唇震动)",
+      "cn": "上门牙咬下唇“弗”",
+      "mouth": "上门牙轻搭在下嘴唇内侧，吹气同时让声带震动发痒。",
+      "diff": "北方同学极易把 v 读成 w（very→wery），但 v 必须咬唇！决定 vine/wine、vest/west、reveal。",
+      "spellings": "v, f(of)（very, reveal, severe, revenue, invest）",
+      "words": [
+        {
+          "w": "reveal",
+          "ipa": "/rɪˈviːl/",
+          "py": "ri·【VEEL】",
+          "cn": "瑞-【维】欧",
+          "h": "368095d352011c36ae8f"
+        },
+        {
+          "w": "severe",
+          "ipa": "/sɪˈvɪr/",
+          "py": "si·【VIR】",
+          "cn": "西-【维尔】",
+          "h": "0c852e44ab17b47f93b7"
+        },
+        {
+          "w": "revenue",
+          "ipa": "/ˈrevənuː/",
+          "py": "【RE】·və·noo",
+          "cn": "【雷】-沃-努",
+          "h": "66113c316f70c2878da3"
+        }
+      ]
+    },
+    {
+      "id": "a9",
+      "sym": "/r/",
+      "kind": "辅音陷阱",
+      "py": "r (悬空圆唇卷舌)",
+      "cn": "嘟嘴卷舌“瑞”",
+      "mouth": "先微微嘟嘴像说“乌”，舌头向后卷起悬在半空——绝不碰任何牙齿或上颚！",
+      "diff": "不是汉语拼音的“日”！也别和 /l/（舌尖顶上牙龈）混掉：right vs light、read vs lead。",
+      "spellings": "r, wr（read, report, rescue, recent, write）",
+      "words": [
+        {
+          "w": "report",
+          "ipa": "/rɪˈpɔːrt/",
+          "py": "ri·【PORT】",
+          "cn": "瑞-【波尔】特",
+          "h": "605d46e71045b5ef2fa7"
+        },
+        {
+          "w": "rescue",
+          "ipa": "/ˈreskjuː/",
+          "py": "【RES】·kyoo",
+          "cn": "【雷】斯-克优",
+          "h": "c99032442246809c28bb"
+        },
+        {
+          "w": "recent",
+          "ipa": "/ˈriːsnt/",
+          "py": "【REE】·sənt",
+          "cn": "【瑞】-森特",
+          "h": "9056691acb52dbdd8e6c"
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "sym": "/ʃ/",
+      "kind": "辅音符号",
+      "py": "sh (翘舌嘘声)",
+      "cn": "嘘——“希/什”",
+      "mouth": "嘴唇向前撅圆，发叫人安静时的“嘘——”，但舌尖不要卷得太死。",
+      "diff": "看见长得像拉长 S 的 /ʃ/ 别慌，它就是拼音 sh！-tion / -sion 词尾 95% 读 /ʃən/（申）。",
+      "spellings": "sh, ti(tion), ci, ss（sheet, section, official, pressure）",
+      "words": [
+        {
+          "w": "section",
+          "ipa": "/ˈsekʃn/",
+          "py": "【SEK】·shən",
+          "cn": "【塞】克-申",
+          "h": "68a1a55b3f22f1ebb4d2"
+        },
+        {
+          "w": "official",
+          "ipa": "/əˈfɪʃl/",
+          "py": "ə·【FI】·shəl",
+          "cn": "呃-【菲】-什欧",
+          "h": "c59447a093dd488ab34d"
+        },
+        {
+          "w": "sheet",
+          "ipa": "/ʃiːt/",
+          "py": "【SHEEt】",
+          "cn": "【希】特",
+          "h": "fa18972925860fdf14be"
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "sym": "/tʃ/",
+      "kind": "辅音符号",
+      "py": "ch (清翘舌爆破)",
+      "cn": "清脆“奇/切”",
+      "mouth": "就是 /t/ + /ʃ/ 合体：嘴唇微撅，干脆利落吐气发“奇/吃”。",
+      "diff": "看见 /tʃ/ 直接当拼音 ch 读，只是嘴唇比中文“吃”更圆一点！",
+      "spellings": "ch, tch, tu（check, choice, launch, lecture, actually）",
+      "words": [
+        {
+          "w": "check",
+          "ipa": "/tʃek/",
+          "py": "【CHEK】",
+          "cn": "【切】克",
+          "h": "bec85901be4fa6de08a7"
+        },
+        {
+          "w": "launch",
+          "ipa": "/lɔːntʃ/",
+          "py": "【LAWNch】",
+          "cn": "【洛】恩奇",
+          "h": "4bbeee33dd88976cd3cd"
+        },
+        {
+          "w": "choice",
+          "ipa": "/tʃɔɪs/",
+          "py": "【CHOIs】",
+          "cn": "【乔伊】斯",
+          "h": "fcb9ebde55b9e2bf3590"
+        }
+      ]
+    },
+    {
+      "id": "a12",
+      "sym": "/dʒ/",
+      "kind": "辅音符号",
+      "py": "j (浊翘舌震动)",
+      "cn": "声带震动“吉/杰”",
+      "mouth": "嘴型和 /tʃ/ 完全一样，把吐气换成声带震动（像把“知”和“吉”揉在一起）。",
+      "diff": "看见像 d+3 的 /dʒ/ 别怕！它就是英语字母 J 的声母：passage, budget, major, surge。",
+      "spellings": "j, g(e/i/y), dge（passage, budget, major, urge, campaign除外）",
+      "words": [
+        {
+          "w": "major",
+          "ipa": "/ˈmeɪdʒər/",
+          "py": "【MEI】·jer",
+          "cn": "【梅】-哲",
+          "h": "0038c36c0a884cd034b2"
+        },
+        {
+          "w": "budget",
+          "ipa": "/ˈbʌdʒɪt/",
+          "py": "【BA】·jit",
+          "cn": "【巴】-吉特",
+          "h": "912ef01ad1482e6170fb"
+        },
+        {
+          "w": "passage",
+          "ipa": "/ˈpæsɪdʒ/",
+          "py": "【PAE】·sij",
+          "cn": "【派】-西吉",
+          "h": "c8baf2d4e083a934a250"
+        }
+      ]
+    },
+    {
+      "id": "a13",
+      "sym": "/ŋ/",
+      "kind": "鼻音符号",
+      "py": "ng (后鼻音)",
+      "cn": "舌根抵软腭“昂”",
+      "mouth": "发完拼音“昂/英”停在末尾那个鼻腔共鸣，注意不要顺嘴再加一个 g 爆破出来。",
+      "diff": "看见带小尾巴的 /ŋ/ 就是拼音后鼻音 ng！决定 thin/thing、sin/sing。",
+      "spellings": "ng, n(k/g前)（listening, bank, single, long）",
+      "words": [
+        {
+          "w": "single",
+          "ipa": "/ˈsɪŋɡl/",
+          "py": "【SING】·gəl",
+          "cn": "【星】-格欧",
+          "h": "0864a259d643cf4c284c"
+        },
+        {
+          "w": "listening",
+          "ipa": "/ˈlɪsənɪŋ/",
+          "py": "【LI】·sə·ning",
+          "cn": "【利】-斯-宁",
+          "h": "6234bbea54014f48f04c"
+        },
+        {
+          "w": "bank",
+          "ipa": "/bæŋk/",
+          "py": "【BAENGk】",
+          "cn": "【拜】昂克",
+          "h": "3b1a329676e0875210cf"
+        }
+      ]
+    },
+    {
+      "id": "a14",
+      "sym": "/ɔː/ vs /ɑː/",
+      "kind": "美音元音",
+      "py": "aw vs aa",
+      "cn": "圆唇“奥” vs 张口“阿”",
+      "mouth": "/ɔː/ 嘴唇明显向前拢圆发长“奥”；/ɑː/ 嘴巴自然张大发长“阿”。",
+      "diff": "美音里很多词会偏 /ɑː/（如 hot/not/stock），但遇到 or/au/aw/al（launch/authority/afford）必须拢圆嘴！",
+      "spellings": "au, aw, al, or vs o, ar（launch, afford, stock, mark）",
+      "words": [
+        {
+          "w": "afford",
+          "ipa": "/əˈfɔːrd/",
+          "py": "ə·【FORD】",
+          "cn": "呃-【佛尔】德",
+          "h": "aa2aa113d7d65ec71b4a"
+        },
+        {
+          "w": "authority",
+          "ipa": "/əˈθɔːrəti/",
+          "py": "ə·【THOR】·ə·ti",
+          "cn": "呃-【索尔】-呃-提",
+          "h": "73f040e0437338bd1675"
+        },
+        {
+          "w": "stock",
+          "ipa": "/stɑːk/",
+          "py": "【STAAk】",
+          "cn": "斯【塔】克",
+          "h": "a9feeae1b4c720f43fde"
+        }
+      ]
+    }
+  ],
+  "connectedLaws": [
+    {
+      "id": "law1",
+      "badge": "法则 1 · 占听力变音 35%",
+      "title": "辅 + 元跨词牵手（Linking 连读）",
+      "rule": "前一个词以辅音结尾、后一个词以元音开头，老外绝不会停顿，而是把前词尾辅音直接「借给」后词当声母！",
+      "demoWritten": "check | it | out",
+      "demoSpoken": "che ‿ ki ‿ 【DAOT】",
+      "demoCn": "切 - 基 - 【道特】 ↘",
+      "audio": "You should definitely check it out this weekend.",
+      "why": "你脑子里在等 check、it、out 三个孤立音标，但耳朵实际听到的是一个三音节新词 che-ki-dout！",
+      "audioHash": "bf7ec13265546bd01e67"
+    },
+    {
+      "id": "law2",
+      "badge": "法则 2 · 美音最坑变音",
+      "title": "夹心 t / d 闪音浊化（Flap T → 轻快 d）",
+      "rule": "美式英语里，只要 t 夹在两个元音中间（不管在词内还是跨词），就会变成极其轻快的弹舌 d！",
+      "demoWritten": "not | at | all",
+      "demoSpoken": "no ‿ da ‿ 【DALL】",
+      "demoCn": "纳 - 德 - 【多】 ↘",
+      "audio": "Not at all, I'd be glad to help you.",
+      "why": "听不到任何 t 的吐气声！所以很多人听到 na-da-dall 完全反应不过来是 not at all。",
+      "audioHash": "089383dbbe6b1af564d0"
+    },
+    {
+      "id": "law3",
+      "badge": "法则 3 · 尾音消失之谜",
+      "title": "爆破音憋气吞音（Unreleased Stops）",
+      "rule": "p / b / t / d / k / g 后面立刻撞上另一个辅音时，嘴只做动作憋一下气，根本不把尾音吐出来！",
+      "demoWritten": "out | of | stock",
+      "demoSpoken": "au-də ‿ 【STAAK】 (t变d，f直接吞掉)",
+      "demoCn": "奥-德 【斯塔克】 ↘",
+      "audio": "Sorry, that model is currently out of stock.",
+      "why": "别指望在句子里听见每一个词尾的 t/d/f！只要听到前面的主干重读词 stock，大脑自动补全语法壳。",
+      "audioHash": "bc0515ec4fd570f68cd1"
+    },
+    {
+      "id": "law4",
+      "badge": "法则 4 · 句子听糊的罪魁祸首",
+      "title": "虚词全体塌缩成“呃 ə”（Weak Forms 弱读）",
+      "rule": "英语只把音量留给实词（名/动/形/副）；to, of, for, at, and, can, have, you 这些虚词 90% 全部压扁成 0.05 秒的“ə”！",
+      "demoWritten": "a | lot | of | work",
+      "demoSpoken": "ə ‿ 【LAA】-də ‿ 【WERK】",
+      "demoCn": "呃-【拉】-德-【沃克】 ↘",
+      "audio": "We still have a lot of work to wrap up before Friday.",
+      "why": "听听力绝不要逐词抓！耳朵只锁高音重读的实词（lot / work / Friday），中间黏糊的 ə 顺带过就行。",
+      "audioHash": "feb56d91f143548533c0"
+    },
+    {
+      "id": "law5",
+      "badge": "法则 5 · 长对话秒杀合体",
+      "title": "撞音同化合体（t+y→ch / d+y→j / want to→wanna）",
+      "rule": "前词尾是 t/d，后词是 you 时，直接融合成 ch / j；going to / want to / used to 几乎永远缩读成一整个词！",
+      "demoWritten": "what | did | you | do",
+      "demoSpoken": "【WA】-jə ‿ 【DOO】?",
+      "demoCn": "【哇】-哲 【杜】？ ↘",
+      "audio": "What did you do when the system crashed?",
+      "why": "长对话里 What did you / Why don't you / should have told you 都是 100% 合体读，认识合体壳就能瞬间抓到考题信号！",
+      "audioHash": "1123092c3be5691af6fe"
+    }
+  ],
+  "weakWords12": [
+    {
+      "w": "to",
+      "dict": "/tuː/ 图",
+      "real": "/tə/ 轻“特/德”",
+      "ex": "going to → gonna / want to → wanna",
+      "audio": "We need to talk to her.",
+      "audioHash": "5007553a0d6f270888fb"
+    },
+    {
+      "w": "of",
+      "dict": "/ɒv/ 奥夫",
+      "real": "/ə/ 几乎只剩“呃”",
+      "ex": "a lot of → ə laa-də / kind of → kain-də",
+      "audio": "It's kind of pricey for a lot of students.",
+      "audioHash": "e5f4bad12446823dc369"
+    },
+    {
+      "w": "for",
+      "dict": "/fɔːr/ 佛尔",
+      "real": "/fər/ 轻“弗”",
+      "ex": "apply for → ə-plai fər",
+      "audio": "Are you going to apply for the internship?",
+      "audioHash": "571ccab40cb66570d4a1"
+    },
+    {
+      "w": "and",
+      "dict": "/ænd/ 爱恩德",
+      "real": "/ən/ 轻“恩”",
+      "ex": "bread and butter → bred ən bader",
+      "audio": "Both the passage and the questions will be spoken once.",
+      "audioHash": "c01f862395616527a4b6"
+    },
+    {
+      "w": "at",
+      "dict": "/æt/ 爱特",
+      "real": "/ət/ 轻“呃特/德”",
+      "ex": "not at all → no-də-dall",
+      "audio": "Look at it right now.",
+      "audioHash": "edfa1f9c8af5a70b7e49"
+    },
+    {
+      "w": "can",
+      "dict": "/kæn/ 凯恩",
+      "real": "/kən/ 轻“肯”(否定can't才重读!)",
+      "ex": "I can help → ai kən help",
+      "audio": "Moderate stress can boost focus.",
+      "audioHash": "817e92a6741eef9c201d"
+    },
+    {
+      "w": "have",
+      "dict": "/hæv/ 海弗",
+      "real": "/əv/ 轻“呃弗”(h吞掉)",
+      "ex": "should have → shud-əv",
+      "audio": "I should have told you earlier.",
+      "audioHash": "f5619158690dcb05d546"
+    },
+    {
+      "w": "you",
+      "dict": "/juː/ 优",
+      "real": "/jə/ 轻“耶” / 撞d变“哲”",
+      "ex": "did you → di-jə / told you → toul-jə",
+      "audio": "Why don't you ask the professor?",
+      "audioHash": "15bb31f8500e2ab82e48"
+    },
+    {
+      "w": "him / her",
+      "dict": "/hɪm/ /hɜːr/",
+      "real": "/ɪm/ /ər/ (h经常吞掉!)",
+      "ex": "tell him → te-lim / ask her → as-ker",
+      "audio": "Tell him to call her back later.",
+      "audioHash": "aed5fac7f1aa2f4e76e2"
+    },
+    {
+      "w": "or",
+      "dict": "/ɔːr/ 奥尔",
+      "real": "/ər/ 轻“尔”",
+      "ex": "two or three → too ər three",
+      "audio": "It takes two or three minutes.",
+      "audioHash": "0b40142f6fa2dd6a9ffd"
+    },
+    {
+      "w": "from",
+      "dict": "/frɒm/ 弗洛姆",
+      "real": "/frəm/ 轻“弗伦”",
+      "ex": "far from → far frəm",
+      "audio": "The shortage is far from being solved.",
+      "audioHash": "055ccfc337621b58ba9b"
+    },
+    {
+      "w": "that(连词)",
+      "dict": "/ðæt/ 扎特",
+      "real": "/ðət/ 轻“泽特”",
+      "ex": "reveals that → ri-veelz dhət",
+      "audio": "A new study reveals that trees cut heat.",
+      "audioHash": "98ad0b1de814e1e4a116"
+    }
+  ],
+  "linking30Anatomy": {
+    "d1": {
+      "written": "not | at | all",
+      "spoken": "no‿da‿【DALL】",
+      "cnCue": "纳-德-【多】",
+      "tail": "↘",
+      "ruleTag": "辅+元连读 + 夹心t浊化",
+      "whyDiff": "两个 t 都夹在元音间变成轻快 d，三词焊成一个词！"
+    },
+    "d2": {
+      "written": "kind | of / sort | of",
+      "spoken": "【KAIN】-də / 【SOR】-də",
+      "cnCue": "【凯】恩-德 / 【索尔】-德",
+      "tail": "↘",
+      "ruleTag": "虚词 of 弱读吞 f",
+      "whyDiff": "of 的 f 彻底消失只剩“呃”，直接粘在前词尾巴上。"
+    },
+    "d3": {
+      "written": "used | to | be",
+      "spoken": "【YOOS】-tə ‿ 【BEE】",
+      "cnCue": "【优】斯-特-【比】",
+      "tail": "↘",
+      "ruleTag": "爆破同化 + to 弱读",
+      "whyDiff": "used 的 d 撞上 to 的 t 合并成一个清音 st，to 塌成 tə。"
+    },
+    "d4": {
+      "written": "should | have | told | you",
+      "spoken": "【SHU】-dəv ‿ 【TOUL】-jə",
+      "cnCue": "【舒】-德弗 【托欧】-哲",
+      "tail": "↘",
+      "ruleTag": "h吞音 + d+y同化成j",
+      "whyDiff": "have 吞掉 h 变 əv，told 的 d 撞上 you 变“哲”！"
+    },
+    "d5": {
+      "written": "what | did | you | do",
+      "spoken": "【WA】-jə ‿ 【DOO】?",
+      "cnCue": "【哇】-哲 【杜】？",
+      "tail": "↘",
+      "ruleTag": "t+d合并 + d+y同化成j",
+      "whyDiff": "what did you 三词合体成 2 音节 wa-jə，绝不会拆开念！"
+    },
+    "d6": {
+      "written": "out | of | stock",
+      "spoken": "【AO】-də ‿ 【STAAK】",
+      "cnCue": "【奥】-德 【斯塔克】",
+      "tail": "↘",
+      "ruleTag": "夹心t浊化 + of吞f",
+      "whyDiff": "out of 读成类似“奥德”，真正的重音全砸在 stock 上。"
+    },
+    "d7": {
+      "written": "a | lot | of | work",
+      "spoken": "ə‿【LAA】-də ‿ 【WERK】",
+      "cnCue": "呃-【拉】-德 【沃克】",
+      "tail": "↘",
+      "ruleTag": "虚词弱读 + t浊化吞f",
+      "whyDiff": "a lot of 整串压缩成 ə-laa-də，只听 lot 和 work 就懂。"
+    },
+    "d8": {
+      "written": "going | to / want | to",
+      "spoken": "【GA】-nə / 【WAA】-nə",
+      "cnCue": "【嘎】-呢 / 【哇】-呢",
+      "tail": "↘",
+      "ruleTag": "高频缩读合体",
+      "whyDiff": "考场 95% 缩读成 gonna / wanna，别傻等 going 和 to！"
+    },
+    "d9": {
+      "written": "check | it | out",
+      "spoken": "【CHE】-ki-【DAOT】",
+      "cnCue": "【切】-基-【道特】",
+      "tail": "↘",
+      "ruleTag": "连续辅+元连读 + 夹心t浊化",
+      "whyDiff": "k 抢走 it，it 的 t 浊化成 d 再抢走 out，三词变一词！"
+    },
+    "d10": {
+      "written": "as | a | matter | of | fact",
+      "spoken": "æz‿ə‿【MAE】-də-rəv‿【FAEKT】",
+      "cnCue": "埃兹-呃-【迈】-德-勒弗-【法克特】",
+      "tail": "↘",
+      "ruleTag": "全串连读 + t浊化",
+      "whyDiff": "中间 a matter of 飞快滑过，听到最后响亮的 fact 立刻警觉反转！"
+    },
+    "d11": {
+      "written": "However, | it | turned | out | that",
+      "spoken": "hao-【E】-ver, it‿【TERN】-daot‿dhət",
+      "cnCue": "豪-【埃】-沃，伊特-【特恩】-道特-泽特",
+      "tail": "↘",
+      "ruleTag": "d+o连读 + that弱读",
+      "whyDiff": "turned out 连成 tern-daot，that 轻到只剩 0.05 秒。"
+    },
+    "d12": {
+      "written": "Actually, | I'd | rather",
+      "spoken": "【AEK】-chə-li, aid‿【RAE】-dher",
+      "cnCue": "【埃】克-彻-利，艾德-【莱】-泽",
+      "tail": "↘",
+      "ruleTag": "词内弱化 + 咬舌ð",
+      "whyDiff": "actually 中间音节常缩成 3 音节 aek-chə-li，后接真打算。"
+    },
+    "d13": {
+      "written": "On | the | contrary",
+      "spoken": "aan‿dhə‿【KAAN】-tre-ri",
+      "cnCue": "安-泽-【康】-特瑞-瑞",
+      "tail": "↘",
+      "ruleTag": "虚词连滑 + 首音节重读",
+      "whyDiff": "on the 极快带过，重音全砸在 CON- 上。"
+    },
+    "d14": {
+      "written": "Despite | the | initial | setback",
+      "spoken": "di-【SPAIT】‿dhi‿i-【NI】-shəl‿【SET】-baek",
+      "cnCue": "迪-【斯派特】 迪-伊-【尼】-什欧 【塞特】-拜克",
+      "tail": "↘",
+      "ruleTag": "the遇元音变dhi + 爆破吞t",
+      "whyDiff": "setback 中间的 t 憋气不吐，逗号后面的主句才是出题点。"
+    },
+    "d15": {
+      "written": "While | many | people | assume",
+      "spoken": "wail‿【ME】-ni‿【PEE】-pəl‿ə-【SOOM】",
+      "cnCue": "怀欧-【梅】-尼-【皮】-坡 呃-【苏姆】",
+      "tail": "↗",
+      "ruleTag": "l+ə连读 + 句中上扬预告转折",
+      "whyDiff": "people assume 连成 pee-pə-lə-soom，语调微扬说明后面必反转！"
+    },
+    "d16": {
+      "written": "Instead | of | cutting | costs",
+      "spoken": "in-【STE】-dəv‿【KA】-ding‿【KAASTS】",
+      "cnCue": "因-【斯戴】-德弗 【卡】-丁 【科斯茨】",
+      "tail": "↗",
+      "ruleTag": "d+of连读 + tt浊化变d",
+      "whyDiff": "instead of 连成 in-ste-dəv，cutting 的 tt 浊化成轻快 d！"
+    },
+    "d17": {
+      "written": "Far | from | being | solved",
+      "spoken": "【FAAR】‿frəm‿【BEE】-ing‿【SAALVD】",
+      "cnCue": "【法尔】-弗伦 【比】-英 【索欧弗德】",
+      "tail": "↘",
+      "ruleTag": "from 弱读成 frəm",
+      "whyDiff": "from 压得很轻，抓住 far 和 solved 就知道是「远未解决」。"
+    },
+    "d18": {
+      "written": "Why | don't | you / Why | not",
+      "spoken": "wai‿【DOUN】-chə / wai‿【NAAT】?",
+      "cnCue": "怀-【多恩】-彻 / 怀-【纳特】？",
+      "tail": "↗",
+      "ruleTag": "t+y同化成ch",
+      "whyDiff": "don't you 100% 读成 doun-chə，听到它立刻盯紧后面给的建议！"
+    },
+    "d19": {
+      "written": "You | might | as | well",
+      "spoken": "yə‿【MAI】-dəz‿【WEL】",
+      "cnCue": "耶-【迈】-德兹-【韦欧】",
+      "tail": "↘",
+      "ruleTag": "you弱读 + t夹心浊化 + 连读",
+      "whyDiff": "might as 连成 mai-dəz，整串像“耶-迈德兹-韦欧”。"
+    },
+    "d20": {
+      "written": "It | is | attributed | to",
+      "spoken": "i-diz‿ə-【TRI】-byə-did‿tə",
+      "cnCue": "伊-迪兹 呃-【吹】-比优-迪德-特",
+      "tail": "↘",
+      "ruleTag": "it is浊连 + to弱读",
+      "whyDiff": "it is 听起来像一个词 i-diz，attributed 后两个 t 都弱化。"
+    },
+    "d21": {
+      "written": "led | to | a | sharp | decline",
+      "spoken": "【LED】‿tə‿ə‿【SHAARP】‿di-【KLAIN】",
+      "cnCue": "【莱德】-特-呃 【沙尔普】 迪-【克莱恩】",
+      "tail": "↘",
+      "ruleTag": "d+t同化 + 虚词压缩",
+      "whyDiff": "led to a 迅速带过，耳朵锁住 sharp(急剧) + decline(下降)。"
+    },
+    "d22": {
+      "written": "The | key | takeaway | is | that",
+      "spoken": "dhə‿【KEE】‿【TEI】-kə-wei‿iz‿dhət",
+      "cnCue": "泽 【基】 【泰】-克-韦 伊兹-泽特",
+      "tail": "↘",
+      "ruleTag": "词内连读 + that弱读",
+      "whyDiff": "takeaway 连成一个流利词，后面紧跟整篇 14.2 分主旨句！"
+    },
+    "d23": {
+      "written": "can't | afford | to | miss | it",
+      "spoken": "【KAEN】-də-【FORD】‿tə‿【MI】-sit",
+      "cnCue": "【凯恩】-德-【佛尔德】 特 【米】-西特",
+      "tail": "↘",
+      "ruleTag": "t+a连读浊化 + miss it连读",
+      "whyDiff": "miss it 读成 mi-sit，can't 必须重读才能和 can 区分！"
+    },
+    "d24": {
+      "written": "A | new | study | reveals | that",
+      "spoken": "ə‿【NOO】‿【STA】-di‿ri-【VEELZ】‿dhət",
+      "cnCue": "呃-【努】 【斯塔】-迪 瑞-【维欧兹】-泽特",
+      "tail": "↘",
+      "ruleTag": "新闻首句节奏 + that弱读",
+      "whyDiff": "a 和 that 极轻，四个节拍全落在 new / study / reveals 上。"
+    },
+    "d25": {
+      "written": "Officials | announced | on | Monday",
+      "spoken": "ə-【FI】-shəlz‿ə-【NAONS】-taan‿【MAN】-dei",
+      "cnCue": "呃-【菲】-什欧兹 呃-【闹恩】-斯坦 【曼】-戴",
+      "tail": "↘",
+      "ruleTag": "z+ə连读 + t+on连读",
+      "whyDiff": "announced on 尾音 /t/ 直接抢走 on 读成 taan！"
+    },
+    "d26": {
+      "written": "authorities | urged | residents",
+      "spoken": "ə-【THOR】-ə-deez‿【ERJD】‿【RE】-zə-dənts",
+      "cnCue": "呃-【索尔】-呃-迪兹 【尔吉德】 【雷】-泽-登茨",
+      "tail": "↘",
+      "ruleTag": "美音夹心t变d + 浊辅连滑",
+      "whyDiff": "authorities 里的 t 在美音变成轻快 d，别按拼写硬等 t！"
+    },
+    "d27": {
+      "written": "Severe | weather | disrupted | flights",
+      "spoken": "sə-【VIR】‿【WE】-dher‿dis-【RAP】-tid‿【FLAITS】",
+      "cnCue": "斯-【维尔】 【韦】-泽 迪斯-【拉】-普提德 【弗莱茨】",
+      "tail": "↘",
+      "ruleTag": "实词四拍推进",
+      "whyDiff": "四级新闻灾难题标准四拍：严峻/天气/中断/航班，每拍抓重音！"
+    },
+    "d28": {
+      "written": "launch | a | campaign | to | tackle",
+      "spoken": "【LAWN】-chə‿kaem-【PEIN】‿tə‿【TAE】-kəl",
+      "cnCue": "【洛】恩-彻 凯姆-【佩恩】 特 【泰】-克欧",
+      "tail": "↘",
+      "ruleTag": "ch+a连读 + to弱读",
+      "whyDiff": "launch a 连读成 lawn-chə，像一个新词！"
+    },
+    "d29": {
+      "written": "Revenue | surged | by | 20 | percent",
+      "spoken": "【RE】-və-noo‿【SERJD】‿bai‿【TWEN】-di‿per-【SENT】",
+      "cnCue": "【雷】-沃-努 【瑟吉德】 拜 【特温】-迪 珀-【森特】",
+      "tail": "↘",
+      "ruleTag": "美音 twenty 吞 t 变 twen-di",
+      "whyDiff": "美音里 twenty 常读成 twenny/twendi，几乎听不到第二个 t！"
+    },
+    "d30": {
+      "written": "Volunteers | rescued | the | stranded",
+      "spoken": "vaa-lən-【TIRZ】‿【RES】-kyood‿dhə‿【STRAEN】-did",
+      "cnCue": "瓦-伦-【提尔兹】 【雷】斯-克优德 泽 【斯特莱】恩-迪德",
+      "tail": "↘",
+      "ruleTag": "d+dh吞爆破",
+      "whyDiff": "rescued 尾音 d 撞上 the 时憋气不吐，重音抓 rescued 和 stranded。"
+    }
+  },
+  "examConnected": [
+    {
+      "id": "ec1",
+      "tag": "真题高频 · 听前热身",
+      "en": "Both the passage and the questions will be spoken only once.",
+      "zh": "短文和问题都只播放一遍。",
+      "chunks": "Both the 【PAS-sage】 | ən the 【KWES-chənz】 | will be 【SPOU-kən】 | 【OUN-li WANS】 ↘",
+      "cnCue": "博思 泽 【派】-西吉，恩 泽 【奎】-斯晨兹，维欧 比 【斯坡】-肯 【欧恩】-利 【万斯】 ↘",
+      "notes": "and 弱读成 ən；questions 读成 KWES-chənz（不是“快斯申”）。",
+      "audioHash": "a4a0d9841d50ef874e24"
+    },
+    {
+      "id": "ec2",
+      "tag": "真题高频 · 转折反杀",
+      "en": "However, it turned out that the older method worked better.",
+      "zh": "然而结果却证明，旧方法效果更好。",
+      "chunks": "How-【E-ver】, | it‿【TERN-daot】‿dhət | dhi‿【OUL-der ME-thəd】 | 【WERKT BE-der】 ↘",
+      "cnCue": "豪-【埃】-沃，伊特-【特恩】-道特 泽特，迪 【欧】-德 【梅】-瑟德 【沃克特】 【贝】-德 ↘",
+      "notes": "turned out 连读；better 里的 tt 在美音浊化成轻快 d（BE-der）。",
+      "audioHash": "83473cb3cde26dc43606"
+    },
+    {
+      "id": "ec3",
+      "tag": "真题高频 · 虚拟遗憾",
+      "en": "I should have told you about the schedule change earlier.",
+      "zh": "我本该早点告诉你日程变动的事。",
+      "chunks": "I 【SHU-dəv】‿【TOUL-jə】‿ə-baot | dhə 【SKE-jool CHEINJ】 | 【ER-li-er】 ↘",
+      "cnCue": "艾 【舒】-德弗 【托欧】-哲 呃-包特，泽 【斯凯】-朱欧 【切因吉】 【尔】-利-尔 ↘",
+      "notes": "三大变音叠满：should have→SHU-dəv、told you→TOUL-jə、you about 连滑！",
+      "audioHash": "e4799f89b02cd84a6712"
+    },
+    {
+      "id": "ec4",
+      "tag": "真题高频 · 长对话建议",
+      "en": "Why don't you ask the professor for an extension?",
+      "zh": "你何不找教授申请延期提交呢？",
+      "chunks": "Why 【DOUN-chə】 | 【AESK】 dhə prə-【FE-ser】 | fə-rən‿ik-【STEN-shən】 ↗",
+      "cnCue": "怀 【多恩】-彻 【埃斯克】 泽 普若-【费】-瑟，弗-伦 伊克-【斯滕】-申？ ↗",
+      "notes": "don't you 缩成 DOUN-chə；for an 连读成 fə-rən；疑问句末尾微微上扬 ↗。",
+      "audioHash": "9b5a63b6a73db78a6591"
+    },
+    {
+      "id": "ec5",
+      "tag": "真题高频 · 因果定位",
+      "en": "The decline is mainly attributed to climate change.",
+      "zh": "这一下降主要归因于气候变化。",
+      "chunks": "Dhə di-【KLAIN】‿iz | 【MEIN-li】 ə-【TRI-byə-did】‿tə | 【KLAI-mit CHEINJ】 ↘",
+      "cnCue": "泽 迪-【克莱恩】 伊兹，【梅恩】-利 呃-【吹】-比优-迪德 特 【克莱】-米特 【切因吉】 ↘",
+      "notes": "decline is 辅+元连读；attributed to 两个 t 弱化/合并，重音在 -TRI-。",
+      "audioHash": "f5b9b98b820a0767ad64"
+    },
+    {
+      "id": "ec6",
+      "tag": "真题高频 · 科普新闻",
+      "en": "A new study reveals that urban trees cut summer heat significantly.",
+      "zh": "一项新研究揭示，城市树木能显著降低夏季高温。",
+      "chunks": "ə 【NOO STA-di】 | ri-【VEELZ】‿dhət 【ER-bən TREEZ】 | 【KAT SA-mer HEET】 | sig-【NI-fi-kənt-li】 ↘",
+      "cnCue": "呃 【努】 【斯塔】-迪 瑞-【维欧兹】 泽特，【尔】-本 【吹兹】 【卡特】 【萨】-默 【希特】 西格-【尼】-菲-肯特利 ↘",
+      "notes": "实词像打鼓一样一拍一个重音，虚词 a / that 几乎贴地滑过。",
+      "audioHash": "d9c09c0070ed1f280608"
+    },
+    {
+      "id": "ec7",
+      "tag": "真题高频 · 强烈否定",
+      "en": "The housing shortage is far from being solved.",
+      "zh": "住房短缺问题远未得到解决。",
+      "chunks": "Dhə 【HAO-zing SHOR-dij】‿iz | 【FAAR】‿frəm 【BEE-ing SAALVD】 ↘",
+      "cnCue": "泽 【豪】-京 【肖尔】-迪吉 伊兹，【法尔】-弗伦 【比】-英 【索欧弗德】 ↘",
+      "notes": "shortage 中间 t 浊化近 d，shortage is 连成 shor-di-jiz。",
+      "audioHash": "fed1665bcb9264572c47"
+    },
+    {
+      "id": "ec8",
+      "tag": "真题高频 · 职场日常",
+      "en": "Are you going to apply for the internship?",
+      "zh": "你打算申请这份实习吗？",
+      "chunks": "Ar yə 【GA-nə】 | ə-【PLAI】 fər dhi‿【IN-tern-ship】 ↗",
+      "cnCue": "阿尔 耶 【嘎】-呢，呃-【普莱】 弗 迪 【因】-特恩-希普？ ↗",
+      "notes": "going to 变 gonna；the 在元音 internship 前变 dhi；一般疑问句句尾明显上扬 ↗！",
+      "audioHash": "571ccab40cb66570d4a1"
+    },
+    {
+      "id": "ec9",
+      "tag": "真题高频 · 先破后立",
+      "en": "While many people assume sleep loss only causes fatigue, it also harms memory.",
+      "zh": "虽然很多人以为缺觉只会让人犯困，但它同样会损害记忆力。",
+      "chunks": "Wail 【ME-ni PEE-pəl】‿ə-【SOOM】 | 【SLEEP LAAS】 【OUN-li KAA-ziz】 fə-【TEEG】 ↗ | i-【DAA-sou HAARMZ ME-mə-ri】 ↘",
+      "cnCue": "怀欧 【梅】-尼 【皮】-坡 呃-【苏姆】 【斯利普】 【洛斯】 只-导致 弗-【提格】 ↗，伊特-【奥】-索 【哈尔姆兹】 【梅】-默-瑞 ↘",
+      "notes": "fatigue 重音在第二音节 fə-TEEG（不是“法提古”！）；前半句上扬 ↗ 提示后半句才是真考点。",
+      "audioHash": "32e8e46ac7f95ec32bfe"
+    },
+    {
+      "id": "ec10",
+      "tag": "真题高频 · 皇牌/同伴耳麦",
+      "en": "Stay sharp, Captain—if you catch the linking rhythm, every exam sentence clicks into place.",
+      "zh": "保持专注，队长——只要抓住连读节拍，每句真题都会瞬间清晰入耳。",
+      "chunks": "【STEI SHAARP, KAEP-tən】 | if yə 【KAECH】 dhə 【LING-king RI-dhəm】 ↗ | 【E-vri】 ig-【ZAEM SEN-təns】 【KLIKS】‿in-tə‿【PLEIS】 ↘",
+      "cnCue": "【斯泰】 【沙尔普】，【凯】普-腾——伊夫 耶 【凯】奇 泽 【灵】-京 【瑞】-泽姆 ↗，【埃】-弗瑞 伊格-【赞姆】 【森】-滕斯 【克利】克斯-因特-【普莱斯】 ↘",
+      "notes": "clicks into 连成 klik-sin-tə；rhythm 里的 th 是浊咬舌 /ð/。",
+      "audioHash": "57227e3b56774906932a"
+    }
+  ]
+}
