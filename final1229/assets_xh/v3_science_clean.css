@@ -1,0 +1,419 @@
+/* ==========================================================================
+   学黑盒 · 有机化学 v3.0 理科极简去卡片补丁 (v3_science_clean.css)
+   核心死命令：
+   1. 彻底消灭劣质圆角白卡片/灰底浮卡/彩底方框：整页纯白开放，所有分块仅靠 1px 细线 + 2px 左竖线 + 留白
+   2. 真正做到图文六四开（图 60% : 字 40%）：RDKit 纯白底分子反应式大图直接铺满正文，零边框阴影
+   3. 跨章前情一键唤醒胶囊 (.rc-chip) + 行内无框展开条 (.rc-pop)：忘掉旧反应点一下 2 秒回忆，不翻书不弹窗打断
+   4. 保留原装学黑盒顶栏、右侧 5 块竖向进度条、84vw 原屏与路线弹层、10 楼热闹论坛评论区与底部吸顶互动栏
+   ========================================================================== */
+
+:root {
+  --v3-ink: #14191E;
+  --v3-body: #24292F;
+  --v3-sec: #525B66;
+  --v3-muted: #6E7781;
+  --v3-red: #8C2D19;
+  --v3-teal: #0F766E;
+  --v3-line: #E5E7EB;
+  --v3-line-dark: #18181B;
+}
+
+/* 1. 彻底去卡片：消除灰底浮白圆角大卡，整页清爽纯白 */
+html, body {
+  background: #FFFFFF !important;
+}
+
+.xh-main {
+  background: #FFFFFF !important;
+  padding-top: 8px !important;
+}
+
+.xh-post-card {
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.xh-post-subbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-radius: 0 !important;
+}
+
+/* 2. 正文内全部块级元素彻底零卡片、零圆角、零色块底 */
+.xh-article .xh-toc-inline,
+.xh-article .xh-quote,
+.xh-article .xh-causal,
+.xh-article .xh-prob,
+.xh-article .xh-step,
+.xh-article .xh-recap,
+.xh-article .quiz-box,
+.xh-article .quiz-item {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.xh-article .xh-toc-inline {
+  border: 0 !important;
+  border-block: 1px solid var(--v3-line) !important;
+  padding: 14px 0 !important;
+}
+
+.xh-article .xh-quote {
+  border: 0 !important;
+  border-left: 2.5px solid var(--v3-red) !important;
+  padding: 2px 0 2px 14px !important;
+  color: var(--v3-sec) !important;
+}
+
+.xh-article .xh-causal {
+  border: 0 !important;
+  border-left: 2px solid var(--v3-line-dark) !important;
+  padding: 2px 0 2px 14px !important;
+  margin: 14px 0 18px !important;
+}
+
+.xh-article .xh-prob {
+  border: 0 !important;
+  border-top: 1.5px solid var(--v3-line-dark) !important;
+  border-bottom: 1px solid var(--v3-line) !important;
+  padding: 14px 0 10px !important;
+  margin: 20px 0 10px !important;
+}
+
+.xh-article .xh-step {
+  border: 0 !important;
+  border-left: 1.5px solid var(--v3-line) !important;
+  padding: 2px 0 4px 14px !important;
+  margin: 10px 0 !important;
+}
+
+.xh-article .xh-recap {
+  border: 0 !important;
+  border-left: 2.5px solid var(--v3-red) !important;
+  padding: 2px 0 2px 14px !important;
+  margin: 14px 0 22px !important;
+}
+
+.xh-article .xh-prob-tag {
+  background: transparent !important;
+  color: var(--v3-red) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+}
+
+.xh-article .xh-prob-scan-btn,
+.xh-article .xh-ref-link {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #D4B4AC !important;
+  border-radius: 0 !important;
+  color: var(--v3-red) !important;
+  padding: 0 2px 1px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.xh-article .xh-prob-scan-btn:hover {
+  border-bottom-color: var(--v3-red) !important;
+}
+
+.xh-article h2[id^="sec-"] {
+  margin: 40px 0 14px !important;
+  padding-top: 20px;
+  border-top: 1px solid var(--v3-line);
+  font-size: 1.26rem !important;
+  font-weight: 800 !important;
+  line-height: 1.42 !important;
+  color: var(--v3-ink) !important;
+  scroll-margin-top: 120px;
+}
+
+.xh-article .vblock:first-of-type h2:first-child {
+  margin-top: 16px !important;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.xh-article p {
+  margin: 0 0 11px !important;
+  line-height: 1.78 !important;
+}
+
+/* 3. 理科三段式小标（01 原理图解 / 02 做题拼凑触发器 / 03 原屏真题秒解） */
+.v3-kicker {
+  display: inline-block;
+  margin: 18px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--v3-red);
+}
+
+/* 4. RDKit 纯白底分子反应式大图 & 思维导图（彻底无框，上下 1px 细线） */
+.v3-chem-fig {
+  margin: 14px 0 18px;
+  padding: 6px 0 8px;
+  border-block: 1px solid var(--v3-line);
+  background: #FFFFFF;
+}
+
+.v3-chem-fig img,
+.v3-chem-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.v3-chem-fig figcaption {
+  margin-top: 6px;
+  font-size: 12.8px;
+  color: var(--v3-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.v3-map-fig {
+  margin: 18px 0 24px;
+  padding: 6px 0;
+  border-block: 1.5px solid var(--v3-line-dark);
+  background: #FFFFFF;
+}
+
+.v3-map-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #FFFFFF;
+}
+
+.v3-map-fig figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--v3-sec);
+  text-align: center;
+}
+
+/* 原屏嵌图去圆角边框重感 */
+.xh-article .xh-prob-img {
+  border-radius: 0 !important;
+  border: 1px solid var(--v3-line) !important;
+  max-width: 100% !important;
+  margin: 10px 0 !important;
+}
+
+/* 5. 做题触发器极简无框三线表（看到啥 → 秒出啥） */
+.v3-trigger-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+}
+
+.v3-trigger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border-top: 1.5px solid var(--v3-line-dark);
+  border-bottom: 1.5px solid var(--v3-line-dark);
+}
+
+.v3-trigger th {
+  border-bottom: 1px solid var(--v3-line-dark);
+  padding: 8px 8px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--v3-ink);
+  background: transparent;
+}
+
+.v3-trigger td {
+  border-bottom: 1px solid #F0F2F5;
+  padding: 8px 8px;
+  vertical-align: top;
+  line-height: 1.62;
+  color: var(--v3-body);
+}
+
+.v3-trigger tr:last-child td {
+  border-bottom: 0;
+}
+
+.v3-trigger .t-cond {
+  font-weight: 700;
+  color: var(--v3-ink);
+  white-space: nowrap;
+}
+
+.v3-trigger .t-act {
+  font-weight: 700;
+  color: var(--v3-red);
+}
+
+/* 6. 跨章前情一键唤醒胶囊（零卡片！仅虚底线，点一下行内展开前情小条） */
+.rc-chip {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px dashed var(--v3-teal);
+  border-radius: 0;
+  padding: 0 2px;
+  margin: 0 2px;
+  font: inherit;
+  font-size: 0.96em;
+  font-weight: 700;
+  color: var(--v3-teal);
+  cursor: pointer;
+  display: inline;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.rc-chip:hover,
+.rc-chip.is-open {
+  color: var(--v3-red);
+  border-bottom-color: var(--v3-red);
+  border-bottom-style: solid;
+}
+
+.rc-drawer {
+  margin: 8px 0 14px;
+  padding: 8px 0 8px 14px;
+  border-left: 2.5px solid var(--v3-teal);
+  border-block: 1px solid #E6F2F0;
+  border-right: 0;
+  background: #FFFFFF;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: var(--v3-body);
+}
+
+.rc-drawer-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.rc-drawer-title {
+  font-weight: 800;
+  color: var(--v3-teal);
+  font-size: 13.5px;
+}
+
+.rc-drawer-from {
+  font-size: 12px;
+  color: var(--v3-muted);
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.rc-drawer-close {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--v3-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.rc-drawer-close:hover { color: var(--v3-red); }
+
+.rc-drawer-eq {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--v3-ink);
+  margin: 4px 0;
+}
+
+/* 7. 文末前情字典总表（按需折叠） */
+.v3-recall-index {
+  margin: 18px 0 22px;
+  border-top: 1.5px solid var(--v3-line-dark);
+}
+
+.v3-recall-index details {
+  border-bottom: 1px solid var(--v3-line);
+  padding: 10px 0;
+}
+
+.v3-recall-index summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--v3-ink);
+  font-size: 14.5px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.v3-recall-index summary::-webkit-details-marker { display: none; }
+.v3-recall-index summary::after { content: "展开 22 个旧反应速查 ＋"; font-size: 12.5px; color: var(--v3-teal); }
+.v3-recall-index details[open] summary::after { content: "收起 －"; color: var(--v3-muted); }
+
+/* 8. 右侧进度条与弹层保持纯白清爽 + 零溢出护栏 */
+.xh-vprogress {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 0 !important;
+  border-left: 1px solid var(--v3-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.xh-cover {
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-bottom: 1.5px solid var(--v3-line-dark) !important;
+  background: #FFFFFF !important;
+  padding: 0 !important;
+}
+
+body :is(.ref-modal, .xh-rm-modal, .xh-note-modal, .xh-vp-backdrop) {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(7px);
+}
+
+body :is(.ref-modal-sheet, .xh-rm-sheet, .xh-note-sheet) {
+  width: 84vw;
+  max-width: 84vw;
+  border: 0;
+  border-radius: 0 !important;
+}
+
+.xh-article .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.xh-article p, .xh-article li { overflow-wrap: break-word; }
+
+@media (max-width: 1179px) {
+  .xh-vp-fab {
+    top: auto !important;
+    bottom: 78px !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  body :is(.ref-modal-sheet, .xh-rm-sheet, .xh-note-sheet) {
+    width: 96vw;
+    max-width: 96vw;
+  }
+  .xh-post-card { overflow-x: clip; }
+  .v3-trigger .t-cond { white-space: normal; }
+  .xh-article .katex { font-size: 0.92em; }
+}
