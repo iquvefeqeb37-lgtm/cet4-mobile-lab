@@ -68,7 +68,19 @@
     font-size: 13px; color: #525B66; line-height: 1.65; word-break: break-word;
   }
 
-  /* 确保手机端 390px 下纯白无溢流 */
+  .toc-idx {
+    display: inline-block; min-width: 24px; margin-right: 6px;
+    font-family: Consolas, monospace; font-size: 12px; font-weight: 800; color: #8C2D19;
+  }
+  .xh-nav a:focus:not(:focus-visible), .xh-nav button:focus:not(:focus-visible) { outline: none !important; }
+  /* 确保 768px 平板与 390px 手机端顶栏绝不截断、纯白无溢流 */
+  @media (max-width: 960px) {
+    .xh-nav-inner { padding: 0 12px !important; gap: 8px !important; }
+    .xh-nav-left { gap: 12px !important; }
+    .xh-nav-links { gap: 11px !important; }
+    .xh-nav-link { font-size: 13.2px !important; padding: 0 2px !important; white-space: nowrap !important; }
+    .xh-publish-btn { padding: 0 10px !important; font-size: 12.5px !important; }
+  }
   @media (max-width: 720px) {
     .xh-nav-links { gap: 10px !important; overflow-x: auto; scrollbar-width: none; }
     .xh-nav-links::-webkit-scrollbar { display: none; }
@@ -91,10 +103,10 @@
         </a>
         <nav class="xh-nav-links" aria-label="学习社区频道">
           <a class="xh-nav-link is-active" href="#top">期末汉语精研</a>
-          <a class="xh-nav-link" href="../lantern/">12-22 元宵五合一刷背</a>
+          <a class="xh-nav-link" href="../lantern/">元宵五合一刷背</a>
           <a class="xh-nav-link" href="#roadmap" data-action="open-roadmap">5板块总图</a>
-          <a class="xh-nav-link" href="#sec-9">3分钟中文底稿</a>
-          <a class="xh-nav-link" href="#comments">硬核追问(8)</a>
+          <a class="xh-nav-link" href="#sec-9">中文底稿</a>
+          <a class="xh-nav-link" href="#comments">追问(8)</a>
         </nav>
       </div>
       <div class="xh-nav-right">
@@ -173,7 +185,7 @@
 
           <nav class="xh-toc-inline" aria-label="内容目录">
             <p class="xh-toc-label">全帖目录（先用汉语彻底看明白，正文里带青色虚底线的概念胶囊随时可点开 2 秒速解）：</p>
-            <ul class="xh-toc-list"><li><a href="#sec-1">1 12-15 录课红线全摊开：9 分的命门到底卡在哪？</a></li><li><a href="#sec-2">2 拆透老师给的 4 支参考视频：什么照搬、什么避雷？</a></li><li><a href="#sec-3">3 第一口之前：绕开舌头，肠道里两根“独立暗线”先开了火</a></li><li><a href="#sec-4">4 真钱拍卖与母乳漏洞：为什么油糖一混合，大脑连热量都算不准？</a></li><li><a href="#sec-5">5 别再背“多巴胺＝快乐分子”了：短视频最泛滥的脑科学误解</a></li><li><a href="#sec-6">6 硬件压根没焊在一起：第 2 口惊艳、第 8 口发腻，明天照样重启</a></li><li><a href="#sec-7">7 8 周没胖半两、体检全绿灯：为什么大脑已经悄悄换了频道？</a></li><li><a href="#sec-8">8 大音量耳机效应：高糖高油不只是自己喊得响，还把清淡菜拧成了静音</a></li><li><a href="#sec-9">9 3 分钟纯中文演讲底稿骨架（约 820 字）与考纲逐条核验</a></li></ul>
+            <ul class="xh-toc-list"><li><a href="#sec-1"><span class="toc-idx">01</span>12-15 录课红线全摊开：9 分的命门到底卡在哪？</a></li><li><a href="#sec-2"><span class="toc-idx">02</span>拆透老师给的 4 支参考视频：什么照搬、什么避雷？</a></li><li><a href="#sec-3"><span class="toc-idx">03</span>第一口之前：绕开舌头，肠道里两根“独立暗线”先开了火</a></li><li><a href="#sec-4"><span class="toc-idx">04</span>真钱拍卖与母乳漏洞：为什么油糖一混合，大脑连热量都算不准？</a></li><li><a href="#sec-5"><span class="toc-idx">05</span>别再背“多巴胺＝快乐分子”了：短视频最泛滥的脑科学误解</a></li><li><a href="#sec-6"><span class="toc-idx">06</span>硬件压根没焊在一起：第 2 口惊艳、第 8 口发腻，明天照样重启</a></li><li><a href="#sec-7"><span class="toc-idx">07</span>8 周没胖半两、体检全绿灯：为什么大脑已经悄悄换了频道？</a></li><li><a href="#sec-8"><span class="toc-idx">08</span>大音量耳机效应：高糖高油不只是自己喊得响，还把清淡菜拧成了静音</a></li><li><a href="#sec-9"><span class="toc-idx">09</span>3 分钟纯中文演讲底稿骨架（约 820 字）与考纲逐条核验</a></li></ul>
           </nav>
 
           <div class="xh-quote">先把丑话说在前头：上一版一上来就甩英文大纲和零碎翻译，看着确实像冷冰冰的考试材料，连中文逻辑都没让人看爽。这回我们彻底推倒重来，照着《学黑盒》的讲法，先用 100% 顺畅的汉语把主讲老师 12-15 的拿分红线、4 支参考视频的门道、4 篇顶刊背后的三层脑科学悬案，连同 3 分钟纯中文口播底稿一次讲透——等你点头说“就是这个味儿”，咱们再把它翻成最顺嘴的 TED 英语 (｡･ω･｡)</div>
