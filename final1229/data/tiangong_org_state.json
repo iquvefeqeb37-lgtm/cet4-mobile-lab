@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-12-22T01:00:00+08:00",
+  "company": {
+    "name": "学黑盒 · 期末演讲汉语精研部",
+    "kpiRedline": 90,
+    "mission": "先按《学黑盒》方式把汉语机制彻底讲明白、逻辑站得住，再考虑高质量转写 TED 英语。"
+  },
+  "agents": [
+    {
+      "id": "zh-author",
+      "name": "好耶瓶汉语主笔",
+      "dept": "中文深度内容部",
+      "title": "L4 机制主笔",
+      "rankLevel": 4,
+      "status": "promoted",
+      "progress": 100,
+      "kpi": 95,
+      "currentTask": "5 大板块 9 节 11,000 字纯汉语破案 + 5 幕纯中文 3 分钟底稿 + 8 楼硬核追问"
+    },
+    {
+      "id": "vis-arch",
+      "name": "纯白机制主美",
+      "dept": "图解与交互工程部",
+      "title": "L4 SVG架构师",
+      "rankLevel": 4,
+      "status": "promoted",
+      "progress": 100,
+      "kpi": 96,
+      "currentTask": "4 张纯白无框机制 SVG（0 穿字 0 卡片）+ 3 组原生交互微实验"
+    },
+    {
+      "id": "blind-audit",
+      "name": "零上下文盲审官",
+      "dept": "天宫监工部",
+      "title": "L4 盲审裁决官",
+      "rankLevel": 4,
+      "status": "promoted",
+      "progress": 100,
+      "kpi": 97,
+      "currentTask": "抓出 3 处科学表述与回译腔 P1 并全量修净复验"
+    }
+  ],
+  "fired": [],
+  "events": []
+}
