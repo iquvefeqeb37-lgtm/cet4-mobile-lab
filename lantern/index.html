@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>元宵 15 句极简背诵（178 词 · 共 70 秒）</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2312346B'/%3E%3Ctext x='14' y='20' font-size='15' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3E15%3C/text%3E%3C/svg%3E">
+<title>元宵 16 句对称背诵（205 词 · 上台约 1:42）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2312346B'/%3E%3Ctext x='14' y='20' font-size='15' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3E16%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --paper: #FFFFFF;
@@ -37,7 +37,6 @@
     overflow-x: clip;
   }
 
-  /* 顶部极简眉标 + 3 标签切换（纯白、零卡片、零阴影） */
   .site-head {
     position: sticky; top: 0; z-index: 60;
     background: rgba(255, 255, 255, 0.98);
@@ -123,7 +122,6 @@
   .part-hd h2 { margin: 0; font-size: 14.8px; font-weight: 800; color: var(--navy); }
   .part-hd span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
-  /* Tab 1: 15 句精简跟读（无卡片、无多余说明、15 句结束即止） */
   .l-row {
     padding: 13px 4px 12px; border-bottom: 1px solid var(--line);
     transition: padding-left 0.12s ease, background 0.12s ease;
@@ -165,7 +163,6 @@
     font-size: 13px; color: var(--muted);
   }
 
-  /* Tab 2: 15 题四选一（化学英 × 四级防断片，1 句 1 题） */
   .filter-strip {
     display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
     padding: 4px 0 9px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
@@ -213,7 +210,6 @@
   .q-fb.bad { border-left-color: var(--red); background: var(--red-tint); }
   .q-fb-en { font-family: var(--serif); font-size: 15px; color: var(--ink); margin: 4px 0 2px; }
 
-  /* Tab 3: 纯中文盲背（15 句） */
   .blind-row { padding: 13px 4px 13px; border-bottom: 1px solid var(--line); }
   .blind-row.is-mastered { border-left: 2.5px solid var(--teal); padding-left: 11px; background: #FAFEFC; }
   .blind-row.is-playing { border-left: 2.5px solid var(--red); padding-left: 11px; background: #FFF9F8; }
@@ -253,26 +249,25 @@
 <header class="site-head">
   <div class="head-inner">
     <div class="brand-row">
-      <h1 class="brand-title">元宵 15 句极简背诵</h1>
-      <span class="brand-sub">178w · P1 34s + P2 36s</span>
+      <h1 class="brand-title">元宵 16 句对称背诵</h1>
+      <span class="brand-sub">205w · 上台约 42s + 60s</span>
       <div class="head-right">
-        <span class="metric">✓ 已熟 <b id="m-done">0/15</b></span>
+        <span class="metric">✓ 已熟 <b id="m-done">0/16</b></span>
         <span class="metric m-combo">🔥 连击 <b id="m-combo">0</b></span>
         <a class="nav-back" href="../final1229/">期末学黑盒 →</a>
       </div>
     </div>
     <nav class="top-nav">
-      <button type="button" class="nav-tab on" data-tab="t1" onclick="setTab('t1')"><span class="nav-num">01</span>15 句跟读</button>
-      <button type="button" class="nav-tab" data-tab="t2" onclick="setTab('t2')"><span class="nav-num">02</span>四选一防断片 <span class="nav-cnt" id="nt-q">0/15</span></button>
+      <button type="button" class="nav-tab on" data-tab="t1" onclick="setTab('t1')"><span class="nav-num">01</span>16 句跟读</button>
+      <button type="button" class="nav-tab" data-tab="t2" onclick="setTab('t2')"><span class="nav-num">02</span>四选一防断片 <span class="nav-cnt" id="nt-q">0/16</span></button>
       <button type="button" class="nav-tab" data-tab="t3" onclick="setTab('t3')"><span class="nav-num">03</span>纯中文盲背</button>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- TAB 1: 15 句精简跟读（只有 15 句，15 句之后没有任何额外内容） -->
   <section id="panel-t1" class="panel on">
-    <div class="handoff-line">接棒暗号：第 1 棒说完 <b>"...hope and happiness."</b> → 接 Part 1（01–08，34s） ｜ 第 5 棒说完 <b>"...northwest China."</b> → 接 Part 2（09–15，36s）</div>
+    <div class="handoff-line">接棒暗号：第 1 棒说完 <b>"...hope and happiness."</b> → 接 Part 1（01–08，上台约 42s） ｜ 第 5 棒说完 <b>"...northwest China."</b> → 接 Part 2（09–16，上台约 60s）</div>
     <div class="calm-bar">
       <div class="bar-group">
         <button type="button" class="btn" id="btnLoopP1" onclick="startLoop('p1')">▶ 连播 P1</button>
@@ -288,12 +283,10 @@
     <div id="t1-list"></div>
   </section>
 
-  <!-- TAB 2: 15 题四选一防断片（化学英×四级） -->
   <section id="panel-t2" class="panel">
     <div id="t2-root"></div>
   </section>
 
-  <!-- TAB 3: 纯中文盲背（15 句） -->
   <section id="panel-t3" class="panel">
     <div id="t3-root"></div>
   </section>
@@ -302,18 +295,18 @@
 <div class="toast-line" id="toastLine"></div>
 
 <script>
-const LINES = [{"idx": 1, "id": "L01", "partKey": "p1", "cue": "总起：赏花灯", "en": "One of the most popular traditions of the festival is enjoying lanterns.", "marked": "One of the most <b>popular traditions<\/b> of the festival is <b>enjoying lanterns<\/b>.", "zh": "元宵节最受欢迎的传统之一，就是赏花灯。", "ipa": "traditions /trəˈdɪʃənz/", "a100": "audio/l01_100.mp3?v=slim15_1222", "a085": "audio/l01_085.mp3?v=slim15_1222"}, {"idx": 2, "id": "L02", "partKey": "p1", "cue": "三地彩灯", "en": "On this night, streets, parks, and ancient buildings are decorated with colorful lanterns.", "marked": "On this night, <b>streets, parks, and ancient buildings<\/b> are <b>decorated<\/b> with colorful lanterns.", "zh": "这天夜里，街道、公园和古建筑都装点着彩灯。", "ipa": "ancient /ˈeɪnʃənt/ · decorated /ˈdekəreɪtɪd/", "a100": "audio/l02_100.mp3?v=slim15_1222", "a085": "audio/l02_085.mp3?v=slim15_1222"}, {"idx": 3, "id": "L03", "partKey": "p1", "cue": "红灯三寓意", "en": "Red lanterns are especially popular, because red means happiness, good luck, and prosperity.", "marked": "<b>Red lanterns<\/b> are especially popular, because red means <b>happiness, good luck, and prosperity<\/b>.", "zh": "红灯笼尤其受欢迎，因为红色代表幸福、好运和繁荣。", "ipa": "prosperity /prɑːˈsperəti/", "a100": "audio/l03_100.mp3?v=slim15_1222", "a085": "audio/l03_085.mp3?v=slim15_1222"}, {"idx": 4, "id": "L04", "partKey": "p1", "cue": "切入：猜灯谜", "en": "Another interesting tradition is solving lantern riddles.", "marked": "Another <b>interesting tradition<\/b> is <b>solving lantern riddles<\/b>.", "zh": "另一个有趣的传统是猜灯谜。", "ipa": "riddles /ˈrɪdlz/", "a100": "audio/l04_100.mp3?v=slim15_1222", "a085": "audio/l04_085.mp3?v=slim15_1222"}, {"idx": 5, "id": "L05", "partKey": "p1", "cue": "写纸挂灯下", "en": "People write riddles on paper slips and hang them under lanterns.", "marked": "People <b>write riddles<\/b> on paper slips and <b>hang them<\/b> under lanterns.", "zh": "人们把谜语写在纸条上，挂在灯笼下面。", "ipa": "", "a100": "audio/l05_100.mp3?v=slim15_1222", "a085": "audio/l05_085.mp3?v=slim15_1222"}, {"idx": 6, "id": "L06", "partKey": "p1", "cue": "娱乐+智慧", "en": "Guessing the answers combines fun with traditional Chinese wisdom.", "marked": "<b>Guessing the answers<\/b> combines <b>fun<\/b> with traditional Chinese <b>wisdom<\/b>.", "zh": "猜谜底将乐趣与中国传统智慧融为一体。", "ipa": "combines /kəmˈbaɪnz/ · wisdom /ˈwɪzdəm/", "a100": "audio/l06_100.mp3?v=slim15_1222", "a085": "audio/l06_085.mp3?v=slim15_1222"}, {"idx": 7, "id": "L07", "partKey": "p1", "cue": "民俗三表演", "en": "There are also dragon dances, lion dances, and traditional folk music.", "marked": "There are also <b>dragon dances<\/b>, <b>lion dances<\/b>, and traditional <b>folk music<\/b>.", "zh": "此外还有舞龙、舞狮和传统民乐。", "ipa": "folk /foʊk/", "a100": "audio/l07_100.mp3?v=slim15_1222", "a085": "audio/l07_085.mp3?v=slim15_1222"}, {"idx": 8, "id": "L08", "partKey": "p1", "cue": "Part 1 收尾", "en": "Together, they create a joyful atmosphere throughout the festival.", "marked": "<b>Together<\/b>, they create a <b>joyful atmosphere<\/b> throughout the festival.", "zh": "它们共同为整个节日营造出欢乐的氛围。", "ipa": "atmosphere /ˈætməsfɪr/", "a100": "audio/l08_100.mp3?v=slim15_1222", "a085": "audio/l08_085.mp3?v=slim15_1222"}, {"idx": 9, "id": "L09", "partKey": "p2", "cue": "向西→新疆阿克苏", "en": "Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "marked": "<b>Further west<\/b> in Xinjiang, my hometown <b>Aksu<\/b> sits <b>beneath<\/b> the Tianshan Mountains.", "zh": "再往西到新疆，我的家乡阿克苏坐落在天山脚下。", "ipa": "Further /ˈfɜːrðər/ · beneath /bɪˈniːθ/", "a100": "audio/l09_100.mp3?v=slim15_1222", "a085": "audio/l09_085.mp3?v=slim15_1222"}, {"idx": 10, "id": "L10", "partKey": "p2", "cue": "绿洲名「白水」", "en": "It is an ancient oasis, and its name means \"white water\" from snowmelt.", "marked": "It is an <b>ancient oasis<\/b>, and its name means <b>\"white water\"<\/b> from <b>snowmelt<\/b>.", "zh": "这是一座古老的绿洲，名字意为雪水融成的「白水」。", "ipa": "oasis /oʊˈeɪsɪs/ · snowmelt /ˈsnoʊmelt/", "a100": "audio/l10_100.mp3?v=slim15_1222", "a085": "audio/l10_085.mp3?v=slim15_1222"}, {"idx": 11, "id": "L11", "partKey": "p2", "cue": "高光1：汉维双语灯谜", "en": "On Lantern Festival night, our street riddles appear in both Chinese and Uyghur.", "marked": "On Lantern Festival night, our street riddles appear in <b>both Chinese and Uyghur<\/b>.", "zh": "元宵夜里，街头的灯谜同时用汉字和维吾尔文写就。", "ipa": "Uyghur /ˈwiːɡər/", "a100": "audio/l11_100.mp3?v=slim15_1222", "a085": "audio/l11_085.mp3?v=slim15_1222"}, {"idx": 12, "id": "L12", "partKey": "p2", "cue": "灯下人群欢笑", "en": "Neighbors, elders, and children gather under red lanterns, sharing hints and laughing together.", "marked": "<b>Neighbors, elders, and children<\/b> gather under red lanterns, <b>sharing hints<\/b> and laughing together.", "zh": "邻里、长辈和孩子聚在红灯下，互相递提示、一起欢笑。", "ipa": "elders /ˈeldərz/", "a100": "audio/l12_100.mp3?v=slim15_1222", "a085": "audio/l12_085.mp3?v=slim15_1222"}, {"idx": 13, "id": "L13", "partKey": "p2", "cue": "高光2：汤圆+茶+三宝", "en": "Back home, sweet tangyuan and hot tea sit beside Aksu's walnuts, red dates, and apples.", "marked": "<b>Back home<\/b>, sweet tangyuan and hot tea sit beside Aksu's <b>walnuts, red dates, and apples<\/b>.", "zh": "回到家，甜汤圆和热茶旁摆着阿克苏的核桃、红枣和苹果。", "ipa": "walnuts /ˈwɔːlnʌts/", "a100": "audio/l13_100.mp3?v=slim15_1222", "a085": "audio/l13_085.mp3?v=slim15_1222"}, {"idx": 14, "id": "L14", "partKey": "p2", "cue": "双线回扣", "en": "To me, Aksu means two languages under one lantern, and tangyuan with local fruit.", "marked": "To me, Aksu means <b>two languages under one lantern<\/b>, and <b>tangyuan with local fruit<\/b>.", "zh": "对我来说，阿克苏就是一盏灯下两种文字，一碗汤圆配满桌鲜果。", "ipa": "", "a100": "audio/l14_100.mp3?v=slim15_1222", "a085": "audio/l14_085.mp3?v=slim15_1222"}, {"idx": 15, "id": "L15", "partKey": "p2", "cue": "收官递棒", "en": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "marked": "In Xinjiang, one evening holds both <b>shared traditions<\/b> and our own <b>local flavor<\/b>.", "zh": "在新疆，同一个夜晚兼有共通的传统，也有我们自己的地方风味。", "ipa": "flavor /ˈfleɪvər/", "a100": "audio/l15_100.mp3?v=slim15_1222", "a085": "audio/l15_085.mp3?v=slim15_1222"}];
+const LINES = [{"idx": 1, "id": "L01", "partKey": "p1", "cue": "总起：赏花灯", "en": "One of the most popular traditions of the festival is enjoying lanterns.", "marked": "One of the most <b>popular traditions<\/b> of the festival is <b>enjoying lanterns<\/b>.", "zh": "元宵节最受欢迎的传统之一，就是赏花灯。", "ipa": "traditions /trəˈdɪʃənz/", "a100": "audio/l01_100.mp3?v=golden16_1222", "a085": "audio/l01_085.mp3?v=golden16_1222"}, {"idx": 2, "id": "L02", "partKey": "p1", "cue": "三地彩灯", "en": "On this night, streets, parks, and ancient buildings are decorated with colorful lanterns.", "marked": "On this night, <b>streets, parks, and ancient buildings<\/b> are <b>decorated<\/b> with colorful lanterns.", "zh": "这天夜里，街道、公园和古建筑都装点着彩灯。", "ipa": "ancient /ˈeɪnʃənt/ · decorated /ˈdekəreɪtɪd/", "a100": "audio/l02_100.mp3?v=golden16_1222", "a085": "audio/l02_085.mp3?v=golden16_1222"}, {"idx": 3, "id": "L03", "partKey": "p1", "cue": "红灯三寓意", "en": "Red lanterns are especially popular, because red means happiness, good luck, and prosperity.", "marked": "<b>Red lanterns<\/b> are especially popular, because red means <b>happiness, good luck, and prosperity<\/b>.", "zh": "红灯笼尤其受欢迎，因为红色代表幸福、好运和繁荣。", "ipa": "prosperity /prɑːˈsperəti/", "a100": "audio/l03_100.mp3?v=golden16_1222", "a085": "audio/l03_085.mp3?v=golden16_1222"}, {"idx": 4, "id": "L04", "partKey": "p1", "cue": "切入：猜灯谜", "en": "Another interesting tradition is solving lantern riddles.", "marked": "Another <b>interesting tradition<\/b> is <b>solving lantern riddles<\/b>.", "zh": "另一个有趣的传统是猜灯谜。", "ipa": "riddles /ˈrɪdlz/", "a100": "audio/l04_100.mp3?v=golden16_1222", "a085": "audio/l04_085.mp3?v=golden16_1222"}, {"idx": 5, "id": "L05", "partKey": "p1", "cue": "写纸挂灯下", "en": "People write riddles on paper slips and hang them under lanterns.", "marked": "People <b>write riddles<\/b> on paper slips and <b>hang them<\/b> under lanterns.", "zh": "人们把谜语写在纸条上，挂在灯笼下面。", "ipa": "", "a100": "audio/l05_100.mp3?v=golden16_1222", "a085": "audio/l05_085.mp3?v=golden16_1222"}, {"idx": 6, "id": "L06", "partKey": "p1", "cue": "娱乐+智慧", "en": "Guessing the answers combines fun with traditional Chinese wisdom.", "marked": "<b>Guessing the answers<\/b> combines <b>fun<\/b> with traditional Chinese <b>wisdom<\/b>.", "zh": "猜谜底将乐趣与中国传统智慧融为一体。", "ipa": "combines /kəmˈbaɪnz/ · wisdom /ˈwɪzdəm/", "a100": "audio/l06_100.mp3?v=golden16_1222", "a085": "audio/l06_085.mp3?v=golden16_1222"}, {"idx": 7, "id": "L07", "partKey": "p1", "cue": "民俗三表演", "en": "There are also dragon dances, lion dances, and traditional folk music.", "marked": "There are also <b>dragon dances<\/b>, <b>lion dances<\/b>, and traditional <b>folk music<\/b>.", "zh": "此外还有舞龙、舞狮和传统民乐。", "ipa": "folk /foʊk/", "a100": "audio/l07_100.mp3?v=golden16_1222", "a085": "audio/l07_085.mp3?v=golden16_1222"}, {"idx": 8, "id": "L08", "partKey": "p1", "cue": "Part 1 收尾", "en": "Together, they create a joyful atmosphere throughout the festival.", "marked": "<b>Together<\/b>, they create a <b>joyful atmosphere<\/b> throughout the festival.", "zh": "它们共同为整个节日营造出欢乐的氛围。", "ipa": "atmosphere /ˈætməsfɪr/", "a100": "audio/l08_100.mp3?v=golden16_1222", "a085": "audio/l08_085.mp3?v=golden16_1222"}, {"idx": 9, "id": "L09", "partKey": "p2", "cue": "第1对① 顺势向西→阿克苏", "en": "Going further west, we come to my hometown, Aksu, in Xinjiang.", "marked": "<b>Going further west<\/b>, we come to my hometown, <b>Aksu<\/b>, in Xinjiang.", "zh": "继续往西走，我们就来到了我的家乡——新疆阿克苏。", "ipa": "further /ˈfɜːrðər/", "a100": "audio/l09_100.mp3?v=golden16_1222", "a085": "audio/l09_085.mp3?v=golden16_1222"}, {"idx": 10, "id": "L10", "partKey": "p2", "cue": "第1对② 天山绿洲+白水身世", "en": "It is an oasis below the Tianshan Mountains, and its name means \"white water\" from melting snow.", "marked": "It is an <b>oasis<\/b> below the Tianshan Mountains, and its name means <b>\"white water\"<\/b> from <b>melting snow<\/b>.", "zh": "它是天山脚下的一座绿洲，名字意为融雪汇成的「白水」。", "ipa": "oasis /oʊˈeɪsɪs/", "a100": "audio/l10_100.mp3?v=golden16_1222", "a085": "audio/l10_085.mp3?v=golden16_1222"}, {"idx": 11, "id": "L11", "partKey": "p2", "cue": "第2对① 室外高光：红灯+双语谜", "en": "On Lantern Festival night, red lanterns line our streets, carrying riddles in Chinese and Uyghur.", "marked": "On Lantern Festival night, <b>red lanterns line our streets<\/b>, carrying riddles in <b>Chinese and Uyghur<\/b>.", "zh": "元宵夜里，红灯笼挂满街头，上面的灯谜同时用汉字和维吾尔文写就。", "ipa": "Uyghur /ˈwiːɡər/", "a100": "audio/l11_100.mp3?v=golden16_1222", "a085": "audio/l11_085.mp3?v=golden16_1222"}, {"idx": 12, "id": "L12", "partKey": "p2", "cue": "第2对② 室外人情：灯下递提示欢笑", "en": "Neighbors, elders, and children gather under the warm light, sharing hints and laughing together.", "marked": "<b>Neighbors, elders, and children<\/b> gather under the <b>warm light<\/b>, sharing hints and laughing together.", "zh": "邻里、长辈和孩子聚在暖光下，互相递提示、一起欢笑。", "ipa": "elders /ˈeldərz/", "a100": "audio/l12_100.mp3?v=golden16_1222", "a085": "audio/l12_085.mp3?v=golden16_1222"}, {"idx": 13, "id": "L13", "partKey": "p2", "cue": "第3对① 室内高光：汤圆热茶+三宝", "en": "Back home, sweet tangyuan and hot tea share the table with Aksu's walnuts, red dates, and apples.", "marked": "<b>Back home<\/b>, sweet tangyuan and hot tea <b>share the table<\/b> with Aksu's <b>walnuts, red dates, and apples<\/b>.", "zh": "回到家里，甜汤圆和热茶与阿克苏的核桃、红枣、苹果摆满一桌。", "ipa": "walnuts /ˈwɔːlnʌts/", "a100": "audio/l13_100.mp3?v=golden16_1222", "a085": "audio/l13_085.mp3?v=golden16_1222"}, {"idx": 14, "id": "L14", "partKey": "p2", "cue": "第3对② 室内人情：围坐捏核桃暖冬夜", "en": "Families sit together cracking walnuts and chatting, turning the cold winter night warm and lively.", "marked": "<b>Families sit together<\/b> cracking walnuts and chatting, turning the <b>cold winter night warm and lively<\/b>.", "zh": "一家人围坐着剥核桃、拉家常，把清冷的冬夜聊得暖意融融、热闹非凡。", "ipa": "lively /ˈlaɪvli/", "a100": "audio/l14_100.mp3?v=golden16_1222", "a085": "audio/l14_085.mp3?v=golden16_1222"}, {"idx": 15, "id": "L15", "partKey": "p2", "cue": "第4对① 5+5+5 双线回扣", "en": "For me, that is Aksu: two languages under one lantern, and tangyuan with hometown fruit.", "marked": "For me, that is <b>Aksu<\/b>: <b>two languages under one lantern<\/b>, and <b>tangyuan with hometown fruit<\/b>.", "zh": "对我来说，这就是阿克苏：一盏灯下两种文字，一碗汤圆配满桌家乡鲜果。", "ipa": "", "a100": "audio/l15_100.mp3?v=golden16_1222", "a085": "audio/l15_085.mp3?v=golden16_1222"}, {"idx": 16, "id": "L16", "partKey": "p2", "cue": "第4对② 强收官：万里共明月团圆", "en": "Even thousands of miles west, we share the same bright moon and the same warm reunion.", "marked": "Even <b>thousands of miles west<\/b>, we share the <b>same bright moon<\/b> and the <b>same warm reunion<\/b>.", "zh": "哪怕远在千里之西，我们依然共赏同一轮明月，共享同一份温暖团圆。", "ipa": "reunion /ˌriːˈjuːnjən/", "a100": "audio/l16_100.mp3?v=golden16_1222", "a085": "audio/l16_085.mp3?v=golden16_1222"}];
 const LINE_BY_ID = Object.fromEntries(LINES.map(x => [x.id, x]));
-const QUIZ = [{"id": "Q01", "lineId": "L01", "partKey": "p1", "qType": "chain", "badge": "🔗 接第1棒", "preAudioLine": "", "stem": "第 1 棒说完 \"...hope and happiness.\" 后，你的第一句怎么起头？", "explain": "第一句定调：One of the most popular traditions of the festival is enjoying lanterns.", "opts": [{"text": "On this night, streets, parks, and ancient buildings are decorated with colorful lanterns.", "correct": false}, {"text": "One of the most popular traditions of the festival is enjoying lanterns.", "correct": true}, {"text": "Another interesting tradition is solving lantern riddles.", "correct": false}, {"text": "Red lanterns are especially popular, because red means happiness, good luck, and prosperity.", "correct": false}]}, {"id": "Q02", "lineId": "L02", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L02", "stem": "听 L02 原声，哪三个地方装点着彩灯？On this night, ________ are decorated with colorful lanterns.", "explain": "由近到远三地点：streets（街）→ parks（园）→ ancient buildings（古建筑）。", "opts": [{"text": "squares, gardens, and family homes", "correct": false}, {"text": "markets, bridges, and old temples", "correct": false}, {"text": "streets, parks, and ancient buildings", "correct": true}, {"text": "streets, rivers, and city towers", "correct": false}]}, {"id": "Q03", "lineId": "L03", "partKey": "p1", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L03 红灯笼受欢迎，因为红色代表哪三样？because red means ________.", "explain": "红灯三词连读：happiness（幸福）, good luck（好运）, and prosperity（繁荣）。", "opts": [{"text": "good luck, health, and harmony", "correct": false}, {"text": "warmth, peace, and family reunion", "correct": false}, {"text": "joy, hope, and bright future", "correct": false}, {"text": "happiness, good luck, and prosperity", "correct": true}]}, {"id": "Q04", "lineId": "L04", "partKey": "p1", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L03", "stem": "说完红灯三寓意（L03），怎么用最简 7 词短句切入猜灯谜？", "explain": "7 词短句换气：Another interesting tradition is solving lantern riddles.", "opts": [{"text": "People write riddles on paper slips and hang them under lanterns.", "correct": false}, {"text": "There are also dragon dances, lion dances, and traditional folk music.", "correct": false}, {"text": "Another interesting tradition is solving lantern riddles.", "correct": true}, {"text": "Guessing the answers combines fun with traditional Chinese wisdom.", "correct": false}]}, {"id": "Q05", "lineId": "L05", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L05", "stem": "听 L05 原声，人们把谜语写在哪、挂在哪？People write riddles on ________ and ________.", "explain": "两个顺手动作：on paper slips（纸条上）→ hang them under lanterns（挂灯笼下）。", "opts": [{"text": "small cards / put them inside lanterns", "correct": false}, {"text": "paper slips / hang them under lanterns", "correct": true}, {"text": "long strips / stick them on doors", "correct": false}, {"text": "red ribbons / tie them on trees", "correct": false}]}, {"id": "Q06", "lineId": "L06", "partKey": "p1", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L06 猜谜底把哪两样融为一体？Guessing the answers combines ________ with ________.", "explain": "精简一气呵成：combines fun（乐趣）with traditional Chinese wisdom（中国传统智慧）。", "opts": [{"text": "fun / traditional Chinese wisdom", "correct": true}, {"text": "games / ancient folk stories", "correct": false}, {"text": "laughter / classic festival music", "correct": false}, {"text": "joy / modern city culture", "correct": false}]}, {"id": "Q07", "lineId": "L07", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L07", "stem": "听 L07 原声，民俗表演三件套是？There are also ________.", "explain": "三件套顺口背：dragon dances（舞龙）, lion dances（舞狮）, traditional folk music（传统民乐）。", "opts": [{"text": "dragon dances, drum shows, and lantern parades", "correct": false}, {"text": "dragon dances, lion dances, and traditional folk music", "correct": true}, {"text": "lion dances, shadow plays, and folk songs", "correct": false}, {"text": "street shows, fireworks, and traditional dances", "correct": false}]}, {"id": "Q08", "lineId": "L08", "partKey": "p1", "qType": "chain", "badge": "🔗 Part 1 收尾", "preAudioLine": "L07", "stem": "说完舞龙舞狮和民乐（L07），Part 1 最后一句怎么收尾？", "explain": "Part 1 微笑收尾：Together, they create a joyful atmosphere throughout the festival.", "opts": [{"text": "Back home, sweet tangyuan and hot tea sit beside Aksu's walnuts, red dates, and apples.", "correct": false}, {"text": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "correct": false}, {"text": "Together, they create a joyful atmosphere throughout the festival.", "correct": true}, {"text": "Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "correct": false}]}, {"id": "Q09", "lineId": "L09", "partKey": "p2", "qType": "chain", "badge": "🔗 接第5棒", "preAudioLine": "", "stem": "第 5 棒说完 \"...northwest China.\" 后，你接 Part 2 第一句怎么引出阿克苏？", "explain": "听见 northwest China 立刻接：Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "opts": [{"text": "On Lantern Festival night, our street riddles appear in both Chinese and Uyghur.", "correct": false}, {"text": "It is an ancient oasis, and its name means \"white water\" from snowmelt.", "correct": false}, {"text": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "correct": false}, {"text": "Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "correct": true}]}, {"id": "Q10", "lineId": "L10", "partKey": "p2", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L10 介绍阿克苏是什么地方、名字什么意思？It is ________, and its name means ________.", "explain": "三个关键词：ancient oasis（古老绿洲）→ \"white water\"（白水）→ snowmelt（融雪）。", "opts": [{"text": "a quiet valley / \"clear river\" from mountains", "correct": false}, {"text": "a desert town / \"pure snow\" in winter", "correct": false}, {"text": "an ancient oasis / \"white water\" from snowmelt", "correct": true}, {"text": "a warm city / \"sweet water\" in spring", "correct": false}]}, {"id": "Q11", "lineId": "L11", "partKey": "p2", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L11", "stem": "听 L11 原声（阿克苏高光 1），街头灯谜有什么特色？our street riddles appear in ________.", "explain": "阿克苏第一记忆点：both Chinese and Uyghur（汉字和维吾尔文双语灯谜）。", "opts": [{"text": "poems and folk songs", "correct": false}, {"text": "both Chinese and Uyghur", "correct": true}, {"text": "old stories and jokes", "correct": false}, {"text": "red silk and paper", "correct": false}]}, {"id": "Q12", "lineId": "L12", "partKey": "p2", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L11", "stem": "刚说完双语灯谜（L11），紧接着写灯下人群互动的是哪句？", "explain": "先灯下人群（L12：Neighbors, elders, and children 聚灯下递提示欢笑），再回室内（L13）。", "opts": [{"text": "Neighbors, elders, and children gather under red lanterns, sharing hints and laughing together.", "correct": true}, {"text": "Back home, sweet tangyuan and hot tea sit beside Aksu's walnuts, red dates, and apples.", "correct": false}, {"text": "To me, Aksu means two languages under one lantern, and tangyuan with local fruit.", "correct": false}, {"text": "Guessing the answers combines fun with traditional Chinese wisdom.", "correct": false}]}, {"id": "Q13", "lineId": "L13", "partKey": "p2", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L13 回到家里，甜汤圆和热茶旁边摆着哪三样阿克苏特产？sit beside Aksu's ________.", "explain": "阿克苏三宝一口气说清：walnuts（核桃）, red dates（红枣）, and apples（苹果）。", "opts": [{"text": "almonds, raisins, and grapes", "correct": false}, {"text": "walnuts, red dates, and apples", "correct": true}, {"text": "peanuts, melons, and pears", "correct": false}, {"text": "walnuts, apricots, and peaches", "correct": false}]}, {"id": "Q14", "lineId": "L14", "partKey": "p2", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L13", "stem": "说完家里的汤圆和特产（L13），L14 怎么一句总结「对我而言的阿克苏」？", "explain": "L14 双线回扣：two languages under one lantern（扣 L11）+ tangyuan with local fruit（扣 L13）。", "opts": [{"text": "Together, they create a joyful atmosphere throughout the festival.", "correct": false}, {"text": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "correct": false}, {"text": "To me, Aksu means two languages under one lantern, and tangyuan with local fruit.", "correct": true}, {"text": "Neighbors, elders, and children gather under red lanterns, sharing hints and laughing together.", "correct": false}]}, {"id": "Q15", "lineId": "L15", "partKey": "p2", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L15", "stem": "听 L15 原声，全稿最后一句收官：In Xinjiang, one evening holds ________.", "explain": "压轴收官：both shared traditions（共通传统）and our own local flavor（地方风味）。说完微笑交棒！", "opts": [{"text": "both family reunion and exciting folk dances", "correct": false}, {"text": "both ancient stories and winter snowmelt", "correct": false}, {"text": "both bright lanterns and sweet hometown tea", "correct": false}, {"text": "both shared traditions and our own local flavor", "correct": true}]}];
-const FULL_AUDIO = {"p1_100": "audio/full_p1_100.mp3?v=slim15_1222", "p1_085": "audio/full_p1_085.mp3?v=slim15_1222", "p2_100": "audio/full_p2_100.mp3?v=slim15_1222", "p2_085": "audio/full_p2_085.mp3?v=slim15_1222"};
+const QUIZ = [{"id": "Q01", "lineId": "L01", "partKey": "p1", "qType": "chain", "badge": "🔗 接第1棒", "preAudioLine": "", "stem": "第 1 棒说完 \"...hope and happiness.\" 后，你的第一句怎么起头？", "explain": "开篇定调：One of the most popular traditions of the festival is enjoying lanterns.", "opts": [{"text": "On this night, streets, parks, and ancient buildings are decorated with colorful lanterns.", "correct": false}, {"text": "One of the most popular traditions of the festival is enjoying lanterns.", "correct": true}, {"text": "Another interesting tradition is solving lantern riddles.", "correct": false}, {"text": "Red lanterns are especially popular, because red means happiness, good luck, and prosperity.", "correct": false}]}, {"id": "Q02", "lineId": "L02", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L02", "stem": "听 L02 原声，哪三个地方装点着彩灯？On this night, ________ are decorated with colorful lanterns.", "explain": "由近及远三地点：streets（街）→ parks（园）→ ancient buildings（古建筑）。", "opts": [{"text": "squares, gardens, and family homes", "correct": false}, {"text": "markets, bridges, and old temples", "correct": false}, {"text": "streets, parks, and ancient buildings", "correct": true}, {"text": "streets, rivers, and city towers", "correct": false}]}, {"id": "Q03", "lineId": "L03", "partKey": "p1", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L03 红灯笼受欢迎，因为红色代表哪三样？because red means ________.", "explain": "红灯三词连读：happiness（幸福）, good luck（好运）, and prosperity（繁荣）。", "opts": [{"text": "good luck, health, and harmony", "correct": false}, {"text": "warmth, peace, and family reunion", "correct": false}, {"text": "joy, hope, and bright future", "correct": false}, {"text": "happiness, good luck, and prosperity", "correct": true}]}, {"id": "Q04", "lineId": "L04", "partKey": "p1", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L03", "stem": "说完红灯三寓意（L03），怎么用 7 词短句换气切入猜灯谜？", "explain": "7 词短句换气：Another interesting tradition is solving lantern riddles.", "opts": [{"text": "People write riddles on paper slips and hang them under lanterns.", "correct": false}, {"text": "There are also dragon dances, lion dances, and traditional folk music.", "correct": false}, {"text": "Another interesting tradition is solving lantern riddles.", "correct": true}, {"text": "Guessing the answers combines fun with traditional Chinese wisdom.", "correct": false}]}, {"id": "Q05", "lineId": "L05", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L05", "stem": "听 L05 原声，人们把谜语写在哪、挂在哪？People write riddles on ________ and ________.", "explain": "两个动作：on paper slips（纸条上）→ hang them under lanterns（挂灯笼下）。", "opts": [{"text": "small cards / put them inside lanterns", "correct": false}, {"text": "paper slips / hang them under lanterns", "correct": true}, {"text": "long strips / stick them on doors", "correct": false}, {"text": "red ribbons / tie them on trees", "correct": false}]}, {"id": "Q06", "lineId": "L06", "partKey": "p1", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L06 猜谜底把哪两样融为一体？Guessing the answers combines ________ with ________.", "explain": "精简一气呵成：combines fun（乐趣）with traditional Chinese wisdom（中国传统智慧）。", "opts": [{"text": "fun / traditional Chinese wisdom", "correct": true}, {"text": "games / ancient folk stories", "correct": false}, {"text": "laughter / classic festival music", "correct": false}, {"text": "joy / modern city culture", "correct": false}]}, {"id": "Q07", "lineId": "L07", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L07", "stem": "听 L07 原声，民俗表演三件套是？There are also ________.", "explain": "三件套：dragon dances（舞龙）, lion dances（舞狮）, traditional folk music（传统民乐）。", "opts": [{"text": "dragon dances, drum shows, and lantern parades", "correct": false}, {"text": "dragon dances, lion dances, and traditional folk music", "correct": true}, {"text": "lion dances, shadow plays, and folk songs", "correct": false}, {"text": "street shows, fireworks, and traditional dances", "correct": false}]}, {"id": "Q08", "lineId": "L08", "partKey": "p1", "qType": "chain", "badge": "🔗 Part 1 收尾", "preAudioLine": "L07", "stem": "说完舞龙舞狮和民乐（L07），Part 1 最后一句怎么收尾？", "explain": "Part 1 微笑收尾：Together, they create a joyful atmosphere throughout the festival.", "opts": [{"text": "Even thousands of miles west, we share the same bright moon and the same warm reunion.", "correct": false}, {"text": "Going further west, we come to my hometown, Aksu, in Xinjiang.", "correct": false}, {"text": "Together, they create a joyful atmosphere throughout the festival.", "correct": true}, {"text": "For me, that is Aksu: two languages under one lantern, and tangyuan with hometown fruit.", "correct": false}]}, {"id": "Q09", "lineId": "L09", "partKey": "p2", "qType": "chain", "badge": "🔗 接第5棒", "preAudioLine": "", "stem": "第 5 棒说完 \"...northwest China.\" 后，你接 Part 2 第一句怎么顺势引出阿克苏？", "explain": "像导游一样带观众往西走：Going further west, we come to my hometown, Aksu, in Xinjiang.", "opts": [{"text": "Even thousands of miles west, we share the same bright moon and the same warm reunion.", "correct": false}, {"text": "It is an oasis below the Tianshan Mountains, and its name means \"white water\" from melting snow.", "correct": false}, {"text": "On Lantern Festival night, red lanterns line our streets, carrying riddles in Chinese and Uyghur.", "correct": false}, {"text": "Going further west, we come to my hometown, Aksu, in Xinjiang.", "correct": true}]}, {"id": "Q10", "lineId": "L10", "partKey": "p2", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L10 介绍阿克苏的地理与名字含义：It is an oasis below ________, and its name means ________.", "explain": "第1对②：天山脚下（below the Tianshan Mountains）+ 融雪白水（\"white water\" from melting snow）。", "opts": [{"text": "the Silk Road / \"clear river\" from spring rain", "correct": false}, {"text": "the western hills / \"pure snow\" in winter", "correct": false}, {"text": "the Tianshan Mountains / \"white water\" from melting snow", "correct": true}, {"text": "the northern peaks / \"sweet water\" from the desert", "correct": false}]}, {"id": "Q11", "lineId": "L11", "partKey": "p2", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L11", "stem": "听 L11 原声（室外高光 1），街头红灯笼上挂着什么？red lanterns line our streets, ________.", "explain": "室外高光：carrying riddles in Chinese and Uyghur（汉字和维吾尔文双语灯谜）。", "opts": [{"text": "bringing folk music to every corner", "correct": false}, {"text": "carrying riddles in Chinese and Uyghur", "correct": true}, {"text": "welcoming visitors with poems and songs", "correct": false}, {"text": "shining brightly over snowy bridges", "correct": false}]}, {"id": "Q12", "lineId": "L12", "partKey": "p2", "qType": "chain", "badge": "🔗 室外人情接龙", "preAudioLine": "L11", "stem": "刚说完街头双语灯谜（L11），紧跟一句灯下人群画面怎么接？", "explain": "第2对对称：红灯（L11）→ 暖光下邻里老幼递提示欢笑（L12: gather under the warm light）。", "opts": [{"text": "Neighbors, elders, and children gather under the warm light, sharing hints and laughing together.", "correct": true}, {"text": "Families sit together cracking walnuts and chatting, turning the cold winter night warm and lively.", "correct": false}, {"text": "Back home, sweet tangyuan and hot tea share the table with Aksu's walnuts, red dates, and apples.", "correct": false}, {"text": "For me, that is Aksu: two languages under one lantern, and tangyuan with hometown fruit.", "correct": false}]}, {"id": "Q13", "lineId": "L13", "partKey": "p2", "qType": "detail", "badge": "🎯 室内高光", "preAudioLine": "", "stem": "L13 回到家里，甜汤圆和热茶与哪三样阿克苏特产摆满一桌？share the table with Aksu's ________.", "explain": "室内高光：share the table with Aksu's walnuts（核桃）, red dates（红枣）, and apples（苹果）。", "opts": [{"text": "almonds, raisins, and grapes", "correct": false}, {"text": "walnuts, red dates, and apples", "correct": true}, {"text": "peanuts, melons, and pears", "correct": false}, {"text": "walnuts, apricots, and peaches", "correct": false}]}, {"id": "Q14", "lineId": "L14", "partKey": "p2", "qType": "chain", "badge": "🔗 室内人情接龙", "preAudioLine": "L13", "stem": "刚说完一桌汤圆、热茶与核桃红枣苹果（L13），紧跟一句「室内人情画面」怎么接？", "explain": "第3对补齐对称！接住 L13 的 walnuts → cracking walnuts and chatting（剥核桃聊天），把冷冬夜变暖！", "opts": [{"text": "For me, that is Aksu: two languages under one lantern, and tangyuan with hometown fruit.", "correct": false}, {"text": "Neighbors, elders, and children gather under the warm light, sharing hints and laughing together.", "correct": false}, {"text": "Families sit together cracking walnuts and chatting, turning the cold winter night warm and lively.", "correct": true}, {"text": "Even thousands of miles west, we share the same bright moon and the same warm reunion.", "correct": false}]}, {"id": "Q15", "lineId": "L15", "partKey": "p2", "qType": "chain", "badge": "🔗 5+5+5 回扣", "preAudioLine": "L14", "stem": "写完室外灯谜和室内家宴两对画面后，L15 怎么用 5+5+5 三拍子一句回扣阿克苏？", "explain": "5+5+5 三拍子：For me, that is Aksu: / two languages under one lantern, / and tangyuan with hometown fruit.", "opts": [{"text": "Going further west, we come to my hometown, Aksu, in Xinjiang.", "correct": false}, {"text": "Even thousands of miles west, we share the same bright moon and the same warm reunion.", "correct": false}, {"text": "Together, they create a joyful atmosphere throughout the festival.", "correct": false}, {"text": "For me, that is Aksu: two languages under one lantern, and tangyuan with hometown fruit.", "correct": true}]}, {"id": "Q16", "lineId": "L16", "partKey": "p2", "qType": "listen", "badge": "🎧 压轴收官", "preAudioLine": "L16", "stem": "听 L16 原声，全稿最后一句如何收官并自然递给下一棒总结？Even thousands of miles west, ________.", "explain": "压轴收官：same bright moon（同赏明月）+ same warm reunion（共享团圆），正好递球给下一棒讲「家庭团圆」！", "opts": [{"text": "we enjoy bright red lanterns and exciting folk performances", "correct": false}, {"text": "we celebrate ancient Silk Road stories with sweet hot tea", "correct": false}, {"text": "we share the same bright moon and the same warm reunion", "correct": true}, {"text": "we welcome spring with colorful lanterns and local fruit", "correct": false}]}];
+const FULL_AUDIO = {"p1_100": "audio/full_p1_100.mp3?v=golden16_1222", "p1_085": "audio/full_p1_085.mp3?v=golden16_1222", "p2_100": "audio/full_p2_100.mp3?v=golden16_1222", "p2_085": "audio/full_p2_085.mp3?v=golden16_1222"};
 const P1_CUE = "接第 1 棒 \"...hope and happiness.\"";
 const P2_CUE = "接第 5 棒 \"...northwest China.\"";
-const P1_META = "01–08 · 85w · 34s";
-const P2_META = "09–15 · 93w · 36s";
+const P1_META = "01–08 · 85w · 上台约 42s（示范 34s）";
+const P2_META = "09–16 · 120w · 上台约 60s（示范 44s）";
 const P1_SLOW = "0:40";
-const P2_SLOW = "0:42";
+const P2_SLOW = "0:52";
 
-const STORE_KEY = 'lantern_slim15_v1';
+const STORE_KEY = 'lantern_golden16_v1';
 const player = document.getElementById('player');
 
 function loadState() {
@@ -353,10 +346,10 @@ function showToast(msg) {
 }
 
 function updateMetrics() {
-  document.getElementById('m-done').textContent = STATE.doneLines.length + '/15';
+  document.getElementById('m-done').textContent = STATE.doneLines.length + '/16';
   document.getElementById('m-combo').textContent = STATE.combo;
   const qOk = QUIZ.filter(q => STATE.q[q.id] && STATE.q[q.id].ok).length;
-  document.getElementById('nt-q').textContent = qOk + '/15';
+  document.getElementById('nt-q').textContent = qOk + '/16';
 }
 
 function clearPlayingUI() {
@@ -470,7 +463,7 @@ function toggleOnlyTodo() {
   onlyTodo = !onlyTodo;
   const b = document.getElementById('btnOnlyTodo');
   b.classList.toggle('pri', onlyTodo);
-  b.textContent = onlyTodo ? '显示全部 15 句' : '只看未熟';
+  b.textContent = onlyTodo ? '显示全部 16 句' : '只看未熟';
   renderTab1();
 }
 
@@ -503,7 +496,7 @@ function renderTab1() {
       curPart = x.partKey;
       h += curPart === 'p1'
         ? `<div class="part-hd"><h2>Part 1 · 传统习俗（Traditional Customs）</h2><span>${P1_META}</span></div>`
-        : `<div class="part-hd"><h2>Part 2 · 家乡阿克苏（My Hometown, Aksu）</h2><span>${P2_META}</span></div>`;
+        : `<div class="part-hd"><h2>Part 2 · 家乡阿克苏（4 对对称接龙）</h2><span>${P2_META}</span></div>`;
     }
     const ipaHtml = x.ipa ? `<span class="l-ipa">${esc(x.ipa)}</span>` : '';
     const isPlay = curRowId === x.id && !player.paused;
@@ -526,20 +519,20 @@ function renderTab1() {
   }
   if (h) {
     h += `<div class="end-cap">
-      <span>共 15 句到此为止 · 共 178 词</span>
+      <span>共 16 句到此为止 · 205 词 · 上台约 1:42</span>
       <span style="display:flex;gap:8px">
-        <button type="button" class="btn" onclick="setTab('t2')">去刷 15 题四选一 →</button>
+        <button type="button" class="btn" onclick="setTab('t2')">去刷 16 题四选一 →</button>
         <button type="button" class="btn pri" onclick="setTab('t3')">去纯中文盲背 →</button>
       </span>
     </div>`;
   } else {
-    h = '<div class="strip">15 句已全部标熟！直接点「03 纯中文盲背」整段顺一遍即可。</div>';
+    h = '<div class="strip">16 句已全部标熟！直接点「03 纯中文盲背」整段顺一遍即可。</div>';
   }
   wrap.innerHTML = h;
   wrap.classList.toggle('blur-en', blurEn);
 }
 
-/* TAB 2: 15 题四选一 */
+/* TAB 2: 16 题四选一 */
 function setQFilter(f) { qFilter = f; qSessionKeep.clear(); renderTab2(); }
 function answerQuiz(qid, optIdx, isCorrect) {
   qSessionKeep.add(qid);
@@ -561,7 +554,7 @@ function resetOneQuiz(qid) {
 function resetAllQuiz() {
   STATE.q = {}; STATE.combo = 0; qSessionKeep.clear();
   saveState(); updateMetrics(); renderTab2();
-  showToast('已重置 15 题');
+  showToast('已重置 16 题');
 }
 
 function renderTab2() {
@@ -578,15 +571,15 @@ function renderTab2() {
   });
 
   let h = `<div class="filter-strip">
-    <button type="button" class="f-tab ${qFilter==='all'?'on':''}" onclick="setQFilter('all')">全部 15 题<span class="fc">${qOkCnt}/15</span></button>
+    <button type="button" class="f-tab ${qFilter==='all'?'on':''}" onclick="setQFilter('all')">全部 16 题<span class="fc">${qOkCnt}/16</span></button>
     <button type="button" class="f-tab ${qFilter==='p1'?'on':''}" onclick="setQFilter('p1')">Part 1<span class="fc">01–08</span></button>
-    <button type="button" class="f-tab ${qFilter==='p2'?'on':''}" onclick="setQFilter('p2')">Part 2<span class="fc">09–15</span></button>
+    <button type="button" class="f-tab ${qFilter==='p2'?'on':''}" onclick="setQFilter('p2')">Part 2<span class="fc">09–16</span></button>
     <button type="button" class="f-tab ${qFilter==='wrong'?'on':''}" onclick="setQFilter('wrong')">📕 只刷错题<span class="fc">${qWrongCnt}</span></button>
     <button type="button" class="btn ghost" style="margin-left:auto" onclick="resetAllQuiz()">↺ 重置</button>
   </div>`;
 
   if (!list.length) {
-    root.innerHTML = h + `<div class="strip">当前筛选下没有题目！<button type="button" class="btn" style="margin-left:10px" onclick="setQFilter('all')">看全部 15 题</button></div>`;
+    root.innerHTML = h + `<div class="strip">当前筛选下没有题目！<button type="button" class="btn" style="margin-left:10px" onclick="setQFilter('all')">看全部 16 题</button></div>`;
     return;
   }
 
@@ -682,7 +675,7 @@ function renderTab3() {
     <div class="bar-group">
       <button type="button" class="btn pri" onclick="playClip(FULL_AUDIO.p1_100, this)">▶ 整段 P1 (34s)</button>
       <button type="button" class="btn" onclick="playClip(FULL_AUDIO.p1_085, this)">P1 慢 (${P1_SLOW})</button>
-      <button type="button" class="btn pri" onclick="playClip(FULL_AUDIO.p2_100, this)">▶ 整段 P2 (36s)</button>
+      <button type="button" class="btn pri" onclick="playClip(FULL_AUDIO.p2_100, this)">▶ 整段 P2 (44s)</button>
       <button type="button" class="btn" onclick="playClip(FULL_AUDIO.p2_085, this)">P2 慢 (${P2_SLOW})</button>
       <button type="button" class="btn ghost" onclick="stopAudio()">■ 停</button>
     </div>
@@ -700,8 +693,8 @@ function renderTab3() {
     if (x.partKey !== curPart) {
       curPart = x.partKey;
       h += curPart === 'p1'
-        ? `<div class="part-hd"><h2>Part 1 · 盲背（01–08 · 34s）</h2><span>${esc(P1_CUE)}</span></div>`
-        : `<div class="part-hd"><h2>Part 2 · 盲背（09–15 · 36s）</h2><span>${esc(P2_CUE)}</span></div>`;
+        ? `<div class="part-hd"><h2>Part 1 · 盲背（01–08 · 上台约 42s）</h2><span>${esc(P1_CUE)}</span></div>`
+        : `<div class="part-hd"><h2>Part 2 · 盲背（09–16 · 上台约 60s）</h2><span>${esc(P2_CUE)}</span></div>`;
     }
     const open = !!blindOpen[x.id];
     h += `<div class="blind-row ${isDone ? 'is-mastered' : ''}" id="blind-row-${x.id}">
