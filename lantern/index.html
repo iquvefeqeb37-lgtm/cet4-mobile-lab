@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>元宵节 15 句脱稿精刷台 · 化学英×四级五维引擎（262 词）</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2312346B'/%3E%3Ctext x='14' y='20' font-size='15' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E">
+<title>元宵 15 句极简背诵（178 词 · 共 70 秒）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2312346B'/%3E%3Ctext x='14' y='20' font-size='15' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3E15%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --paper: #FFFFFF;
@@ -16,7 +16,6 @@
     --line-strong: #CBD5E1;
     --line-dark: #14191E;
     --navy: #12346B;
-    --accent: #1D4ED8;
     --accent-tint: #F4F8FF;
     --red: #8C2D19;
     --red-tint: #FDF6F5;
@@ -24,7 +23,6 @@
     --teal-tint: #F1FBF8;
     --warn: #8A4F00;
     --warn-tint: #FFFBF0;
-    --mark: #FFF08A;
     --sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
     --serif: Georgia, "Times New Roman", serif;
     --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
@@ -34,56 +32,47 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--paper); color: var(--body);
-    font-family: var(--sans); font-size: 15.5px; line-height: 1.72;
+    font-family: var(--sans); font-size: 15.5px; line-height: 1.7;
     -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
     overflow-x: clip;
   }
 
-  /* 顶部极简开放杂志眉标 + 5 模式单行吸顶切换（纯白底、零卡片、零阴影） */
+  /* 顶部极简眉标 + 3 标签切换（纯白、零卡片、零阴影） */
   .site-head {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(255, 255, 255, 0.97);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(8px);
     border-top: 3px solid var(--navy);
     border-bottom: 1px solid var(--line);
   }
-  .head-inner {
-    max-width: 960px; margin: 0 auto; padding: 10px 18px 0;
-  }
+  .head-inner { max-width: 880px; margin: 0 auto; padding: 9px 16px 0; }
   .brand-row {
-    display: flex; align-items: baseline; gap: 10px 16px; flex-wrap: wrap;
-    padding-bottom: 9px; border-bottom: 1px solid #EEF2F6;
+    display: flex; align-items: baseline; gap: 8px 14px; flex-wrap: wrap;
+    padding-bottom: 8px; border-bottom: 1px solid #EEF2F6;
   }
-  .brand-title {
-    margin: 0; font-size: 17.5px; font-weight: 800; color: var(--navy); letter-spacing: 0.2px;
-  }
-  .brand-sub { font-size: 12.2px; color: var(--muted); font-family: var(--mono); }
+  .brand-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); }
+  .brand-sub { font-size: 12px; color: var(--muted); font-family: var(--mono); }
   .head-right {
     margin-left: auto; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap;
     font-size: 12.6px; color: var(--sub);
   }
-  .metric-item { white-space: nowrap; font-family: var(--mono); }
-  .metric-item b { color: var(--navy); font-weight: 800; }
-  .metric-item.m-combo b { color: var(--red); }
-  .metric-item.m-done b { color: var(--teal); }
-  .metric-item.m-wrong b { color: var(--red); }
+  .metric { white-space: nowrap; font-family: var(--mono); }
+  .metric b { color: var(--teal); font-weight: 800; }
+  .metric.m-combo b { color: var(--red); }
   .nav-back {
-    font-size: 12.6px; font-weight: 700; color: var(--navy);
+    font-size: 12.5px; font-weight: 700; color: var(--navy);
     text-decoration: none; border-bottom: 1px solid #CBD5E1; padding-bottom: 1px;
     white-space: nowrap;
   }
   .nav-back:hover { color: var(--red); border-bottom-color: var(--red); }
 
-  .top-nav {
-    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
-    -webkit-overflow-scrolling: touch; padding: 1px 0 0;
-  }
+  .top-nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
   .top-nav::-webkit-scrollbar { display: none; }
   .nav-tab {
     position: relative; appearance: none; border: 0; background: transparent;
     color: var(--muted); font: inherit; font-size: 14px; font-weight: 600;
     padding: 9px 12px 10px; min-height: 40px; cursor: pointer; white-space: nowrap;
-    display: inline-flex; align-items: center; gap: 5px; transition: color 0.14s;
+    display: inline-flex; align-items: center; gap: 5px;
   }
   .nav-tab:hover { color: var(--navy); }
   .nav-tab.on { color: var(--navy); font-weight: 800; }
@@ -94,120 +83,62 @@
   .nav-num { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
   .nav-tab.on .nav-num { color: var(--red); }
   .nav-cnt { font-family: var(--mono); font-size: 11px; color: var(--teal); font-weight: 700; }
-  .nav-cnt.hot { color: var(--red); }
 
-  /* 主内容区：纯白开放纸面（零卡片盒、零灰框） */
-  main {
-    max-width: 960px; margin: 0 auto; padding: 18px 18px 88px;
-    background: var(--paper);
-  }
+  main { max-width: 880px; margin: 0 auto; padding: 14px 16px 56px; background: var(--paper); }
   .panel { display: none; }
   .panel.on { display: block; }
 
-  /* 轻提示条（极细左色条 + 极淡底色，绝无四周硬框） */
-  .strip {
-    padding: 9px 14px; margin: 10px 0 14px; font-size: 13.8px; line-height: 1.68;
-    border-left: 2.5px solid var(--navy); background: var(--accent-tint); color: var(--ink);
-  }
-  .strip.red { border-left-color: var(--red); background: var(--red-tint); }
-  .strip.ok { border-left-color: var(--teal); background: var(--teal-tint); color: #0B4F4A; }
-  .strip.bad { border-left-color: var(--red); background: var(--red-tint); color: #6E1712; }
-  .strip.warn { border-left-color: #B45309; background: var(--warn-tint); color: #5C3800; }
-
   .handoff-line {
-    padding: 7px 0 7px 12px; margin: 0 0 12px;
+    padding: 6px 0 6px 11px; margin: 0 0 10px;
     border-left: 2.5px solid var(--red);
-    font-size: 13.5px; color: var(--sub); line-height: 1.6;
+    font-size: 13.4px; color: var(--sub); line-height: 1.58;
   }
   .handoff-line b { color: var(--ink); font-family: var(--serif); }
 
-  /* 轻量控制条（仅细横线分隔，无堆砌按钮盒） */
   .calm-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px 14px; padding: 9px 0 10px;
+    gap: 8px 12px; padding: 8px 0 9px;
     border-top: 1px solid var(--line); border-bottom: 1.5px solid var(--line-dark);
-    margin: 10px 0 12px;
+    margin: 6px 0 8px;
   }
-  .bar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .bar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 
   .btn {
     appearance: none; border: 1px solid var(--line-strong); background: #FFFFFF;
-    color: var(--ink); font: inherit; font-size: 13px; font-weight: 600;
-    padding: 5px 11px; min-height: 34px; border-radius: 2px; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 4px; transition: border-color 0.12s, color 0.12s, background 0.12s;
+    color: var(--ink); font: inherit; font-size: 12.8px; font-weight: 600;
+    padding: 4px 10px; min-height: 33px; border-radius: 2px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
   }
   .btn:hover:not(:disabled) { border-color: var(--navy); color: var(--navy); background: var(--accent-tint); }
-  .btn:disabled { opacity: 0.42; cursor: default; }
   .btn.pri { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
   .btn.pri:hover:not(:disabled) { background: #1B4587; color: #FFFFFF; border-color: #1B4587; }
-  .btn.red-on { background: var(--red); color: #FFFFFF; border-color: var(--red); }
-  .btn.red-on:hover:not(:disabled) { background: #732312; color: #FFFFFF; }
-  .btn.is-playing { background: var(--red) !important; color: #FFFFFF !important; border-color: var(--red) !important; }
-  .btn.teal-on { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
-  .btn.sm { padding: 3px 9px; min-height: 30px; font-size: 12.4px; }
+  .btn.red-on, .btn.is-playing { background: var(--red) !important; color: #FFFFFF !important; border-color: var(--red) !important; }
   .btn.ghost { border-color: transparent; background: transparent; color: var(--sub); padding: 4px 6px; }
   .btn.ghost:hover { color: var(--red); background: transparent; border-color: transparent; }
 
-  .filter-strip {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
-    padding: 6px 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
-    font-size: 13.4px;
-  }
-  .f-tab {
-    appearance: none; border: 0; border-bottom: 2px solid transparent; background: transparent;
-    color: var(--muted); font: inherit; font-weight: 600; padding: 4px 2px; min-height: 32px;
-    cursor: pointer; white-space: nowrap;
-  }
-  .f-tab:hover { color: var(--navy); }
-  .f-tab.on { color: var(--navy); font-weight: 800; border-bottom-color: var(--red); }
-  .f-tab .fc { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-left: 3px; }
-  .f-tab.on .fc { color: var(--red); }
-
-  /* 记忆总线图（2行纯白SVG + 窄屏纯文字折叠） */
-  .map-fig {
-    margin: 8px 0 14px; padding: 6px 0 4px;
-    border-top: 1.5px solid var(--line-dark); border-bottom: 1.5px solid var(--line-dark);
-  }
-  .bus-svg { display: block; width: 100%; height: auto; background: #FFFFFF; font-family: var(--sans); }
-  .bus-jump { cursor: pointer; }
-  .bus-jump:hover text { opacity: 0.72; }
-  .mobile-route {
-    display: none; border-top: 1.5px solid var(--line-dark); border-bottom: 1.5px solid var(--line-dark);
-    padding: 9px 0; margin: 8px 0 12px; font-size: 13.4px;
-  }
-  .mobile-route summary { font-weight: 800; color: var(--ink); cursor: pointer; }
-  .mr-list { margin: 6px 0 0; padding: 0; list-style: none; }
-  .mr-list li { padding: 6px 0; border-top: 1px solid #F0F2F5; cursor: pointer; }
-  .mr-list li b { color: var(--red); font-family: var(--mono); margin-right: 6px; }
-
-  /* 分部标题 */
   .part-hd {
-    margin: 22px 0 2px; padding-bottom: 6px; border-bottom: 1.5px solid var(--line-dark);
+    margin: 18px 0 2px; padding-bottom: 5px; border-bottom: 1.5px solid var(--line-dark);
     display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
-  .part-hd h2 { margin: 0; font-size: 15.2px; font-weight: 800; color: var(--navy); }
+  .part-hd h2 { margin: 0; font-size: 14.8px; font-weight: 800; color: var(--navy); }
   .part-hd span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
-  /* =========================================================
-     Tab 1: 逐句磨耳朵 & 模糊偷看（化学英精读法）
-     ========================================================= */
+  /* Tab 1: 15 句精简跟读（无卡片、无多余说明、15 句结束即止） */
   .l-row {
-    padding: 15px 4px 14px; border-bottom: 1px solid var(--line);
-    scroll-margin-top: 112px; transition: padding-left 0.14s ease, background 0.14s ease;
+    padding: 13px 4px 12px; border-bottom: 1px solid var(--line);
+    transition: padding-left 0.12s ease, background 0.12s ease;
   }
-  .l-row.is-mastered { border-left: 2.5px solid var(--teal); padding-left: 12px; background: #FAFEFC; }
-  .l-row.is-playing { border-left: 2.5px solid var(--red); padding-left: 12px; background: #FFF9F8; }
-  .l-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;
-  }
-  .l-meta { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+  .l-row.is-mastered { border-left: 2.5px solid var(--teal); padding-left: 11px; background: #FAFEFC; }
+  .l-row.is-playing { border-left: 2.5px solid var(--red); padding-left: 11px; background: #FFF9F8; }
+  .l-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+  .l-meta { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .l-num { font-family: var(--mono); font-size: 12.6px; font-weight: 800; color: var(--red); }
-  .l-cue { font-size: 13px; font-weight: 600; color: var(--sub); }
-  .l-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .l-cue { font-size: 12.8px; font-weight: 600; color: var(--sub); }
+  .l-acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .act-btn {
     appearance: none; background: transparent; border: 1px solid transparent;
-    padding: 3px 8px; min-height: 32px; border-radius: 2px;
-    font: inherit; font-size: 13px; font-weight: 700; color: var(--sub); cursor: pointer;
+    padding: 3px 8px; min-height: 31px; border-radius: 2px;
+    font: inherit; font-size: 12.8px; font-weight: 700; color: var(--sub); cursor: pointer;
     white-space: nowrap;
   }
   .act-btn:hover { border-color: var(--line-strong); color: var(--navy); }
@@ -216,210 +147,102 @@
   .act-btn.is-playing { color: #FFFFFF; background: var(--red); border-color: var(--red); }
 
   .l-en {
-    font-family: var(--serif); font-size: 18.8px; line-height: 1.62; color: var(--ink);
-    margin: 3px 0 6px; transition: filter 0.14s ease;
+    font-family: var(--serif); font-size: 18.4px; line-height: 1.58; color: var(--ink);
+    margin: 2px 0 5px; transition: filter 0.12s ease;
   }
-  .l-en b {
-    font-weight: 700; color: var(--navy);
-    border-bottom: 1.5px solid rgba(18, 52, 107, 0.24);
-    cursor: pointer; padding-bottom: 1px;
-  }
-  .l-en b:hover { border-bottom-color: var(--red); color: var(--red); }
-  .l-zh-wrap {
-    font-size: 14px; color: var(--sub); line-height: 1.62;
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
-    transition: filter 0.14s ease;
-  }
-  .l-ipa { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .peek-tip {
-    display: none; font-size: 11.8px; color: var(--red); font-family: var(--mono);
-    margin-left: 6px; font-weight: 600;
-  }
+  .l-en b { font-weight: 700; color: var(--navy); border-bottom: 1.5px solid rgba(18, 52, 107, 0.22); cursor: pointer; }
+  .l-zh-wrap { font-size: 13.8px; color: var(--sub); line-height: 1.58; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .l-ipa { font-family: var(--mono); font-size: 11.8px; color: var(--muted); }
+  .peek-tip { display: none; font-size: 11.5px; color: var(--red); font-family: var(--mono); }
 
-  /* 化学英核心模糊遮罩偷看 (.blur-en / .blur-zh / .peek) */
   .blur-en .l-en { filter: blur(6.5px); user-select: none; cursor: pointer; }
   .blur-en .peek-tip { display: inline; }
-  .blur-zh .l-zh-txt { filter: blur(6px); user-select: none; cursor: pointer; }
-  .l-row.peek .l-en, .l-row.peek .l-zh-txt { filter: none !important; }
+  .l-row.peek .l-en { filter: none !important; }
 
-  /* =========================================================
-     Tab 2: 逐词精刷四选一（化学英 .wc-stage × 四级听音辨义）
-     ========================================================= */
-  .wc-prog-track { height: 3px; background: #EAEFF5; width: 100%; margin: 8px 0 12px; overflow: hidden; }
-  .wc-prog-fill { height: 100%; background: var(--navy); transition: width 0.2s ease; }
-  .wc-nav-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 8px 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  .end-cap {
+    margin-top: 16px; padding-top: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 13px; color: var(--muted);
   }
-  .wc-stage { max-width: 820px; margin: 0 auto; padding: 18px 0 10px; }
-  .wc-word-head { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .wc-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+
+  /* Tab 2: 15 题四选一（化学英 × 四级防断片，1 句 1 题） */
+  .filter-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    padding: 4px 0 9px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+    font-size: 13.2px;
+  }
+  .f-tab {
+    appearance: none; border: 0; border-bottom: 2px solid transparent; background: transparent;
+    color: var(--muted); font: inherit; font-weight: 600; padding: 4px 2px; min-height: 32px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .f-tab.on { color: var(--navy); font-weight: 800; border-bottom-color: var(--red); }
+  .f-tab .fc { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-left: 3px; }
+  .f-tab.on .fc { color: var(--red); }
+
+  .strip {
+    padding: 8px 12px; margin: 8px 0 12px; font-size: 13.5px; line-height: 1.62;
+    border-left: 2.5px solid var(--teal); background: var(--teal-tint); color: #0B4F4A;
+  }
   .tag {
-    display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    display: inline-block; font-family: var(--mono); font-size: 11.4px; font-weight: 700;
     padding: 1px 7px; color: var(--navy); background: #EEF3FA;
   }
   .tag.red { background: var(--red-tint); color: var(--red); }
-  .tag.ok { background: var(--teal-tint); color: var(--teal); }
   .tag.warn { background: var(--warn-tint); color: var(--warn); }
-  .wc-word-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .wc-word-en {
-    font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--navy);
-    line-height: 1.25; letter-spacing: 0.2px;
-  }
-  .wc-word-pos { font-family: var(--serif); font-style: italic; font-size: 15.5px; color: var(--muted); }
-  .wc-ipa-big { font-family: var(--mono); font-size: 14.2px; color: var(--sub); margin-top: 6px; }
-  .wc-audio-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-  .wc-quiz-area { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
-  .wc-quiz-q {
-    font-size: 14.2px; color: var(--sub); margin-bottom: 11px;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  }
-  .wc-reveal-area { padding: 16px 0 8px; }
-  .wc-sec-lbl {
-    font-family: var(--mono); font-size: 11.8px; font-weight: 800; color: var(--navy);
-    letter-spacing: 0.5px; margin: 12px 0 4px;
-  }
-  .wc-mean-big { font-size: 18px; font-weight: 800; color: var(--teal); margin: 4px 0 6px; }
-  .wc-sent-en { font-family: var(--serif); font-size: 16.5px; line-height: 1.72; color: var(--ink); margin: 4px 0; }
-  .wc-sent-zh { font-size: 14px; color: var(--sub); margin: 2px 0 6px; }
-  .wc-foot-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line);
-  }
-  .wc-list-row {
-    display: grid; grid-template-columns: 28% 24% 36% 12%; gap: 10px; align-items: baseline;
-    padding: 11px 6px; border-bottom: 1px solid #EDF1F6;
-  }
-  .wc-list-row.done { border-left: 2.5px solid var(--teal); padding-left: 10px; }
-  .wc-list-row.wrong { border-left: 2.5px solid var(--red); padding-left: 10px; }
-
-  mark { background: var(--mark); color: #111111; padding: 0 3px; font-weight: 700; }
-
-  /* =========================================================
-     Tab 3: 15 句真四选一防断片题流（化学英 .q-item / .q-opts）
-     ========================================================= */
-  .q-item { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+  .q-item { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
   .q-item.is-ok { border-left: 2.5px solid var(--teal); padding-left: 12px; }
   .q-item.is-bad { border-left: 2.5px solid var(--red); padding-left: 12px; }
-  .q-meta {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    font-size: 12.4px; color: var(--muted); margin-bottom: 6px;
-  }
-  .q-stem { font-size: 15.2px; line-height: 1.72; color: var(--ink); font-weight: 600; margin-bottom: 11px; }
-  .q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .q-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .q-stem { font-size: 15px; line-height: 1.65; color: var(--ink); font-weight: 600; margin-bottom: 10px; }
+  .q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
   .q-opt {
     text-align: left; background: #FFFFFF; border: 1px solid var(--line-strong);
-    border-radius: 2px; padding: 9px 12px; min-height: 42px;
-    font: inherit; font-size: 14.2px; color: var(--ink); cursor: pointer;
-    line-height: 1.55; transition: border-color 0.12s, background 0.12s;
+    border-radius: 2px; padding: 9px 11px; min-height: 40px;
+    font-family: var(--serif); font-size: 14.6px; color: var(--ink); cursor: pointer; line-height: 1.5;
   }
-  .q-opt.en-opt { font-family: var(--serif); font-size: 14.8px; }
   .q-opt:hover:not(:disabled) { border-color: var(--navy); background: var(--accent-tint); }
   .q-opt.correct { border-color: var(--teal); background: var(--teal-tint); color: #0B5C55; font-weight: 700; }
   .q-opt.wrong { border-color: var(--red); background: var(--red-tint); color: var(--red); }
-  .q-opt:disabled { cursor: default; opacity: 0.96; }
+  .q-opt:disabled { cursor: default; }
   .q-fb {
-    margin-top: 11px; padding: 10px 14px; font-size: 13.8px; line-height: 1.7;
+    margin-top: 10px; padding: 9px 12px; font-size: 13.4px; line-height: 1.65;
     border-left: 2.5px solid var(--teal); background: var(--teal-tint);
   }
   .q-fb.bad { border-left-color: var(--red); background: var(--red-tint); }
-  .q-fb-en { font-family: var(--serif); font-size: 15.2px; color: var(--ink); margin: 5px 0 3px; }
-  .q-fb-zh { font-size: 13.4px; color: var(--sub); }
+  .q-fb-en { font-family: var(--serif); font-size: 15px; color: var(--ink); margin: 4px 0 2px; }
 
-  /* =========================================================
-     Tab 4: 核心骨架手打拼写检验（化学英 .drill-row / .kw-chip）
-     ========================================================= */
-  .drill-row {
-    padding: 15px 4px 16px; border-bottom: 1px solid var(--line);
-    transition: padding-left 0.14s ease;
-  }
-  .drill-row.is-pass { border-left: 2.5px solid var(--teal); padding-left: 12px; background: #FAFEFC; }
-  .dr-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    margin-bottom: 5px;
-  }
-  .dr-zh { font-size: 14.4px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-  .dr-frame { font-family: var(--serif); font-size: 16.4px; line-height: 1.72; color: var(--sub); margin-bottom: 8px; }
-  .dr-blank {
-    display: inline-block; font-family: var(--mono); font-size: 12.2px; font-weight: 700;
-    color: var(--red); border-bottom: 1.5px dashed var(--red); padding: 0 6px; margin: 0 2px;
-  }
-  .dr-blank.hit { color: var(--teal); border-bottom: 1.5px solid var(--teal); }
-  .dr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .kw-chip {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-family: var(--mono); font-size: 12.2px; padding: 2px 8px;
-    border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--sub);
-    border-radius: 2px; transition: all 0.12s;
-  }
-  .kw-chip.hit {
-    background: var(--teal-tint); border-color: var(--teal); color: var(--teal); font-weight: 700;
-  }
-  .dr-inp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .dr-inp {
-    flex: 1 1 280px; font-family: var(--serif); font-size: 15px; padding: 7px 10px;
-    min-height: 38px; border: 1px solid var(--line-strong); border-radius: 2px;
-    background: #FFFFFF; color: var(--ink);
-  }
-  .dr-inp:focus { outline: none; border-color: var(--navy); }
-  .dr-inp.pass { border-color: var(--teal); background: var(--teal-tint); }
-  .dr-ans {
-    display: none; margin-top: 8px; padding: 8px 12px;
-    border-left: 2.5px solid var(--navy); background: var(--accent-tint);
-    font-family: var(--serif); font-size: 15px; line-height: 1.65; color: var(--ink);
-  }
-  .dr-ans.open { display: block; }
-
-  /* =========================================================
-     Tab 5: 上台盲背验收（纯中文提词 → 脱稿顺一遍）
-     ========================================================= */
-  .blind-row {
-    padding: 15px 4px 15px; border-bottom: 1px solid var(--line);
-    transition: padding-left 0.14s ease;
-  }
-  .blind-row.is-mastered { border-left: 2.5px solid var(--teal); padding-left: 12px; background: #FAFEFC; }
-  .blind-row.is-playing { border-left: 2.5px solid var(--red); padding-left: 12px; background: #FFF9F8; }
-  .blind-zh { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.62; margin: 4px 0 3px; }
-  .blind-hint { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  /* Tab 3: 纯中文盲背（15 句） */
+  .blind-row { padding: 13px 4px 13px; border-bottom: 1px solid var(--line); }
+  .blind-row.is-mastered { border-left: 2.5px solid var(--teal); padding-left: 11px; background: #FAFEFC; }
+  .blind-row.is-playing { border-left: 2.5px solid var(--red); padding-left: 11px; background: #FFF9F8; }
+  .blind-zh { font-size: 15.8px; font-weight: 700; color: var(--ink); margin: 3px 0 7px; }
   .blind-toggle {
-    padding: 8px 12px; border-left: 2px dashed var(--red);
-    color: var(--sub); font-size: 13.6px; cursor: pointer; user-select: none;
-    transition: background 0.12s;
+    padding: 6px 10px; border-left: 2px dashed var(--red);
+    color: var(--sub); font-size: 13.2px; cursor: pointer; user-select: none;
   }
   .blind-toggle:hover { background: var(--red-tint); color: var(--red); }
-  .blind-en {
-    display: none; margin-top: 8px; padding: 8px 0 2px 12px;
-    border-left: 2.5px solid var(--navy);
-  }
+  .blind-en { display: none; margin-top: 7px; padding: 6px 0 2px 11px; border-left: 2.5px solid var(--navy); }
   .blind-en.open { display: block; }
-  .timer-readout {
-    font-family: var(--mono); font-size: 13.5px; font-weight: 800; color: var(--red);
-    min-width: 52px; text-align: center;
-  }
+  .timer-readout { font-family: var(--mono); font-size: 13.2px; font-weight: 800; color: var(--red); min-width: 48px; text-align: center; }
 
-  /* 轻反馈浮标（纯白细边条，零阴影） */
   .toast-line {
-    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
     z-index: 90; background: var(--navy); color: #FFFFFF;
-    font-family: var(--mono); font-size: 12.8px; font-weight: 700;
-    padding: 7px 16px; border-radius: 2px; opacity: 0; pointer-events: none;
-    transition: opacity 0.18s ease;
+    font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+    padding: 6px 14px; border-radius: 2px; opacity: 0; pointer-events: none; transition: opacity 0.16s;
   }
   .toast-line.show { opacity: 1; }
 
-  @media (max-width: 720px) {
+  @media (max-width: 700px) {
     .q-opts { grid-template-columns: 1fr; }
-    .wc-list-row { grid-template-columns: 1fr; gap: 4px; }
-    .wc-word-en { font-size: 25px; }
   }
-  @media (max-width: 560px) {
-    .head-inner, main { padding-left: 14px; padding-right: 14px; }
-    .map-fig { display: none; }
-    .mobile-route { display: block; }
-    .l-en { font-size: 17.6px; }
-    .brand-title { font-size: 16px; }
-    .nav-tab { padding: 9px 9px 10px; font-size: 13.4px; }
+  @media (max-width: 540px) {
+    .head-inner, main { padding-left: 13px; padding-right: 13px; }
+    .l-en { font-size: 17.2px; }
+    .brand-title { font-size: 15.8px; }
+    .nav-tab { padding: 9px 9px 10px; font-size: 13.5px; }
   }
 </style>
 </head>
@@ -430,308 +253,112 @@
 <header class="site-head">
   <div class="head-inner">
     <div class="brand-row">
-      <h1 class="brand-title">元宵节 15 句脱稿精刷台</h1>
-      <span class="brand-sub">262w · Part 1 (42s) + Part 2 (56s)</span>
+      <h1 class="brand-title">元宵 15 句极简背诵</h1>
+      <span class="brand-sub">178w · P1 34s + P2 36s</span>
       <div class="head-right">
-        <span class="metric-item">⚡ <b id="m-xp">0</b> XP</span>
-        <span class="metric-item m-combo">🔥 <b id="m-combo">0</b> 连击</span>
-        <span class="metric-item m-done">✓ 已熟 <b id="m-done">0/15</b></span>
-        <span class="metric-item m-wrong">📕 错题 <b id="m-wrong">0</b></span>
-        <a class="nav-back" href="../final1229/">看期末汉语学黑盒 →</a>
+        <span class="metric">✓ 已熟 <b id="m-done">0/15</b></span>
+        <span class="metric m-combo">🔥 连击 <b id="m-combo">0</b></span>
+        <a class="nav-back" href="../final1229/">期末学黑盒 →</a>
       </div>
     </div>
-    <nav class="top-nav" id="topNav">
-      <button type="button" class="nav-tab on" data-tab="t1" onclick="setTab('t1')"><span class="nav-num">01</span>逐句磨耳朵</button>
-      <button type="button" class="nav-tab" data-tab="t2" onclick="setTab('t2')"><span class="nav-num">02</span>逐词四选一 <span class="nav-cnt" id="nt-wc">0/18</span></button>
-      <button type="button" class="nav-tab" data-tab="t3" onclick="setTab('t3')"><span class="nav-num">03</span>防断片四选一 <span class="nav-cnt" id="nt-q">0/15</span></button>
-      <button type="button" class="nav-tab" data-tab="t4" onclick="setTab('t4')"><span class="nav-num">04</span>骨架手打 <span class="nav-cnt" id="nt-dr">0/15</span></button>
-      <button type="button" class="nav-tab" data-tab="t5" onclick="setTab('t5')"><span class="nav-num">05</span>上台盲背</button>
+    <nav class="top-nav">
+      <button type="button" class="nav-tab on" data-tab="t1" onclick="setTab('t1')"><span class="nav-num">01</span>15 句跟读</button>
+      <button type="button" class="nav-tab" data-tab="t2" onclick="setTab('t2')"><span class="nav-num">02</span>四选一防断片 <span class="nav-cnt" id="nt-q">0/15</span></button>
+      <button type="button" class="nav-tab" data-tab="t3" onclick="setTab('t3')"><span class="nav-num">03</span>纯中文盲背</button>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- =========================================================
-       TAB 1: 逐句磨耳朵 & 模糊偷看（化学英精读法）
-       ========================================================= -->
+  <!-- TAB 1: 15 句精简跟读（只有 15 句，15 句之后没有任何额外内容） -->
   <section id="panel-t1" class="panel on">
-    <div class="handoff-line">接棒暗号：第 1 棒说完 <b>"...hope and happiness."</b> → 接 Part 1（01–08，42s） ｜ 第 5 棒说完 <b>"...northwest China."</b> → 接 Part 2（09–15，56s）</div>
-
-    <figure class="map-fig">
-      <svg class="bus-svg" viewBox="0 0 820 430" role="img" aria-label="元宵节 15 句脱稿记忆总线图" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="lb-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0.6 1.4 L 9.2 5 L 0.6 8.6 z" fill="#14191E"/></marker>
-          <marker id="lb-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0.6 1.4 L 9.2 5 L 0.6 8.6 z" fill="#8C2D19"/></marker>
-          <marker id="lb-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0.6 1.4 L 9.2 5 L 0.6 8.6 z" fill="#0F766E"/></marker>
-        </defs>
-        <rect width="820" height="430" fill="#FFFFFF"/>
-        <text x="14" y="21" font-size="11" font-weight="700" fill="#8C2D19">MEMORY BUS · 点任意分支直跳该句</text>
-        <text x="806" y="21" font-size="11" font-weight="600" fill="#64748B" text-anchor="end">Part 1 (106w) + Part 2 (156w)</text>
-        <line x1="14" y1="30" x2="806" y2="30" stroke="#CBD5E1" stroke-width="1"/>
-        <line x1="14" y1="30" x2="74" y2="30" stroke="#8C2D19" stroke-width="2.2"/>
-
-        <line x1="14" y1="172" x2="146" y2="172" stroke="#14191E" stroke-width="2.4"/>
-        <line x1="14" y1="177" x2="146" y2="177" stroke="#14191E" stroke-width="0.9"/>
-        <text x="80" y="206" font-size="18.5" font-weight="800" fill="#14191E" text-anchor="middle">元宵 15 句</text>
-        <text x="80" y="228" font-size="12.5" font-weight="700" fill="#8C2D19" text-anchor="middle">Part 1 + Part 2</text>
-        <text x="80" y="246" font-size="11" fill="#64748B" text-anchor="middle">106w + 156w</text>
-        <line x1="14" y1="258" x2="146" y2="258" stroke="#14191E" stroke-width="0.9"/>
-        <line x1="14" y1="263" x2="146" y2="263" stroke="#14191E" stroke-width="2.4"/>
-        <line x1="146" y1="217" x2="182" y2="217" stroke="#14191E" stroke-width="2"/>
-        <circle cx="182" cy="217" r="3.6" fill="#14191E"/>
-
-        <g class="bus-jump" onclick="jumpToLine('L01')">
-          <path d="M 182 217 C 210 217, 208 62, 236 62" fill="none" stroke="#14191E" stroke-width="1.5" marker-end="url(#lb-ink)"/>
-          <text x="246" y="59" font-size="13.2" font-weight="800" fill="#14191E">01–03 · 赏红灯</text>
-          <text x="370" y="59" font-size="12.2" font-weight="700" fill="#0F766E">appreciating lanterns</text>
-          <text x="806" y="59" font-size="11" font-weight="600" fill="#64748B" text-anchor="end">Part 1 · 始</text>
-          <text x="258" y="78" font-size="11.8" fill="#475569">↳ 街道/公园/古建装点各形色灯 ｜ 红灯三寓意：幸福、好运、繁荣</text>
-          <line x1="246" y1="89" x2="806" y2="89" stroke="#EEF2F6" stroke-width="1"/>
-        </g>
-        <g class="bus-jump" onclick="jumpToLine('L04')">
-          <path d="M 182 217 C 210 217, 208 112, 236 112" fill="none" stroke="#14191E" stroke-width="1.5" marker-end="url(#lb-ink)"/>
-          <text x="246" y="109" font-size="13.2" font-weight="800" fill="#14191E">04–06 · 猜灯谜</text>
-          <text x="370" y="109" font-size="12.2" font-weight="700" fill="#0F766E">solving lantern riddles</text>
-          <text x="806" y="109" font-size="11" font-weight="600" fill="#64748B" text-anchor="end">Part 1</text>
-          <text x="258" y="128" font-size="11.8" fill="#475569">↳ 写小纸条挂灯下 → 游人猜谜 → combines entertainment with wisdom</text>
-          <line x1="246" y1="139" x2="806" y2="139" stroke="#EEF2F6" stroke-width="1"/>
-        </g>
-        <g class="bus-jump" onclick="jumpToLine('L07')">
-          <path d="M 182 217 C 210 217, 208 162, 236 162" fill="none" stroke="#14191E" stroke-width="1.5" marker-end="url(#lb-ink)"/>
-          <text x="246" y="159" font-size="13.2" font-weight="800" fill="#14191E">07–08 · 民俗收尾</text>
-          <text x="370" y="159" font-size="12.2" font-weight="700" fill="#0F766E">folk performances</text>
-          <text x="806" y="159" font-size="11" font-weight="600" fill="#64748B" text-anchor="end">Part 1 · 终</text>
-          <text x="258" y="178" font-size="11.8" fill="#475569">↳ 舞龙 + 舞狮 + 传统民乐 → Together, joyful atmosphere</text>
-          <line x1="246" y1="191" x2="806" y2="191" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
-        </g>
-        <g class="bus-jump" onclick="jumpToLine('L09')">
-          <path d="M 182 217 C 210 217, 208 216, 236 216" fill="none" stroke="#8C2D19" stroke-width="1.7" marker-end="url(#lb-red)"/>
-          <text x="246" y="213" font-size="13.2" font-weight="800" fill="#8C2D19">09–10 · 丝路绿洲</text>
-          <text x="370" y="213" font-size="12.2" font-weight="700" fill="#14191E">Further west · Aksu</text>
-          <text x="806" y="213" font-size="11" font-weight="700" fill="#8C2D19" text-anchor="end">Part 2 · 始</text>
-          <text x="258" y="232" font-size="11.8" fill="#475569">↳ 天山南麓古丝路绿洲 → 名字意为 "white water"（雪峰融水滋养）</text>
-          <line x1="246" y1="243" x2="806" y2="243" stroke="#EEF2F6" stroke-width="1"/>
-        </g>
-        <g class="bus-jump" onclick="jumpToLine('L11')">
-          <path d="M 182 217 C 210 217, 208 268, 236 268" fill="none" stroke="#8C2D19" stroke-width="2" marker-end="url(#lb-red)"/>
-          <line x1="242" y1="252" x2="242" y2="288" stroke="#8C2D19" stroke-width="2.6"/>
-          <text x="252" y="265" font-size="13.2" font-weight="800" fill="#8C2D19">11–12 · 一灯双文</text>
-          <text x="370" y="265" font-size="12.2" font-weight="700" fill="#14191E">two scripts side by side</text>
-          <text x="806" y="265" font-size="11" font-weight="700" fill="#8C2D19" text-anchor="end">高光 1</text>
-          <text x="258" y="284" font-size="11.8" font-weight="600" fill="#14191E">↳ 暖红灯笼摇曳，汉字 + 维吾尔文双语谜条 ｜ 邻/老/幼凑近递提示欢笑</text>
-          <line x1="246" y1="295" x2="806" y2="295" stroke="#EEF2F6" stroke-width="1"/>
-        </g>
-        <g class="bus-jump" onclick="jumpToLine('L13')">
-          <path d="M 182 217 C 210 217, 208 320, 236 320" fill="none" stroke="#8C2D19" stroke-width="2" marker-end="url(#lb-red)"/>
-          <line x1="242" y1="304" x2="242" y2="340" stroke="#8C2D19" stroke-width="2.6"/>
-          <text x="252" y="317" font-size="13.2" font-weight="800" fill="#8C2D19">13 · 室内丰产桌</text>
-          <text x="370" y="317" font-size="12.2" font-weight="700" fill="#14191E">Back indoors · Aksu bounty</text>
-          <text x="806" y="317" font-size="11" font-weight="700" fill="#8C2D19" text-anchor="end">高光 2</text>
-          <text x="258" y="336" font-size="11.8" font-weight="600" fill="#14191E">↳ 甜汤圆 + 热茶 + 阿克苏三宝：手捏薄皮核桃 / 宝石红枣 / 脆冰糖心苹果</text>
-          <line x1="246" y1="347" x2="806" y2="347" stroke="#EEF2F6" stroke-width="1"/>
-        </g>
-        <g class="bus-jump" onclick="jumpToLine('L14')">
-          <path d="M 182 217 C 210 217, 208 372, 236 372" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#lb-teal)"/>
-          <text x="246" y="369" font-size="13.2" font-weight="800" fill="#0F766E">14–15 · 双线收官</text>
-          <text x="370" y="369" font-size="12.2" font-weight="700" fill="#0F766E">shared traditions + distinct flavor</text>
-          <text x="806" y="369" font-size="11" font-weight="700" fill="#0F766E" text-anchor="end">Part 2 · 终</text>
-          <text x="258" y="388" font-size="11.8" fill="#475569">↳ 一灯双文 + 汤圆配绿洲丰产 → 新疆一夜兼蓄共通传统与土地风味</text>
-        </g>
-      </svg>
-    </figure>
-
-    <details class="mobile-route" open>
-      <summary>15 句脱稿记忆总线（轻点直跳）</summary>
-      <ul class="mr-list">
-        <li onclick="jumpToLine('L01')"><b>01–03</b>赏红灯：街/园/古建 + 幸福/好运/繁荣</li>
-        <li onclick="jumpToLine('L04')"><b>04–06</b>猜灯谜：写纸挂灯 + 娱乐与智慧</li>
-        <li onclick="jumpToLine('L07')"><b>07–08</b>民俗收尾：龙/狮/民乐 → 欢庆氛围</li>
-        <li onclick="jumpToLine('L09')"><b>09–10</b>丝路绿洲：天山南麓阿克苏 · 名「白水」</li>
-        <li onclick="jumpToLine('L11')"><b>11–12</b>一灯双文：汉字+维吾尔文谜条 · 邻老幼欢笑</li>
-        <li onclick="jumpToLine('L13')"><b>13</b>室内丰产：汤圆+茶+手捏核桃/红枣/冰糖心苹果</li>
-        <li onclick="jumpToLine('L14')"><b>14–15</b>双线收官：双文+丰产 → 共通传统与土地风味</li>
-      </ul>
-    </details>
-
+    <div class="handoff-line">接棒暗号：第 1 棒说完 <b>"...hope and happiness."</b> → 接 Part 1（01–08，34s） ｜ 第 5 棒说完 <b>"...northwest China."</b> → 接 Part 2（09–15，36s）</div>
     <div class="calm-bar">
       <div class="bar-group">
-        <button type="button" class="btn sm" id="btnLoopP1" onclick="startLoop('p1')">🔁 连播 Part 1</button>
-        <button type="button" class="btn sm" id="btnLoopP2" onclick="startLoop('p2')">🔁 连播 Part 2</button>
-        <button type="button" class="btn sm" id="btnLoopSpd" onclick="toggleLoopSpeed()" title="切换连播语速">语速 1.0×</button>
-        <button type="button" class="btn sm ghost" onclick="stopAudio()">■ 停</button>
+        <button type="button" class="btn" id="btnLoopP1" onclick="startLoop('p1')">▶ 连播 P1</button>
+        <button type="button" class="btn" id="btnLoopP2" onclick="startLoop('p2')">▶ 连播 P2</button>
+        <button type="button" class="btn" id="btnLoopSpd" onclick="toggleLoopSpeed()">1.0×</button>
+        <button type="button" class="btn ghost" onclick="stopAudio()">■ 停</button>
       </div>
       <div class="bar-group">
-        <button type="button" class="btn sm" id="btnBlurEn" onclick="toggleBlur('en')">🙈 遮英文（轻点偷看）</button>
-        <button type="button" class="btn sm" id="btnBlurZh" onclick="toggleBlur('zh')">🙈 遮中文</button>
-        <button type="button" class="btn sm" id="btnOnlyTodo" onclick="toggleOnlyUnmastered()">只看未熟</button>
+        <button type="button" class="btn" id="btnBlurEn" onclick="toggleBlurEn()">🙈 遮英文（轻点偷看）</button>
+        <button type="button" class="btn" id="btnOnlyTodo" onclick="toggleOnlyTodo()">只看未熟</button>
       </div>
     </div>
-
     <div id="t1-list"></div>
   </section>
 
-  <!-- =========================================================
-       TAB 2: 逐词精刷四选一（化学英 WordCamp × 四级听音辨义）
-       ========================================================= -->
+  <!-- TAB 2: 15 题四选一防断片（化学英×四级） -->
   <section id="panel-t2" class="panel">
     <div id="t2-root"></div>
   </section>
 
-  <!-- =========================================================
-       TAB 3: 15 句真四选一防断片题流（化学英样式二 · 15 题全覆盖）
-       ========================================================= -->
+  <!-- TAB 3: 纯中文盲背（15 句） -->
   <section id="panel-t3" class="panel">
     <div id="t3-root"></div>
-  </section>
-
-  <!-- =========================================================
-       TAB 4: 核心骨架手打拼写检验（化学英样式四 · .kw-chip 实时点亮）
-       ========================================================= -->
-  <section id="panel-t4" class="panel">
-    <div id="t4-root"></div>
-  </section>
-
-  <!-- =========================================================
-       TAB 5: 上台盲背验收（纯中文提词 → 脱稿顺一遍）
-       ========================================================= -->
-  <section id="panel-t5" class="panel">
-    <div id="t5-root"></div>
   </section>
 </main>
 
 <div class="toast-line" id="toastLine"></div>
 
 <script>
-const LINES = [{"idx": 1, "id": "L01", "partKey": "p1", "en": "One of the most popular traditions of the Lantern Festival is appreciating lanterns.", "marked": "One of the most <b>popular traditions<\/b> of the Lantern Festival is <b>appreciating lanterns<\/b>.", "zh": "元宵节最受欢迎的传统之一，就是赏花灯。", "cue": "总起：赏花灯", "blindHint": "开篇定调：最受欢迎传统之一 → 赏花灯", "ipa": "traditions /trəˈdɪʃənz/ · appreciating /əˈpriːʃieɪtɪŋ/", "a100": "audio/l01_100.mp3", "a085": "audio/l01_085.mp3", "kws": ["popular traditions", "appreciating lanterns"], "frame": "One of the most <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> of the Lantern Festival is <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span>."}, {"idx": 2, "id": "L02", "partKey": "p1", "en": "On this special night, streets, parks and ancient buildings are decorated with lanterns of different shapes and colors.", "marked": "On this <b>special night<\/b>, streets, parks and <b>ancient buildings<\/b> are decorated with lanterns of <b>different shapes and colors<\/b>.", "zh": "在这个特别的夜晚，街道、公园和古建筑都装点着各种形状和颜色的灯笼。", "cue": "三地装点花灯", "blindHint": "三处地点并列（街 / 园 / 古建）→ 装点各形各色灯笼", "ipa": "ancient /ˈeɪnʃənt/ · decorated /ˈdekəreɪtɪd/", "a100": "audio/l02_100.mp3", "a085": "audio/l02_085.mp3", "kws": ["ancient buildings", "decorated", "shapes and colors"], "frame": "On this special night, streets, parks and <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> are <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> with lanterns of different <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span>."}, {"idx": 3, "id": "L03", "partKey": "p1", "en": "Red lanterns are especially popular because red symbolizes happiness, good luck and prosperity in Chinese culture.", "marked": "<b>Red lanterns<\/b> are especially popular because red <b>symbolizes<\/b> happiness, good luck and <b>prosperity<\/b> in Chinese culture.", "zh": "红灯笼尤其受欢迎，因为红色在中国文化中象征着幸福、好运与繁荣。", "cue": "红灯三寓意", "blindHint": "聚焦红灯 → 三个并列寓意（幸福 / 好运 / 繁荣）", "ipa": "symbolizes /ˈsɪmbəlaɪzɪz/ · prosperity /prɑːˈsperəti/", "a100": "audio/l03_100.mp3", "a085": "audio/l03_085.mp3", "kws": ["symbolizes", "happiness", "prosperity"], "frame": "Red lanterns are especially popular because red <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span>, good luck and <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> in Chinese culture."}, {"idx": 4, "id": "L04", "partKey": "p1", "en": "Another interesting tradition is solving lantern riddles.", "marked": "Another <b>interesting tradition<\/b> is <b>solving lantern riddles<\/b>.", "zh": "另一个有趣的传统是猜灯谜。", "cue": "切入：猜灯谜", "blindHint": "短句换气切话题 → 另一个有趣传统是猜灯谜", "ipa": "riddles /ˈrɪdlz/", "a100": "audio/l04_100.mp3", "a085": "audio/l04_085.mp3", "kws": ["interesting tradition", "solving lantern riddles"], "frame": "Another <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> is <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span>."}, {"idx": 5, "id": "L05", "partKey": "p1", "en": "People write riddles on small pieces of paper and hang them under lanterns.", "marked": "People <b>write riddles<\/b> on small pieces of paper and <b>hang them<\/b> under lanterns.", "zh": "人们把谜语写在小纸条上，挂在灯笼下面。", "cue": "写纸挂灯下", "blindHint": "两个连续动作 → 写谜语在小纸条上 + 挂在灯笼下", "ipa": "", "a100": "audio/l05_100.mp3", "a085": "audio/l05_085.mp3", "kws": ["write riddles", "pieces of paper", "hang them"], "frame": "People <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> on small <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> and <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> under lanterns."}, {"idx": 6, "id": "L06", "partKey": "p1", "en": "Visitors try to guess the answers. This activity combines entertainment with traditional Chinese wisdom.", "marked": "Visitors try to <b>guess the answers<\/b>. This activity <b>combines entertainment<\/b> with traditional Chinese <b>wisdom<\/b>.", "zh": "游人试着猜出答案。这项活动将娱乐与中国传统智慧融为一体。", "cue": "猜谜=娱乐+智慧", "blindHint": "两小句连读 → 游人试猜答案；活动融合娱乐与传统中国智慧", "ipa": "combines /kəmˈbaɪnz/ · entertainment /ˌentərˈteɪnmənt/ · wisdom /ˈwɪzdəm/", "a100": "audio/l06_100.mp3", "a085": "audio/l06_085.mp3", "kws": ["guess the answers", "entertainment", "wisdom"], "frame": "Visitors try to <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span>. This activity combines <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> with traditional Chinese <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span>."}, {"idx": 7, "id": "L07", "partKey": "p1", "en": "There are also exciting folk performances, such as dragon dances, lion dances and traditional music performances.", "marked": "There are also exciting <b>folk performances<\/b>, such as <b>dragon dances, lion dances<\/b> and traditional <b>music performances<\/b>.", "zh": "街头还有精彩的民俗表演，比如舞龙、舞狮和传统音乐演奏。", "cue": "民俗三表演", "blindHint": "民俗表演三件套 → 舞龙 + 舞狮 + 传统音乐演奏", "ipa": "folk /foʊk/ · performances /pərˈfɔːrmənsɪz/", "a100": "audio/l07_100.mp3", "a085": "audio/l07_085.mp3", "kws": ["folk performances", "dragon dances", "lion dances"], "frame": "There are also exciting <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span>, such as <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span>, <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> and traditional music performances."}, {"idx": 8, "id": "L08", "partKey": "p1", "en": "Together, they create a joyful atmosphere throughout the festival.", "marked": "Together, they create a <b>joyful atmosphere<\/b> throughout the festival.", "zh": "它们共同为整个节日营造出欢乐喜庆的氛围。", "cue": "收尾：欢庆氛围", "blindHint": "Part 1 微笑收尾 → 共同营造贯穿整个节日的欢乐氛围", "ipa": "atmosphere /ˈætməsfɪr/ · throughout /θruːˈaʊt/", "a100": "audio/l08_100.mp3", "a085": "audio/l08_085.mp3", "kws": ["Together", "joyful atmosphere", "throughout"], "frame": "<span class=\"dr-blank\" data-idx=\"0\">[1]<\/span>, they create a <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> the festival."}, {"idx": 9, "id": "L09", "partKey": "p2", "en": "Further west along the ancient Silk Road, my hometown of Aksu sits in Xinjiang at the southern foot of the Tianshan Mountains.", "marked": "<b>Further west<\/b> along the ancient <b>Silk Road<\/b>, my hometown of <b>Aksu<\/b> sits in Xinjiang at the southern foot of the <b>Tianshan Mountains<\/b>.", "zh": "沿着古丝绸之路继续向西，我的家乡阿克苏坐落在新疆天山南麓。", "cue": "西行丝路→阿克苏", "blindHint": "顺着西北继续向西 → 古丝路 → 家乡阿克苏 → 新疆天山南麓", "ipa": "Further /ˈfɜːrðər/ · southern /ˈsʌðərn/", "a100": "audio/l09_100.mp3", "a085": "audio/l09_085.mp3", "kws": ["Further west", "Silk Road", "southern foot"], "frame": "<span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> along the ancient <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span>, my hometown of Aksu sits in Xinjiang at the <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> of the Tianshan Mountains."}, {"idx": 10, "id": "L10", "partKey": "p2", "en": "It is a historic oasis whose name means \"white water,\" fed by snowmelt from the peaks above.", "marked": "It is a <b>historic oasis<\/b> whose name means <b>\"white water,\"<\/b> fed by <b>snowmelt<\/b> from the peaks above.", "zh": "这是一座历史悠久的绿洲之城，名字意为“白水”，由群峰之上的融雪滋养而生。", "cue": "绿洲名「白水」", "blindHint": "揭秘城市身世 → 历史绿洲 + 名字意为「白水」+ 群峰融雪滋养", "ipa": "oasis /oʊˈeɪsɪs/ · snowmelt /ˈsnoʊmelt/", "a100": "audio/l10_100.mp3", "a085": "audio/l10_085.mp3", "kws": ["historic oasis", "white water", "snowmelt"], "frame": "It is a <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> whose name means \"<span class=\"dr-blank\" data-idx=\"1\">[2]<\/span>,\" fed by <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> from the peaks above."}, {"idx": 11, "id": "L11", "partKey": "p2", "en": "On Lantern Festival night, warm red lanterns sway above our winter streets, hung with paper riddle slips in two scripts side by side — neat Chinese characters paired with flowing Uyghur writing.", "marked": "On Lantern Festival night, warm red lanterns <b>sway<\/b> above our winter streets, hung with paper riddle slips in <b>two scripts side by side<\/b> — <b>neat Chinese characters<\/b> paired with <b>flowing Uyghur writing<\/b>.", "zh": "元宵夜里，暖红的灯笼在冬日街巷上空轻轻摇曳，垂挂着的灯谜纸条并排写着两种文字——工整的汉字配着流畅的维吾尔文。", "cue": "红灯+汉维双文谜条", "blindHint": "高光 1（长句拆两拍）：暖红灯笼冬街摇曳 → 挂双文纸条（工整汉字 + 流畅维吾尔文）", "ipa": "sway /sweɪ/ · scripts /skrɪpts/ · Uyghur /ˈwiːɡər/", "a100": "audio/l11_100.mp3", "a085": "audio/l11_085.mp3", "kws": ["sway", "two scripts", "Uyghur"], "frame": "On Lantern Festival night, warm red lanterns <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> above our winter streets, hung with paper riddle slips in <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> side by side — neat Chinese characters paired with flowing <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> writing."}, {"idx": 12, "id": "L12", "partKey": "p2", "en": "Neighbors, elders, and children lean close under the glow, trading hints and laughing together.", "marked": "<b>Neighbors, elders, and children<\/b> <b>lean close<\/b> under the glow, <b>trading hints<\/b> and laughing together.", "zh": "邻里、长辈与孩子们在暖光下凑近细看，彼此递着提示，欢笑声此起彼伏。", "cue": "邻里长辈孩童欢笑", "blindHint": "镜头切人物：邻里 / 长辈 / 孩童 → 暖光下凑近 → 递提示一起笑", "ipa": "elders /ˈeldərz/ · lean /liːn/", "a100": "audio/l12_100.mp3", "a085": "audio/l12_085.mp3", "kws": ["elders", "lean close", "trading hints"], "frame": "Neighbors, <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span>, and children <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> under the glow, <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span> and laughing together."}, {"idx": 13, "id": "L13", "partKey": "p2", "en": "Back indoors, steaming bowls of sweet tangyuan sit on the family table beside fragrant hot tea and Aksu's famous bounty: thin-shelled walnuts you crack by hand, ruby-red dates, and crisp honey-core apples.", "marked": "<b>Back indoors<\/b>, steaming bowls of <b>sweet tangyuan<\/b> sit on the family table beside <b>fragrant hot tea<\/b> and Aksu's famous <b>bounty<\/b>: <b>thin-shelled walnuts<\/b> you crack by hand, <b>ruby-red dates<\/b>, and crisp <b>honey-core apples<\/b>.", "zh": "回到室内，热气腾腾的甜汤圆摆上家宴餐桌，身旁是清香的热茶与阿克苏远近闻名的丰饶物产：徒手就能捏开的薄皮核桃、宝石般红润的大枣，还有脆甜的冰糖心苹果。", "cue": "室内：汤圆+茶+三宝", "blindHint": "高光 2（长句拆三拍）：回室内 → 甜汤圆 + 芳香热茶 → 阿克苏三宝（手捏薄皮核桃 / 宝石红枣 / 脆冰糖心苹果）", "ipa": "fragrant /ˈfreɪɡrənt/ · bounty /ˈbaʊnti/ · walnuts /ˈwɔːlnʌts/ · ruby /ˈruːbi/", "a100": "audio/l13_100.mp3", "a085": "audio/l13_085.mp3", "kws": ["bounty", "walnuts", "honey-core apples"], "frame": "Back indoors, steaming bowls of sweet tangyuan sit on the family table beside fragrant hot tea and Aksu's famous <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span>: thin-shelled <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> you crack by hand, ruby-red dates, and crisp <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span>."}, {"idx": 14, "id": "L14", "partKey": "p2", "en": "For me, that is the heart of Aksu's Lantern Festival: two scripts under one lantern, and classic tangyuan beside our oasis harvest.", "marked": "For me, that is the <b>heart<\/b> of Aksu's Lantern Festival: <b>two scripts under one lantern<\/b>, and classic tangyuan beside our <b>oasis harvest<\/b>.", "zh": "对我而言，这便是阿克苏元宵节最动人的内核：一盏花灯下两种文字相映，经典汤圆与绿洲丰产同席。", "cue": "内核：双文+绿洲丰产", "blindHint": "双线金句回扣：对我而言这就是阿克苏元宵的内核 → 一灯双文 + 经典汤圆配绿洲丰产", "ipa": "harvest /ˈhɑːrvɪst/", "a100": "audio/l14_100.mp3", "a085": "audio/l14_085.mp3", "kws": ["heart", "two scripts", "oasis harvest"], "frame": "For me, that is the <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> of Aksu's Lantern Festival: <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> under one lantern, and classic tangyuan beside our <span class=\"dr-blank\" data-idx=\"2\">[3]<\/span>."}, {"idx": 15, "id": "L15", "partKey": "p2", "en": "Here in Xinjiang, a single evening holds both shared traditions and the distinct flavor of our land.", "marked": "Here in <b>Xinjiang<\/b>, a single evening holds both <b>shared traditions<\/b> and the <b>distinct flavor<\/b> of our land.", "zh": "在新疆，同一个元宵夜，既承载着共通的传统，也盛满了属于我们这片土地的独特风味。", "cue": "收官：共通+土地风味", "blindHint": "大气收官：在新疆，同一个夜晚兼蓄「共通传统」与「这片土地的独特风味」", "ipa": "distinct /dɪˈstɪŋkt/ · flavor /ˈfleɪvər/", "a100": "audio/l15_100.mp3", "a085": "audio/l15_085.mp3", "kws": ["shared traditions", "distinct flavor"], "frame": "Here in Xinjiang, a single evening holds both <span class=\"dr-blank\" data-idx=\"0\">[1]<\/span> and the <span class=\"dr-blank\" data-idx=\"1\">[2]<\/span> of our land."}];
+const LINES = [{"idx": 1, "id": "L01", "partKey": "p1", "cue": "总起：赏花灯", "en": "One of the most popular traditions of the festival is enjoying lanterns.", "marked": "One of the most <b>popular traditions<\/b> of the festival is <b>enjoying lanterns<\/b>.", "zh": "元宵节最受欢迎的传统之一，就是赏花灯。", "ipa": "traditions /trəˈdɪʃənz/", "a100": "audio/l01_100.mp3?v=slim15_1222", "a085": "audio/l01_085.mp3?v=slim15_1222"}, {"idx": 2, "id": "L02", "partKey": "p1", "cue": "三地彩灯", "en": "On this night, streets, parks, and ancient buildings are decorated with colorful lanterns.", "marked": "On this night, <b>streets, parks, and ancient buildings<\/b> are <b>decorated<\/b> with colorful lanterns.", "zh": "这天夜里，街道、公园和古建筑都装点着彩灯。", "ipa": "ancient /ˈeɪnʃənt/ · decorated /ˈdekəreɪtɪd/", "a100": "audio/l02_100.mp3?v=slim15_1222", "a085": "audio/l02_085.mp3?v=slim15_1222"}, {"idx": 3, "id": "L03", "partKey": "p1", "cue": "红灯三寓意", "en": "Red lanterns are especially popular, because red means happiness, good luck, and prosperity.", "marked": "<b>Red lanterns<\/b> are especially popular, because red means <b>happiness, good luck, and prosperity<\/b>.", "zh": "红灯笼尤其受欢迎，因为红色代表幸福、好运和繁荣。", "ipa": "prosperity /prɑːˈsperəti/", "a100": "audio/l03_100.mp3?v=slim15_1222", "a085": "audio/l03_085.mp3?v=slim15_1222"}, {"idx": 4, "id": "L04", "partKey": "p1", "cue": "切入：猜灯谜", "en": "Another interesting tradition is solving lantern riddles.", "marked": "Another <b>interesting tradition<\/b> is <b>solving lantern riddles<\/b>.", "zh": "另一个有趣的传统是猜灯谜。", "ipa": "riddles /ˈrɪdlz/", "a100": "audio/l04_100.mp3?v=slim15_1222", "a085": "audio/l04_085.mp3?v=slim15_1222"}, {"idx": 5, "id": "L05", "partKey": "p1", "cue": "写纸挂灯下", "en": "People write riddles on paper slips and hang them under lanterns.", "marked": "People <b>write riddles<\/b> on paper slips and <b>hang them<\/b> under lanterns.", "zh": "人们把谜语写在纸条上，挂在灯笼下面。", "ipa": "", "a100": "audio/l05_100.mp3?v=slim15_1222", "a085": "audio/l05_085.mp3?v=slim15_1222"}, {"idx": 6, "id": "L06", "partKey": "p1", "cue": "娱乐+智慧", "en": "Guessing the answers combines fun with traditional Chinese wisdom.", "marked": "<b>Guessing the answers<\/b> combines <b>fun<\/b> with traditional Chinese <b>wisdom<\/b>.", "zh": "猜谜底将乐趣与中国传统智慧融为一体。", "ipa": "combines /kəmˈbaɪnz/ · wisdom /ˈwɪzdəm/", "a100": "audio/l06_100.mp3?v=slim15_1222", "a085": "audio/l06_085.mp3?v=slim15_1222"}, {"idx": 7, "id": "L07", "partKey": "p1", "cue": "民俗三表演", "en": "There are also dragon dances, lion dances, and traditional folk music.", "marked": "There are also <b>dragon dances<\/b>, <b>lion dances<\/b>, and traditional <b>folk music<\/b>.", "zh": "此外还有舞龙、舞狮和传统民乐。", "ipa": "folk /foʊk/", "a100": "audio/l07_100.mp3?v=slim15_1222", "a085": "audio/l07_085.mp3?v=slim15_1222"}, {"idx": 8, "id": "L08", "partKey": "p1", "cue": "Part 1 收尾", "en": "Together, they create a joyful atmosphere throughout the festival.", "marked": "<b>Together<\/b>, they create a <b>joyful atmosphere<\/b> throughout the festival.", "zh": "它们共同为整个节日营造出欢乐的氛围。", "ipa": "atmosphere /ˈætməsfɪr/", "a100": "audio/l08_100.mp3?v=slim15_1222", "a085": "audio/l08_085.mp3?v=slim15_1222"}, {"idx": 9, "id": "L09", "partKey": "p2", "cue": "向西→新疆阿克苏", "en": "Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "marked": "<b>Further west<\/b> in Xinjiang, my hometown <b>Aksu<\/b> sits <b>beneath<\/b> the Tianshan Mountains.", "zh": "再往西到新疆，我的家乡阿克苏坐落在天山脚下。", "ipa": "Further /ˈfɜːrðər/ · beneath /bɪˈniːθ/", "a100": "audio/l09_100.mp3?v=slim15_1222", "a085": "audio/l09_085.mp3?v=slim15_1222"}, {"idx": 10, "id": "L10", "partKey": "p2", "cue": "绿洲名「白水」", "en": "It is an ancient oasis, and its name means \"white water\" from snowmelt.", "marked": "It is an <b>ancient oasis<\/b>, and its name means <b>\"white water\"<\/b> from <b>snowmelt<\/b>.", "zh": "这是一座古老的绿洲，名字意为雪水融成的「白水」。", "ipa": "oasis /oʊˈeɪsɪs/ · snowmelt /ˈsnoʊmelt/", "a100": "audio/l10_100.mp3?v=slim15_1222", "a085": "audio/l10_085.mp3?v=slim15_1222"}, {"idx": 11, "id": "L11", "partKey": "p2", "cue": "高光1：汉维双语灯谜", "en": "On Lantern Festival night, our street riddles appear in both Chinese and Uyghur.", "marked": "On Lantern Festival night, our street riddles appear in <b>both Chinese and Uyghur<\/b>.", "zh": "元宵夜里，街头的灯谜同时用汉字和维吾尔文写就。", "ipa": "Uyghur /ˈwiːɡər/", "a100": "audio/l11_100.mp3?v=slim15_1222", "a085": "audio/l11_085.mp3?v=slim15_1222"}, {"idx": 12, "id": "L12", "partKey": "p2", "cue": "灯下人群欢笑", "en": "Neighbors, elders, and children gather under red lanterns, sharing hints and laughing together.", "marked": "<b>Neighbors, elders, and children<\/b> gather under red lanterns, <b>sharing hints<\/b> and laughing together.", "zh": "邻里、长辈和孩子聚在红灯下，互相递提示、一起欢笑。", "ipa": "elders /ˈeldərz/", "a100": "audio/l12_100.mp3?v=slim15_1222", "a085": "audio/l12_085.mp3?v=slim15_1222"}, {"idx": 13, "id": "L13", "partKey": "p2", "cue": "高光2：汤圆+茶+三宝", "en": "Back home, sweet tangyuan and hot tea sit beside Aksu's walnuts, red dates, and apples.", "marked": "<b>Back home<\/b>, sweet tangyuan and hot tea sit beside Aksu's <b>walnuts, red dates, and apples<\/b>.", "zh": "回到家，甜汤圆和热茶旁摆着阿克苏的核桃、红枣和苹果。", "ipa": "walnuts /ˈwɔːlnʌts/", "a100": "audio/l13_100.mp3?v=slim15_1222", "a085": "audio/l13_085.mp3?v=slim15_1222"}, {"idx": 14, "id": "L14", "partKey": "p2", "cue": "双线回扣", "en": "To me, Aksu means two languages under one lantern, and tangyuan with local fruit.", "marked": "To me, Aksu means <b>two languages under one lantern<\/b>, and <b>tangyuan with local fruit<\/b>.", "zh": "对我来说，阿克苏就是一盏灯下两种文字，一碗汤圆配满桌鲜果。", "ipa": "", "a100": "audio/l14_100.mp3?v=slim15_1222", "a085": "audio/l14_085.mp3?v=slim15_1222"}, {"idx": 15, "id": "L15", "partKey": "p2", "cue": "收官递棒", "en": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "marked": "In Xinjiang, one evening holds both <b>shared traditions<\/b> and our own <b>local flavor<\/b>.", "zh": "在新疆，同一个夜晚兼有共通的传统，也有我们自己的地方风味。", "ipa": "flavor /ˈfleɪvər/", "a100": "audio/l15_100.mp3?v=slim15_1222", "a085": "audio/l15_085.mp3?v=slim15_1222"}];
 const LINE_BY_ID = Object.fromEntries(LINES.map(x => [x.id, x]));
-const WORDCAMP = [{"id": "W01", "lineId": "L01", "partKey": "p1", "word": "appreciating", "pos": "v.-ing", "ipa": "/əˈpriːʃieɪtɪŋ/", "meaning": "欣赏、观赏（花灯）", "hook": "词根 ap-(向) + preci(价值，同 price) + -ate → 看出它的美与价值 = 欣赏。L01 收尾动作：is appreciating lanterns。", "opts": [{"text": "点亮、悬挂（灯笼）", "correct": false}, {"text": "欣赏、观赏（花灯）", "correct": true}, {"text": "制作、绘制（工艺品）", "correct": false}, {"text": "庆祝、纪念（节日）", "correct": false}]}, {"id": "W02", "lineId": "L02", "partKey": "p1", "word": "ancient", "pos": "adj.", "ipa": "/ˈeɪnʃənt/", "meaning": "古老的、古代的", "hook": "词源 anci-(在前面/早先) → 历史悠久的。全稿出现 2 次：L02 ancient buildings（古建筑）+ L09 ancient Silk Road（古丝绸之路）！", "opts": [{"text": "明亮的、耀眼的", "correct": false}, {"text": "热闹的、拥挤的", "correct": false}, {"text": "古老的、古代的", "correct": true}, {"text": "宏伟的、现代的", "correct": false}]}, {"id": "W03", "lineId": "L02", "partKey": "p1", "word": "decorated", "pos": "v. / adj.", "ipa": "/ˈdekəreɪtɪd/", "meaning": "装点、装饰（be decorated with）", "hook": "词根 decor-(饰物，同 decor 装潢) + -ate → 挂满饰物。L02 必背被动骨架：are decorated with lanterns of different shapes and colors。", "opts": [{"text": "连接、串联（be linked with）", "correct": false}, {"text": "照亮、点缀（be lit by）", "correct": false}, {"text": "包围、环绕（be surrounded by）", "correct": false}, {"text": "装点、装饰（be decorated with）", "correct": true}]}, {"id": "W04", "lineId": "L03", "partKey": "p1", "word": "symbolizes", "pos": "v.", "ipa": "/ˈsɪmbəlaɪzɪz/", "meaning": "象征、代表", "hook": "symbol(象征) + -ize(动词化) + -s(单数主语 red)。L03 因果枢纽：because red symbolizes 幸福、好运与繁荣；开口读清尾音 /-zɪz/。", "opts": [{"text": "吸引、汇聚", "correct": false}, {"text": "保护、守护", "correct": false}, {"text": "象征、代表", "correct": true}, {"text": "延续、传承", "correct": false}]}, {"id": "W05", "lineId": "L03", "partKey": "p1", "word": "prosperity", "pos": "n.", "ipa": "/prɑːˈsperəti/", "meaning": "繁荣、兴旺", "hook": "词根 pro-(向前) + sper(希望) + -ity → 充满向前希望的状态 = 繁荣。L03 三连击压轴词：happiness, good luck and prosperity。", "opts": [{"text": "和平、宁静", "correct": false}, {"text": "繁荣、兴旺", "correct": true}, {"text": "勇气、力量", "correct": false}, {"text": "团圆、和睦", "correct": false}]}, {"id": "W06", "lineId": "L04", "partKey": "p1", "word": "riddles", "pos": "n.", "ipa": "/ˈrɪdlz/", "meaning": "谜语、灯谜", "hook": "全稿核心道具出现 3 次：L04 solving lantern riddles → L05 write riddles on small pieces of paper → L11 paper riddle slips。", "opts": [{"text": "谜语、灯谜", "correct": true}, {"text": "祝福语、对联", "correct": false}, {"text": "故事、传说", "correct": false}, {"text": "诗句、歌谣", "correct": false}]}, {"id": "W07", "lineId": "L06", "partKey": "p1", "word": "entertainment", "pos": "n.", "ipa": "/ˌentərˈteɪnmənt/", "meaning": "娱乐、趣味消遣", "hook": "词根 enter-(在其中) + tain(留住) + -ment → 把观众留住的乐子 = 娱乐。L06 固定搭配：combines entertainment with traditional Chinese wisdom。", "opts": [{"text": "教育、启蒙", "correct": false}, {"text": "娱乐、趣味消遣", "correct": true}, {"text": "竞赛、比拼", "correct": false}, {"text": "仪式、礼节", "correct": false}]}, {"id": "W08", "lineId": "L06", "partKey": "p1", "word": "wisdom", "pos": "n.", "ipa": "/ˈwɪzdəm/", "meaning": "智慧、才智", "hook": "wise(明智的) + -dom(抽象名词后缀，同 freedom / kingdom)。L06 压轴词：traditional Chinese wisdom。", "opts": [{"text": "热情、活力", "correct": false}, {"text": "记忆、印象", "correct": false}, {"text": "智慧、才智", "correct": true}, {"text": "风俗、习惯", "correct": false}]}, {"id": "W09", "lineId": "L07", "partKey": "p1", "word": "folk performances", "pos": "n. phr.", "ipa": "/foʊk pərˈfɔːrmənsɪz/", "meaning": "民俗表演、民间演出", "hook": "发音提醒：folk 的 l 不发音，读 /foʊk/！L07 紧接 such as 三件套：dragon dances, lion dances and traditional music performances。", "opts": [{"text": "烟火秀、灯光展", "correct": false}, {"text": "花灯游行、夜间巡游", "correct": false}, {"text": "庙会市集、街头摊位", "correct": false}, {"text": "民俗表演、民间演出", "correct": true}]}, {"id": "W10", "lineId": "L08", "partKey": "p1", "word": "atmosphere", "pos": "n.", "ipa": "/ˈætməsfɪr/", "meaning": "氛围、气氛", "hook": "词根 atmo-(气息) + sphere(球体/场域) → 笼罩四周的气场 = 氛围。L08 Part 1 收尾：create a joyful atmosphere throughout the festival。", "opts": [{"text": "回忆、印象", "correct": false}, {"text": "风景、夜景", "correct": false}, {"text": "氛围、气氛", "correct": true}, {"text": "节拍、旋律", "correct": false}]}, {"id": "W11", "lineId": "L09", "partKey": "p2", "word": "southern", "pos": "adj.", "ipa": "/ˈsʌðərn/", "meaning": "南部的、南麓的", "hook": "发音陷阱！south 变形容词后元音收短读 /ˈsʌðərn/（绝不读 /saʊθ/）。L09 地理坐标：at the southern foot of the Tianshan Mountains。", "opts": [{"text": "北部的、高寒的", "correct": false}, {"text": "南部的、南麓的", "correct": true}, {"text": "东部的、沿海的", "correct": false}, {"text": "西部的、边疆的", "correct": false}]}, {"id": "W12", "lineId": "L10", "partKey": "p2", "word": "oasis", "pos": "n.", "ipa": "/oʊˈeɪsɪs/", "meaning": "绿洲", "hook": "重音在第二音节 /oʊˈeɪsɪs/！Part 2 阿克苏灵魂意象，首尾呼应 2 次：L10 historic oasis（历史绿洲）+ L14 oasis harvest（绿洲丰产）。", "opts": [{"text": "绿洲", "correct": true}, {"text": "峡谷、山谷", "correct": false}, {"text": "古镇、驿站", "correct": false}, {"text": "草原、牧场", "correct": false}]}, {"id": "W13", "lineId": "L11", "partKey": "p2", "word": "two scripts", "pos": "n. phr.", "ipa": "/tuː skrɪpts/", "meaning": "两种文字（汉字与维吾尔文）", "hook": "script = 书写文字体系（同 manuscript 手稿）。阿克苏第一高光，出现 2 次：L11 in two scripts side by side + L14 two scripts under one lantern！", "opts": [{"text": "两盏花灯、成对灯笼", "correct": false}, {"text": "两种文字（汉字与维吾尔文）", "correct": true}, {"text": "两首民歌、双声合唱", "correct": false}, {"text": "两段故事、民间传说", "correct": false}]}, {"id": "W14", "lineId": "L12", "partKey": "p2", "word": "trading hints", "pos": "v. phr.", "ipa": "/ˈtreɪdɪŋ hɪnts/", "meaning": "彼此递提示、交流猜谜线索", "hook": "画面记忆：trade(你来我往地交换) + hints(小提示) → 邻里老幼凑在灯下互相给暗示！L12：lean close under the glow, trading hints and laughing together。", "opts": [{"text": "排队领奖、核对谜底", "correct": false}, {"text": "交换礼物、互赠点心", "correct": false}, {"text": "彼此递提示、交流猜谜线索", "correct": true}, {"text": "轻声吟唱、拍手助兴", "correct": false}]}, {"id": "W15", "lineId": "L13", "partKey": "p2", "word": "bounty", "pos": "n.", "ipa": "/ˈbaʊnti/", "meaning": "丰饶物产、大自然的慷慨馈赠", "hook": "词源同 bonus(额外红利) → 大地慷慨赐予的丰饶物产。L13 冒号前的高光词，紧接阿克苏三宝：薄皮核桃 / 红枣 / 冰糖心苹果！", "opts": [{"text": "清甜香气、温暖气息", "correct": false}, {"text": "传统手艺、精巧工艺", "correct": false}, {"text": "家宴礼仪、待客之道", "correct": false}, {"text": "丰饶物产、大自然的慷慨馈赠", "correct": true}]}, {"id": "W16", "lineId": "L14", "partKey": "p2", "word": "oasis harvest", "pos": "n. phr.", "ipa": "/oʊˈeɪsɪs ˈhɑːrvɪst/", "meaning": "绿洲丰产、绿洲收获", "hook": "harvest = 丰收/收成。L14 用它优雅回收 L13 的核桃、红枣与冰糖心苹果，与 classic tangyuan 形成对称回扣！", "opts": [{"text": "丝路古迹、历史遗存", "correct": false}, {"text": "冬日暖灯、街巷夜景", "correct": false}, {"text": "绿洲丰产、绿洲收获", "correct": true}, {"text": "雪峰融水、清冽溪流", "correct": false}]}, {"id": "W17", "lineId": "L15", "partKey": "p2", "word": "shared traditions", "pos": "n. phr.", "ipa": "/ʃerd trəˈdɪʃənz/", "meaning": "共通的传统、共同传承的习俗", "hook": "L15 收官双核心前半拍：both shared traditions（呼应 Part 1 全国共赏灯/猜谜/吃汤圆）and the distinct flavor of our land。", "opts": [{"text": "古老的传说、神话故事", "correct": false}, {"text": "共通的传统、共同传承的习俗", "correct": true}, {"text": "新潮的庆典、现代娱乐", "correct": false}, {"text": "罕见的习俗、失传的仪式", "correct": false}]}, {"id": "W18", "lineId": "L15", "partKey": "p2", "word": "distinct", "pos": "adj.", "ipa": "/dɪˈstɪŋkt/", "meaning": "独特的、鲜明与众不同的", "hook": "词根 dis-(分开) + stinct(刺/标记) → 标记得清清楚楚、与众不同。L15 全稿最后收官词组：the distinct flavor of our land（属于我们土地的独特风味）。", "opts": [{"text": "独特的、鲜明与众不同的", "correct": true}, {"text": "遥远的、偏僻的", "correct": false}, {"text": "相似的、一致的", "correct": false}, {"text": "短暂的、难忘的", "correct": false}]}];
-const QUIZ = [{"id": "Q01", "lineId": "L01", "partKey": "p1", "qType": "chain", "badge": "🔗 接棒起头", "preAudioLine": "", "stem": "第 1 棒刚说完暗号 \"...hope and happiness.\"，轮到你无缝接起 Part 1 第一句，原稿开篇怎么说？", "explain": "记死开篇起手式：One of the most popular traditions of the Lantern Festival is appreciating lanterns.（先总起「赏花灯」，下一句再铺开夜景）。", "opts": [{"text": "On this special night, people gather in parks to enjoy colorful lanterns together.", "correct": false}, {"text": "The most ancient custom of the Lantern Festival is hanging red lanterns everywhere.", "correct": false}, {"text": "One of the most popular traditions of the Lantern Festival is appreciating lanterns.", "correct": true}, {"text": "Another interesting tradition of the Lantern Festival is solving lantern riddles.", "correct": false}]}, {"id": "Q02", "lineId": "L02", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补漏", "preAudioLine": "L02", "stem": "先点「听本句原声」，补全 L02 中被花灯装点的三个地点：On this special night, ________ are decorated with lanterns of different shapes and colors.", "explain": "画面由近及远三连拍：streets（街道）→ parks（公园）→ ancient buildings（古建筑），后接 are decorated with lanterns of different shapes and colors。", "opts": [{"text": "avenues, rivers and family courtyards", "correct": false}, {"text": "markets, bridges and historic temples", "correct": false}, {"text": "squares, gardens and traditional houses", "correct": false}, {"text": "streets, parks and ancient buildings", "correct": true}]}, {"id": "Q03", "lineId": "L03", "partKey": "p1", "qType": "detail", "badge": "🎯 精准表达", "preAudioLine": "", "stem": "L03 解释为什么红灯笼尤其受欢迎：because red symbolizes ________ in Chinese culture.（选出顺序与用词 100% 一致的原稿组合）", "explain": "红灯三寓意按节奏背：happiness（幸福）→ good luck（好运）→ prosperity（繁荣），三个词由日常到大气递进！", "opts": [{"text": "reunion, warmth and good fortune", "correct": false}, {"text": "joy, peace and family harmony", "correct": false}, {"text": "happiness, good luck and prosperity", "correct": true}, {"text": "good luck, wealth and bright hope", "correct": false}]}, {"id": "Q04", "lineId": "L04", "partKey": "p1", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L03", "stem": "你刚说完 L03（Red lanterns are especially popular because red symbolizes...），接下来怎么用一句短句换气、切入第二个传统？", "explain": "L04 是绝佳短句换气点（仅 7 词）！用 Another interesting tradition 呼应 L01 的 popular traditions，顺滑切入猜灯谜。", "opts": [{"text": "People write riddles on small pieces of paper and hang them under lanterns.", "correct": false}, {"text": "Another interesting tradition is solving lantern riddles.", "correct": true}, {"text": "Besides appreciating lanterns, families also eat sweet tangyuan at home.", "correct": false}, {"text": "There are also exciting folk performances across the streets.", "correct": false}]}, {"id": "Q05", "lineId": "L05", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补漏", "preAudioLine": "L05", "stem": "听 L05 原声，选出人们布置灯谜的两个完整动作短语：People write riddles on ________ and ________.", "explain": "动作画面极简：write riddles on small pieces of paper（写在小纸条上）→ and hang them under lanterns（挂在灯笼下面）。", "opts": [{"text": "small pieces of paper / hang them under lanterns", "correct": true}, {"text": "red silk ribbons / tie them onto lantern frames", "correct": false}, {"text": "colorful paper slips / attach them beside doorways", "correct": false}, {"text": "folded paper cards / place them inside lanterns", "correct": false}]}, {"id": "Q06", "lineId": "L06", "partKey": "p1", "qType": "detail", "badge": "🎯 精准表达", "preAudioLine": "", "stem": "游人试着猜出答案后，L06 点出这项活动把哪两样东西融为一体？This activity combines ________ with ________.", "explain": "经典双核升华：combines entertainment（娱乐）with traditional Chinese wisdom（中国传统智慧）。", "opts": [{"text": "excitement / ancient folk culture", "correct": false}, {"text": "entertainment / traditional Chinese wisdom", "correct": true}, {"text": "laughter / classic poetic beauty", "correct": false}, {"text": "fun games / family reunion spirit", "correct": false}]}, {"id": "Q07", "lineId": "L07", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补漏", "preAudioLine": "L07", "stem": "听 L07 原声，exciting folk performances 后面 such as 列举了哪三项表演？", "explain": "民俗三件套：dragon dances（舞龙）+ lion dances（舞狮）+ traditional music performances（传统音乐演奏）。", "opts": [{"text": "lion dances, shadow plays and folk opera singing", "correct": false}, {"text": "dragon dances, drum shows and lantern parades", "correct": false}, {"text": "dragon dances, lion dances and traditional music performances", "correct": true}, {"text": "stilt walking, dragon dances and classical flute music", "correct": false}]}, {"id": "Q08", "lineId": "L08", "partKey": "p1", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L07", "stem": "说完 L07（舞龙、舞狮和传统音乐演奏），Part 1 最后一句怎么大气收尾并递给下一棒？", "explain": "Together 领起收束全文：Together, they create a joyful atmosphere throughout the festival.（微笑点头即可递棒！）。", "opts": [{"text": "In short, everyone feels proud of our rich festival heritage.", "correct": false}, {"text": "Finally, all these customs bring hope and happiness to every family.", "correct": false}, {"text": "Here in China, a single evening holds both shared traditions and joy.", "correct": false}, {"text": "Together, they create a joyful atmosphere throughout the festival.", "correct": true}]}, {"id": "Q09", "lineId": "L09", "partKey": "p2", "qType": "chain", "badge": "🔗 接棒起头", "preAudioLine": "", "stem": "第 5 棒刚说完暗号 \"...northwest China.\"，你无缝接住 Part 2 第一句，如何顺着「西北」一路向西引出阿克苏？", "explain": "地理递进神衔接：听见 northwest China → 立刻甩出 Further west（再往西）→ ancient Silk Road → Aksu sits in Xinjiang → southern foot of the Tianshan Mountains。", "opts": [{"text": "Deep in northwest China, my hometown of Aksu lies beside the desert and snow mountains.", "correct": false}, {"text": "Traveling west from Gansu, Aksu is a warm oasis city in southern Xinjiang.", "correct": false}, {"text": "Further west along the ancient Silk Road, my hometown of Aksu sits in Xinjiang at the southern foot of the Tianshan Mountains.", "correct": true}, {"text": "Along the historic Silk Road, my hometown of Aksu welcomes every Lantern Festival.", "correct": false}]}, {"id": "Q10", "lineId": "L10", "partKey": "p2", "qType": "detail", "badge": "🎯 精准表达", "preAudioLine": "", "stem": "L10 介绍阿克苏的「历史绿洲」身世、名字含义与水源，原稿准确表述是？", "explain": "三个意象咬合：historic oasis（历史绿洲）→ whose name means \"white water,\"（名字意为白水）→ fed by snowmelt from the peaks above（群峰融雪滋养）。", "opts": [{"text": "It is a peaceful oasis known as \"sweet water,\" nourished by mountain streams nearby.", "correct": false}, {"text": "It is a historic oasis whose name means \"white water,\" fed by snowmelt from the peaks above.", "correct": true}, {"text": "It is a famous Silk Road town meaning \"pure snow,\" resting beneath the high peaks.", "correct": false}, {"text": "It is an ancient valley whose name means \"clear river,\" watered by glaciers in spring.", "correct": false}]}, {"id": "Q11", "lineId": "L11", "partKey": "p2", "qType": "listen", "badge": "🎧 听音补漏", "preAudioLine": "L11", "stem": "听 L11 原声（高光 1 · 一灯双文），破折号后如何精准描绘并排的两种文字？...in two scripts side by side — ________.", "explain": "视觉对比极美：neat（工整的）Chinese characters paired with flowing（流畅飘逸的）Uyghur writing！", "opts": [{"text": "neat Chinese characters paired with flowing Uyghur writing", "correct": true}, {"text": "classic Chinese poems written alongside traditional Uyghur proverbs", "correct": false}, {"text": "red Chinese calligraphy printed beside golden Uyghur letters", "correct": false}, {"text": "short Chinese riddles translated into modern Uyghur phrases", "correct": false}]}, {"id": "Q12", "lineId": "L12", "partKey": "p2", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L11", "stem": "刚说完暖红灯笼下的汉维双文谜条（L11），紧接着 L12 镜头拉近到灯下人群，原稿怎么接？", "explain": "先室外人群（L12）再转室内餐桌（L13）！三类人：Neighbors, elders, and children → 凑近暖光 lean close under the glow → 递提示欢笑 trading hints and laughing together。", "opts": [{"text": "Families and tourists gather along the streets, taking photos and admiring the lanterns.", "correct": false}, {"text": "Neighbors, elders, and children lean close under the glow, trading hints and laughing together.", "correct": true}, {"text": "Back indoors, steaming bowls of sweet tangyuan sit on the family table beside hot tea.", "correct": false}, {"text": "Visitors try to guess the answers while enjoying exciting dragon and lion dances.", "correct": false}]}, {"id": "Q13", "lineId": "L13", "partKey": "p2", "qType": "detail", "badge": "🎯 精准表达", "preAudioLine": "", "stem": "L13 回到室内（Back indoors），甜汤圆和芳香热茶旁摆着 Aksu's famous bounty「阿克苏三宝」，原稿准确组合是？", "explain": "阿克苏三宝顺序锁死：① thin-shelled walnuts you crack by hand（手捏薄皮核桃）→ ② ruby-red dates（宝石红枣）→ ③ crisp honey-core apples（脆冰糖心苹果）！", "opts": [{"text": "hand-cracked walnuts, golden honey melons, and sweet red dates", "correct": false}, {"text": "roasted almonds, sweet raisins, and juicy red pomegranates", "correct": false}, {"text": "thin-shelled walnuts you crack by hand, ruby-red dates, and crisp honey-core apples", "correct": true}, {"text": "crispy walnuts, dried apricots, and fresh Xinjiang apples", "correct": false}]}, {"id": "Q14", "lineId": "L14", "partKey": "p2", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L13", "stem": "刚介绍完满桌阿克苏丰产（L13），L14 如何用一句金句把「一灯双文」与「室内丰产桌」双线回扣？", "explain": "L14 承上启下双线回扣：For me, that is the heart... 冒号后工整对仗：two scripts under one lantern（扣 L11）+ classic tangyuan beside our oasis harvest（扣 L13）。", "opts": [{"text": "That is why Aksu's Lantern Festival feels both ancient and unforgettable to every visitor.", "correct": false}, {"text": "Here in Xinjiang, a single evening holds both shared traditions and the distinct flavor of our land.", "correct": false}, {"text": "Together, these warm customs create a joyful atmosphere throughout the winter night.", "correct": false}, {"text": "For me, that is the heart of Aksu's Lantern Festival: two scripts under one lantern, and classic tangyuan beside our oasis harvest.", "correct": true}]}, {"id": "Q15", "lineId": "L15", "partKey": "p2", "qType": "listen", "badge": "🎧 听音补漏", "preAudioLine": "L15", "stem": "听 L15 原声，全稿最后一句大气收官：Here in Xinjiang, a single evening holds ________.", "explain": "全稿最后一句落点：both shared traditions（共通传统）and the distinct flavor of our land（土地独特风味）。说完微笑停顿半秒，完美交棒！", "opts": [{"text": "both ancient Silk Road stories and modern winter warmth", "correct": false}, {"text": "both red festival lanterns and the sweet taste of hometown fruit", "correct": false}, {"text": "both shared traditions and the distinct flavor of our land", "correct": true}, {"text": "both family reunion joy and our colorful regional customs", "correct": false}]}];
-const FULL_AUDIO = {"p1_100": "audio/full_p1_100.mp3", "p1_085": "audio/full_p1_085.mp3", "p2_100": "audio/full_p2_100.mp3", "p2_085": "audio/full_p2_085.mp3"};
-const P1_CUE = "接第 1 棒 \"...hope and happiness.\" → 自信起头";
-const P2_CUE = "接第 5 棒 \"...northwest China.\" → 顺势向西";
+const QUIZ = [{"id": "Q01", "lineId": "L01", "partKey": "p1", "qType": "chain", "badge": "🔗 接第1棒", "preAudioLine": "", "stem": "第 1 棒说完 \"...hope and happiness.\" 后，你的第一句怎么起头？", "explain": "第一句定调：One of the most popular traditions of the festival is enjoying lanterns.", "opts": [{"text": "On this night, streets, parks, and ancient buildings are decorated with colorful lanterns.", "correct": false}, {"text": "One of the most popular traditions of the festival is enjoying lanterns.", "correct": true}, {"text": "Another interesting tradition is solving lantern riddles.", "correct": false}, {"text": "Red lanterns are especially popular, because red means happiness, good luck, and prosperity.", "correct": false}]}, {"id": "Q02", "lineId": "L02", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L02", "stem": "听 L02 原声，哪三个地方装点着彩灯？On this night, ________ are decorated with colorful lanterns.", "explain": "由近到远三地点：streets（街）→ parks（园）→ ancient buildings（古建筑）。", "opts": [{"text": "squares, gardens, and family homes", "correct": false}, {"text": "markets, bridges, and old temples", "correct": false}, {"text": "streets, parks, and ancient buildings", "correct": true}, {"text": "streets, rivers, and city towers", "correct": false}]}, {"id": "Q03", "lineId": "L03", "partKey": "p1", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L03 红灯笼受欢迎，因为红色代表哪三样？because red means ________.", "explain": "红灯三词连读：happiness（幸福）, good luck（好运）, and prosperity（繁荣）。", "opts": [{"text": "good luck, health, and harmony", "correct": false}, {"text": "warmth, peace, and family reunion", "correct": false}, {"text": "joy, hope, and bright future", "correct": false}, {"text": "happiness, good luck, and prosperity", "correct": true}]}, {"id": "Q04", "lineId": "L04", "partKey": "p1", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L03", "stem": "说完红灯三寓意（L03），怎么用最简 7 词短句切入猜灯谜？", "explain": "7 词短句换气：Another interesting tradition is solving lantern riddles.", "opts": [{"text": "People write riddles on paper slips and hang them under lanterns.", "correct": false}, {"text": "There are also dragon dances, lion dances, and traditional folk music.", "correct": false}, {"text": "Another interesting tradition is solving lantern riddles.", "correct": true}, {"text": "Guessing the answers combines fun with traditional Chinese wisdom.", "correct": false}]}, {"id": "Q05", "lineId": "L05", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L05", "stem": "听 L05 原声，人们把谜语写在哪、挂在哪？People write riddles on ________ and ________.", "explain": "两个顺手动作：on paper slips（纸条上）→ hang them under lanterns（挂灯笼下）。", "opts": [{"text": "small cards / put them inside lanterns", "correct": false}, {"text": "paper slips / hang them under lanterns", "correct": true}, {"text": "long strips / stick them on doors", "correct": false}, {"text": "red ribbons / tie them on trees", "correct": false}]}, {"id": "Q06", "lineId": "L06", "partKey": "p1", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L06 猜谜底把哪两样融为一体？Guessing the answers combines ________ with ________.", "explain": "精简一气呵成：combines fun（乐趣）with traditional Chinese wisdom（中国传统智慧）。", "opts": [{"text": "fun / traditional Chinese wisdom", "correct": true}, {"text": "games / ancient folk stories", "correct": false}, {"text": "laughter / classic festival music", "correct": false}, {"text": "joy / modern city culture", "correct": false}]}, {"id": "Q07", "lineId": "L07", "partKey": "p1", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L07", "stem": "听 L07 原声，民俗表演三件套是？There are also ________.", "explain": "三件套顺口背：dragon dances（舞龙）, lion dances（舞狮）, traditional folk music（传统民乐）。", "opts": [{"text": "dragon dances, drum shows, and lantern parades", "correct": false}, {"text": "dragon dances, lion dances, and traditional folk music", "correct": true}, {"text": "lion dances, shadow plays, and folk songs", "correct": false}, {"text": "street shows, fireworks, and traditional dances", "correct": false}]}, {"id": "Q08", "lineId": "L08", "partKey": "p1", "qType": "chain", "badge": "🔗 Part 1 收尾", "preAudioLine": "L07", "stem": "说完舞龙舞狮和民乐（L07），Part 1 最后一句怎么收尾？", "explain": "Part 1 微笑收尾：Together, they create a joyful atmosphere throughout the festival.", "opts": [{"text": "Back home, sweet tangyuan and hot tea sit beside Aksu's walnuts, red dates, and apples.", "correct": false}, {"text": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "correct": false}, {"text": "Together, they create a joyful atmosphere throughout the festival.", "correct": true}, {"text": "Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "correct": false}]}, {"id": "Q09", "lineId": "L09", "partKey": "p2", "qType": "chain", "badge": "🔗 接第5棒", "preAudioLine": "", "stem": "第 5 棒说完 \"...northwest China.\" 后，你接 Part 2 第一句怎么引出阿克苏？", "explain": "听见 northwest China 立刻接：Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "opts": [{"text": "On Lantern Festival night, our street riddles appear in both Chinese and Uyghur.", "correct": false}, {"text": "It is an ancient oasis, and its name means \"white water\" from snowmelt.", "correct": false}, {"text": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "correct": false}, {"text": "Further west in Xinjiang, my hometown Aksu sits beneath the Tianshan Mountains.", "correct": true}]}, {"id": "Q10", "lineId": "L10", "partKey": "p2", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L10 介绍阿克苏是什么地方、名字什么意思？It is ________, and its name means ________.", "explain": "三个关键词：ancient oasis（古老绿洲）→ \"white water\"（白水）→ snowmelt（融雪）。", "opts": [{"text": "a quiet valley / \"clear river\" from mountains", "correct": false}, {"text": "a desert town / \"pure snow\" in winter", "correct": false}, {"text": "an ancient oasis / \"white water\" from snowmelt", "correct": true}, {"text": "a warm city / \"sweet water\" in spring", "correct": false}]}, {"id": "Q11", "lineId": "L11", "partKey": "p2", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L11", "stem": "听 L11 原声（阿克苏高光 1），街头灯谜有什么特色？our street riddles appear in ________.", "explain": "阿克苏第一记忆点：both Chinese and Uyghur（汉字和维吾尔文双语灯谜）。", "opts": [{"text": "poems and folk songs", "correct": false}, {"text": "both Chinese and Uyghur", "correct": true}, {"text": "old stories and jokes", "correct": false}, {"text": "red silk and paper", "correct": false}]}, {"id": "Q12", "lineId": "L12", "partKey": "p2", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L11", "stem": "刚说完双语灯谜（L11），紧接着写灯下人群互动的是哪句？", "explain": "先灯下人群（L12：Neighbors, elders, and children 聚灯下递提示欢笑），再回室内（L13）。", "opts": [{"text": "Neighbors, elders, and children gather under red lanterns, sharing hints and laughing together.", "correct": true}, {"text": "Back home, sweet tangyuan and hot tea sit beside Aksu's walnuts, red dates, and apples.", "correct": false}, {"text": "To me, Aksu means two languages under one lantern, and tangyuan with local fruit.", "correct": false}, {"text": "Guessing the answers combines fun with traditional Chinese wisdom.", "correct": false}]}, {"id": "Q13", "lineId": "L13", "partKey": "p2", "qType": "detail", "badge": "🎯 核心表达", "preAudioLine": "", "stem": "L13 回到家里，甜汤圆和热茶旁边摆着哪三样阿克苏特产？sit beside Aksu's ________.", "explain": "阿克苏三宝一口气说清：walnuts（核桃）, red dates（红枣）, and apples（苹果）。", "opts": [{"text": "almonds, raisins, and grapes", "correct": false}, {"text": "walnuts, red dates, and apples", "correct": true}, {"text": "peanuts, melons, and pears", "correct": false}, {"text": "walnuts, apricots, and peaches", "correct": false}]}, {"id": "Q14", "lineId": "L14", "partKey": "p2", "qType": "chain", "badge": "🔗 上句接下句", "preAudioLine": "L13", "stem": "说完家里的汤圆和特产（L13），L14 怎么一句总结「对我而言的阿克苏」？", "explain": "L14 双线回扣：two languages under one lantern（扣 L11）+ tangyuan with local fruit（扣 L13）。", "opts": [{"text": "Together, they create a joyful atmosphere throughout the festival.", "correct": false}, {"text": "In Xinjiang, one evening holds both shared traditions and our own local flavor.", "correct": false}, {"text": "To me, Aksu means two languages under one lantern, and tangyuan with local fruit.", "correct": true}, {"text": "Neighbors, elders, and children gather under red lanterns, sharing hints and laughing together.", "correct": false}]}, {"id": "Q15", "lineId": "L15", "partKey": "p2", "qType": "listen", "badge": "🎧 听音补词", "preAudioLine": "L15", "stem": "听 L15 原声，全稿最后一句收官：In Xinjiang, one evening holds ________.", "explain": "压轴收官：both shared traditions（共通传统）and our own local flavor（地方风味）。说完微笑交棒！", "opts": [{"text": "both family reunion and exciting folk dances", "correct": false}, {"text": "both ancient stories and winter snowmelt", "correct": false}, {"text": "both bright lanterns and sweet hometown tea", "correct": false}, {"text": "both shared traditions and our own local flavor", "correct": true}]}];
+const FULL_AUDIO = {"p1_100": "audio/full_p1_100.mp3?v=slim15_1222", "p1_085": "audio/full_p1_085.mp3?v=slim15_1222", "p2_100": "audio/full_p2_100.mp3?v=slim15_1222", "p2_085": "audio/full_p2_085.mp3?v=slim15_1222"};
+const P1_CUE = "接第 1 棒 \"...hope and happiness.\"";
+const P2_CUE = "接第 5 棒 \"...northwest China.\"";
+const P1_META = "01–08 · 85w · 34s";
+const P2_META = "09–15 · 93w · 36s";
+const P1_SLOW = "0:40";
+const P2_SLOW = "0:42";
 
-const STORE_KEY = 'lantern_1222_drill_v5';
-const LEGACY_KEY = 'lantern_1222_done_v4';
+const STORE_KEY = 'lantern_slim15_v1';
 const player = document.getElementById('player');
 
 function loadState() {
-  let s = {
-    xp: 0, combo: 0, bestCombo: 0,
-    doneLines: [], wc: {}, q: {}, drillDone: {}, drillInputs: {}, awarded: {}
-  };
+  let s = { combo: 0, doneLines: [], q: {} };
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
     if (raw && typeof raw === 'object') s = Object.assign(s, raw);
   } catch (e) {}
-  // Smoothly migrate v4 mastered lines if any
-  try {
-    const leg = JSON.parse(localStorage.getItem(LEGACY_KEY) || '[]');
-    if (Array.isArray(leg) && leg.length && (!s.doneLines || !s.doneLines.length)) {
-      s.doneLines = [...new Set(leg)];
-    }
-  } catch (e) {}
   if (!Array.isArray(s.doneLines)) s.doneLines = [];
-  if (!s.wc) s.wc = {};
   if (!s.q) s.q = {};
-  if (!s.drillDone) s.drillDone = {};
-  if (!s.drillInputs) s.drillInputs = {};
-  if (!s.awarded) s.awarded = {};
   return s;
 }
-
 const STATE = loadState();
-function saveState() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch (e) {}
-}
+function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch (e) {} }
 
 let activeTab = 't1';
-let blurEn = false, blurZh = false, onlyUnmastered = false;
+let blurEn = false, onlyTodo = false;
 let loopPart = null, loopIdx = 0, loopSpeed = '100';
 let curBtn = null, curRowId = null;
-
-// Tab 2 state
-let wcFilter = 'all', wcView = 'focus', wcIdx = 0;
-const wcPeekMap = {};
-const wcSessionKeep = new Set();
-
-// Tab 3 state
 let qFilter = 'all';
 const qSessionKeep = new Set();
-
-// Tab 4 state
-let drFilter = 'all', drHintOn = true;
-const drAnsOpen = {};
-
-// Tab 5 state
 const blindOpen = {};
 let timerSec = 0, timerHandle = null;
 
 function esc(s) {
   return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 let toastTimer = null;
 function showToast(msg) {
   const el = document.getElementById('toastLine');
-  if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1700);
-}
-
-function addReward(key, baseXp, label) {
-  STATE.combo += 1;
-  if (STATE.combo > STATE.bestCombo) STATE.bestCombo = STATE.combo;
-  const bonus = STATE.combo >= 3 ? 2 : 0;
-  let gained = 0;
-  if (!STATE.awarded[key]) {
-    STATE.awarded[key] = true;
-    gained = baseXp + bonus;
-    STATE.xp += gained;
-  } else if (bonus > 0) {
-    gained = bonus;
-    STATE.xp += gained;
-  }
-  saveState();
-  updateMetrics();
-  const comboStr = STATE.combo >= 2 ? ` · 🔥 ${STATE.combo} 连击` : '';
-  const xpStr = gained > 0 ? ` +${gained} XP` : '';
-  showToast(`${label}${xpStr}${comboStr}`);
-}
-
-function resetCombo(msg) {
-  STATE.combo = 0;
-  saveState();
-  updateMetrics();
-  if (msg) showToast(msg);
-}
-
-function getWrongTotal() {
-  const wcWrong = WORDCAMP.filter(w => STATE.wc[w.id] && STATE.wc[w.id].wrong).length;
-  const qWrong = QUIZ.filter(q => STATE.q[q.id] && STATE.q[q.id].wrong).length;
-  return wcWrong + qWrong;
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1500);
 }
 
 function updateMetrics() {
-  document.getElementById('m-xp').textContent = STATE.xp;
-  document.getElementById('m-combo').textContent = STATE.combo;
   document.getElementById('m-done').textContent = STATE.doneLines.length + '/15';
-  document.getElementById('m-wrong').textContent = getWrongTotal();
-
-  const wcDone = WORDCAMP.filter(w => STATE.wc[w.id] && STATE.wc[w.id].mastered).length;
-  const qDone = QUIZ.filter(q => STATE.q[q.id] && STATE.q[q.id].ok).length;
-  const drDone = LINES.filter(x => STATE.drillDone[x.id]).length;
-  document.getElementById('nt-wc').textContent = wcDone + '/' + WORDCAMP.length;
-  document.getElementById('nt-q').textContent = qDone + '/' + QUIZ.length;
-  document.getElementById('nt-dr').textContent = drDone + '/' + LINES.length;
+  document.getElementById('m-combo').textContent = STATE.combo;
+  const qOk = QUIZ.filter(q => STATE.q[q.id] && STATE.q[q.id].ok).length;
+  document.getElementById('nt-q').textContent = qOk + '/15';
 }
 
-// =========================================================
-// Single Shared <audio id="player"> + iOS/WeChat-safe Loop
-// =========================================================
 function clearPlayingUI() {
   if (curBtn) { curBtn.classList.remove('is-playing', 'red-on'); curBtn = null; }
   if (curRowId) {
@@ -743,14 +370,8 @@ function clearPlayingUI() {
 function updateLoopButtons() {
   const b1 = document.getElementById('btnLoopP1');
   const b2 = document.getElementById('btnLoopP2');
-  if (b1) {
-    b1.classList.toggle('red-on', loopPart === 'p1');
-    b1.textContent = loopPart === 'p1' ? '🔁 连播中 Part 1…' : '🔁 连播 Part 1';
-  }
-  if (b2) {
-    b2.classList.toggle('red-on', loopPart === 'p2');
-    b2.textContent = loopPart === 'p2' ? '🔁 连播中 Part 2…' : '🔁 连播 Part 2';
-  }
+  if (b1) { b1.classList.toggle('red-on', loopPart === 'p1'); b1.textContent = loopPart === 'p1' ? '🔁 连播 P1…' : '▶ 连播 P1'; }
+  if (b2) { b2.classList.toggle('red-on', loopPart === 'p2'); b2.textContent = loopPart === 'p2' ? '🔁 连播 P2…' : '▶ 连播 P2'; }
 }
 
 function stopAudio() {
@@ -770,9 +391,9 @@ function playClip(src, btn, rowId) {
   if (curBtn) curBtn.classList.add('is-playing');
   if (rowId) {
     const r1 = document.getElementById('row-' + rowId);
-    const r5 = document.getElementById('blind-row-' + rowId);
+    const r3 = document.getElementById('blind-row-' + rowId);
     if (r1) r1.classList.add('is-playing');
-    if (r5) r5.classList.add('is-playing');
+    if (r3) r3.classList.add('is-playing');
   }
   player.src = src;
   player.load();
@@ -786,22 +407,15 @@ function playLine(lineId, speed, btn) {
   playClip(speed === '085' ? x.a085 : x.a100, btn, lineId);
 }
 
-function getLoopLines(partKey) {
-  return LINES.filter(x => x.partKey === partKey);
-}
-
 function playLoopCurrent() {
   if (!loopPart) return;
-  const list = getLoopLines(loopPart);
+  const list = LINES.filter(x => x.partKey === loopPart);
   if (!list.length) { stopAudio(); return; }
   const x = list[loopIdx % list.length];
   clearPlayingUI();
   curRowId = x.id;
   const row = document.getElementById('row-' + x.id);
-  if (row) {
-    row.classList.add('is-playing');
-    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+  if (row) { row.classList.add('is-playing'); row.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   player.src = loopSpeed === '085' ? x.a085 : x.a100;
   player.load();
   const p = player.play();
@@ -811,12 +425,7 @@ function playLoopCurrent() {
 function startLoop(partKey) {
   if (loopPart === partKey) { stopAudio(); return; }
   stopAudio();
-  if (onlyUnmastered) {
-    onlyUnmastered = false;
-    const b = document.getElementById('btnOnlyTodo');
-    if (b) { b.classList.remove('pri'); b.textContent = '只看未熟'; }
-    renderTab1();
-  }
+  if (onlyTodo) toggleOnlyTodo();
   loopPart = partKey;
   loopIdx = 0;
   updateLoopButtons();
@@ -825,15 +434,13 @@ function startLoop(partKey) {
 
 function toggleLoopSpeed() {
   loopSpeed = loopSpeed === '100' ? '085' : '100';
-  const b = document.getElementById('btnLoopSpd');
-  if (b) b.textContent = loopSpeed === '100' ? '语速 1.0×' : '语速 0.85×';
-  showToast('连播语速已切换为 ' + (loopSpeed === '100' ? '1.0× 原速' : '0.85× 慢拆'));
+  document.getElementById('btnLoopSpd').textContent = loopSpeed === '100' ? '1.0×' : '0.85×';
+  showToast('连播语速：' + (loopSpeed === '100' ? '1.0× 原速' : '0.85× 慢拆'));
 }
 
-// Synchronous advance inside ended keeps iOS Safari / WeChat WebView audio session unlocked!
 player.addEventListener('ended', () => {
   if (loopPart) {
-    const list = getLoopLines(loopPart);
+    const list = LINES.filter(x => x.partKey === loopPart);
     loopIdx = (loopIdx + 1) % list.length;
     playLoopCurrent();
   } else {
@@ -842,9 +449,6 @@ player.addEventListener('ended', () => {
 });
 player.addEventListener('error', () => stopAudio());
 
-// =========================================================
-// Tab Switcher
-// =========================================================
 function setTab(tab) {
   activeTab = tab;
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -852,72 +456,39 @@ function setTab(tab) {
   if (tab === 't1') renderTab1();
   else if (tab === 't2') renderTab2();
   else if (tab === 't3') renderTab3();
-  else if (tab === 't4') renderTab4();
-  else if (tab === 't5') renderTab5();
 }
 
-// =========================================================
-// TAB 1: 逐句磨耳朵 & 模糊偷看
-// =========================================================
-function toggleBlur(kind) {
-  if (kind === 'en') {
-    blurEn = !blurEn;
-    document.getElementById('btnBlurEn').classList.toggle('pri', blurEn);
-  } else {
-    blurZh = !blurZh;
-    document.getElementById('btnBlurZh').classList.toggle('pri', blurZh);
-  }
-  applyBlurClasses();
+/* TAB 1 */
+function toggleBlurEn() {
+  blurEn = !blurEn;
+  document.getElementById('btnBlurEn').classList.toggle('pri', blurEn);
+  document.getElementById('t1-list').classList.toggle('blur-en', blurEn);
 }
 
-function applyBlurClasses() {
-  const box = document.getElementById('t1-list');
-  if (!box) return;
-  box.classList.toggle('blur-en', blurEn);
-  box.classList.toggle('blur-zh', blurZh);
-}
-
-function toggleOnlyUnmastered() {
-  onlyUnmastered = !onlyUnmastered;
+function toggleOnlyTodo() {
+  onlyTodo = !onlyTodo;
   const b = document.getElementById('btnOnlyTodo');
-  b.classList.toggle('pri', onlyUnmastered);
-  b.textContent = onlyUnmastered ? '显示全部 15 句' : '只看未熟';
+  b.classList.toggle('pri', onlyTodo);
+  b.textContent = onlyTodo ? '显示全部 15 句' : '只看未熟';
   renderTab1();
 }
 
 function toggleDoneLine(id) {
   const set = new Set(STATE.doneLines);
-  if (set.has(id)) {
-    set.delete(id);
-    STATE.doneLines = [...set];
-    saveState();
-    updateMetrics();
-  } else {
-    set.add(id);
-    STATE.doneLines = [...set];
-    addReward('line:' + id, 15, `✓ ${id} 标熟`);
-  }
+  if (set.has(id)) set.delete(id);
+  else { set.add(id); showToast('✓ ' + id + ' 已标熟'); }
+  STATE.doneLines = [...set];
+  saveState();
+  updateMetrics();
   if (activeTab === 't1') renderTab1();
-  if (activeTab === 't5') renderTab5();
+  if (activeTab === 't3') renderTab3();
 }
 
-function jumpToLine(id) {
-  if (activeTab !== 't1') setTab('t1');
-  if (onlyUnmastered && STATE.doneLines.includes(id)) toggleOnlyUnmastered();
-  const el = document.getElementById('row-' + id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-function handleSentenceTap(id, ev) {
+function handleTap(id, ev) {
   const row = document.getElementById('row-' + id);
   if (!row) return;
-  if (blurEn || blurZh) {
-    row.classList.toggle('peek');
-    return;
-  }
-  if (ev.target && ev.target.tagName === 'B') {
-    playLine(id, '100', row.querySelector('.act-btn.play'));
-  }
+  if (blurEn) { row.classList.toggle('peek'); return; }
+  if (ev.target && ev.target.tagName === 'B') playLine(id, '100', row.querySelector('.act-btn.play'));
 }
 
 function renderTab1() {
@@ -926,12 +497,12 @@ function renderTab1() {
   let h = '', curPart = '';
   for (const x of LINES) {
     const isDone = doneSet.has(x.id);
-    if (onlyUnmastered && isDone) continue;
+    if (onlyTodo && isDone) continue;
     if (x.partKey !== curPart) {
       curPart = x.partKey;
       h += curPart === 'p1'
-        ? '<div class="part-hd"><h2>Part 1 · Traditional Customs</h2><span>01–08 · 106w · 42s</span></div>'
-        : '<div class="part-hd"><h2>Part 2 · My Hometown, Aksu</h2><span>09–15 · 156w · 56s</span></div>';
+        ? `<div class="part-hd"><h2>Part 1 · 传统习俗（Traditional Customs）</h2><span>${P1_META}</span></div>`
+        : `<div class="part-hd"><h2>Part 2 · 家乡阿克苏（My Hometown, Aksu）</h2><span>${P2_META}</span></div>`;
     }
     const ipaHtml = x.ipa ? `<span class="l-ipa">${esc(x.ipa)}</span>` : '';
     const isPlay = curRowId === x.id && !player.paused;
@@ -948,303 +519,89 @@ function renderTab1() {
           <button type="button" class="act-btn ${isDone ? 'is-on' : ''}" onclick="toggleDoneLine('${x.id}')">${isDone ? '✓ 已熟' : '○ 标熟'}</button>
         </div>
       </div>
-      <div class="l-en" onclick="handleSentenceTap('${x.id}', event)">${x.marked}</div>
-      <div class="l-zh-wrap" onclick="if(blurZh)document.getElementById('row-${x.id}').classList.toggle('peek')">
-        <span class="l-zh-txt">${esc(x.zh)}</span>${ipaHtml}
-      </div>
+      <div class="l-en" onclick="handleTap('${x.id}', event)">${x.marked}</div>
+      <div class="l-zh-wrap"><span>${esc(x.zh)}</span>${ipaHtml}</div>
     </div>`;
   }
-  wrap.innerHTML = h || '<div class="strip ok">全部 15 句已标熟！建议切到「03 防断片四选一」或「05 上台盲背」整段顺一遍。</div>';
-  applyBlurClasses();
-}
-
-// =========================================================
-// TAB 2: 逐词精刷四选一（18 核心骨架词）
-// =========================================================
-function getFilteredWC() {
-  return WORDCAMP.filter(w => {
-    if (wcSessionKeep.has(w.id)) return true;
-    const st = STATE.wc[w.id] || {};
-    if (wcFilter === 'p1') return w.partKey === 'p1';
-    if (wcFilter === 'p2') return w.partKey === 'p2';
-    if (wcFilter === 'wrong') return !!st.wrong;
-    if (wcFilter === 'todo') return !st.mastered;
-    return true;
-  });
-}
-
-function setWcFilter(f) { wcFilter = f; wcIdx = 0; wcSessionKeep.clear(); renderTab2(); }
-function setWcView(v) { wcView = v; renderTab2(); }
-function wcStep(delta) {
-  const list = getFilteredWC();
-  if (!list.length) return;
-  wcIdx = Math.max(0, Math.min(list.length - 1, wcIdx + delta));
-  renderTab2();
-}
-function wcJumpTodo() {
-  const list = getFilteredWC();
-  const idx = list.findIndex((w, i) => i > wcIdx && !(STATE.wc[w.id] && STATE.wc[w.id].mastered));
-  const fallback = list.findIndex(w => !(STATE.wc[w.id] && STATE.wc[w.id].mastered));
-  if (idx >= 0) wcIdx = idx;
-  else if (fallback >= 0) wcIdx = fallback;
-  else showToast('当前列表全部 18 词已掌握！');
-  renderTab2();
-}
-
-function wcAnswer(wid, optIdx, isCorrect) {
-  const w = WORDCAMP.find(x => x.id === wid);
-  if (!w) return;
-  wcSessionKeep.add(wid);
-  STATE.wc[wid] = {
-    pick: optIdx,
-    ok: isCorrect,
-    mastered: isCorrect ? true : (STATE.wc[wid] && STATE.wc[wid].mastered),
-    wrong: !isCorrect,
-  };
-  if (isCorrect) {
-    addReward('wc:' + wid, 10, `✓ 斩词 ${w.word}`);
+  if (h) {
+    h += `<div class="end-cap">
+      <span>共 15 句到此为止 · 共 178 词</span>
+      <span style="display:flex;gap:8px">
+        <button type="button" class="btn" onclick="setTab('t2')">去刷 15 题四选一 →</button>
+        <button type="button" class="btn pri" onclick="setTab('t3')">去纯中文盲背 →</button>
+      </span>
+    </div>`;
   } else {
-    resetCombo(`✗ 已收入错题复刷：${w.word}`);
+    h = '<div class="strip">15 句已全部标熟！直接点「03 纯中文盲背」整段顺一遍即可。</div>';
   }
-  renderTab2();
+  wrap.innerHTML = h;
+  wrap.classList.toggle('blur-en', blurEn);
 }
 
-function wcResetOne(wid) {
-  if (STATE.wc[wid]) {
-    delete STATE.wc[wid].pick;
-    delete STATE.wc[wid].ok;
-    saveState();
+/* TAB 2: 15 题四选一 */
+function setQFilter(f) { qFilter = f; qSessionKeep.clear(); renderTab2(); }
+function answerQuiz(qid, optIdx, isCorrect) {
+  qSessionKeep.add(qid);
+  STATE.q[qid] = { pick: optIdx, ok: isCorrect, wrong: !isCorrect };
+  if (isCorrect) {
+    STATE.combo += 1;
+    showToast('✓ 答对！' + (STATE.combo >= 2 ? ' 🔥 ' + STATE.combo + ' 连击' : ''));
+  } else {
+    STATE.combo = 0;
+    showToast('✗ 已记入「只刷错题」');
   }
-  renderTab2();
+  saveState(); updateMetrics(); renderTab2();
 }
-
-function wcPeek(wid) { wcPeekMap[wid] = true; renderTab2(); }
-
-function highlightWordInSent(sent, word) {
-  const re = new RegExp('(' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i');
-  return esc(sent).replace(re, '<mark>$1</mark>');
+function resetOneQuiz(qid) {
+  const keepWrong = STATE.q[qid] && STATE.q[qid].wrong;
+  STATE.q[qid] = keepWrong ? { wrong: true } : {};
+  saveState(); renderTab2();
+}
+function resetAllQuiz() {
+  STATE.q = {}; STATE.combo = 0; qSessionKeep.clear();
+  saveState(); updateMetrics(); renderTab2();
+  showToast('已重置 15 题');
 }
 
 function renderTab2() {
   const root = document.getElementById('t2-root');
-  const list = getFilteredWC();
-  if (wcIdx >= list.length) wcIdx = Math.max(0, list.length - 1);
-
-  const totalDone = WORDCAMP.filter(w => STATE.wc[w.id] && STATE.wc[w.id].mastered).length;
-  const totalWrong = WORDCAMP.filter(w => STATE.wc[w.id] && STATE.wc[w.id].wrong).length;
-  const totalTodo = WORDCAMP.length - totalDone;
-
-  let headHtml = `
-    <div class="filter-strip">
-      <button type="button" class="f-tab ${wcFilter==='all'?'on':''}" onclick="setWcFilter('all')">全部 18 词<span class="fc">${totalDone}/18</span></button>
-      <button type="button" class="f-tab ${wcFilter==='p1'?'on':''}" onclick="setWcFilter('p1')">Part 1<span class="fc">10词</span></button>
-      <button type="button" class="f-tab ${wcFilter==='p2'?'on':''}" onclick="setWcFilter('p2')">Part 2<span class="fc">8词</span></button>
-      <button type="button" class="f-tab ${wcFilter==='wrong'?'on':''}" onclick="setWcFilter('wrong')">📕 错题复刷<span class="fc">${totalWrong}</span></button>
-      <button type="button" class="f-tab ${wcFilter==='todo'?'on':''}" onclick="setWcFilter('todo')">未掌握<span class="fc">${totalTodo}</span></button>
-      <span style="margin-left:auto;display:flex;gap:6px">
-        <button type="button" class="btn sm ${wcView==='focus'?'pri':''}" onclick="setWcView('focus')">逐词精刷</button>
-        <button type="button" class="btn sm ${wcView==='list'?'pri':''}" onclick="setWcView('list')">18 词总表</button>
-      </span>
-    </div>`;
-
-  if (!list.length) {
-    root.innerHTML = headHtml + `<div class="strip ok">当前筛选下没有剩余词条！<button type="button" class="btn sm" style="margin-left:10px" onclick="setWcFilter('all')">返回全部 18 词</button></div>`;
-    return;
-  }
-
-  if (wcView === 'list') {
-    let rows = list.map((w, i) => {
-      const st = STATE.wc[w.id] || {};
-      const line = LINE_BY_ID[w.lineId];
-      const cls = st.wrong ? 'wrong' : (st.mastered ? 'done' : '');
-      return `<div class="wc-list-row ${cls}">
-        <div>
-          <span style="font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--navy)">${esc(w.word)}</span>
-          <span style="font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--muted);margin-left:4px">${esc(w.pos)}</span>
-          <div style="font-family:var(--mono);font-size:11.8px;color:var(--muted)">${esc(w.ipa)}</div>
-        </div>
-        <div style="font-size:13.8px;font-weight:700;color:var(--teal)">${esc(w.meaning)}</div>
-        <div style="font-size:12.8px;color:var(--sub)"><b>${w.lineId}</b> · ${esc(w.hook)}</div>
-        <div style="display:flex;gap:4px;justify-content:flex-end">
-          <button type="button" class="btn sm" onclick="playLine('${w.lineId}','100',this)">▶ 听句</button>
-          <button type="button" class="btn sm" onclick="wcIdx=${i};setWcView('focus')">精刷</button>
-        </div>
-      </div>`;
-    }).join('');
-    root.innerHTML = headHtml + rows;
-    return;
-  }
-
-  const w = list[wcIdx];
-  const st = STATE.wc[w.id] || {};
-  const line = LINE_BY_ID[w.lineId];
-  const answered = typeof st.pick === 'number';
-  const showDetail = answered || !!wcPeekMap[w.id];
-  const pct = Math.round(((wcIdx + 1) / list.length) * 100);
-  const letters = ['A', 'B', 'C', 'D'];
-
-  const optsHtml = w.opts.map((op, i) => {
-    let cls = 'q-opt';
-    if (answered) {
-      if (op.correct) cls += ' correct';
-      else if (st.pick === i) cls += ' wrong';
-    }
-    return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="wcAnswer('${w.id}',${i},${op.correct ? 'true' : 'false'})"><b>${letters[i]}.</b> ${esc(op.text)}</button>`;
-  }).join('');
-
-  root.innerHTML = headHtml + `
-    <div class="wc-prog-track"><div class="wc-prog-fill" style="width:${pct}%"></div></div>
-    <div class="wc-nav-bar">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span style="font-family:var(--mono);font-size:13.4px;font-weight:800;color:var(--navy)">第 ${wcIdx + 1} / ${list.length} 词</span>
-        <button type="button" class="btn sm" onclick="wcStep(-1)" ${wcIdx === 0 ? 'disabled' : ''}>← 上一词</button>
-        <button type="button" class="btn sm pri" onclick="wcStep(1)" ${wcIdx >= list.length - 1 ? 'disabled' : ''}>下一词 →</button>
-        <button type="button" class="btn sm" onclick="wcJumpTodo()">⚡ 下一个未熟</button>
-      </div>
-      <span style="font-size:12px;color:var(--muted)">快捷键：1–4 答题 · ←/→ 切词 · Space 听原句</span>
-    </div>
-
-    <div class="wc-stage">
-      <div class="wc-word-head">
-        <div class="wc-badges">
-          <span class="tag">${w.partKey === 'p1' ? 'Part 1 · 传统习俗' : 'Part 2 · 阿克苏家乡'}</span>
-          <span class="tag">${w.lineId} · 第 ${line.idx} 句</span>
-          ${st.mastered ? '<span class="tag ok">✓ 已掌握</span>' : ''}
-          ${st.wrong ? '<span class="tag red">⚠ 错题待清</span>' : ''}
-        </div>
-        <div class="wc-word-row">
-          <span class="wc-word-en">${esc(w.word)}</span>
-          <span class="wc-word-pos">${esc(w.pos)}</span>
-        </div>
-        <div class="wc-ipa-big">${esc(w.ipa)}</div>
-        <div class="wc-audio-row">
-          <button type="button" class="btn sm pri" onclick="playLine('${w.lineId}','100',this)">🔊 听所在原句 (1.0×)</button>
-          <button type="button" class="btn sm" onclick="playLine('${w.lineId}','085',this)">0.85× 慢听原句</button>
-        </div>
-      </div>
-
-      <div class="wc-quiz-area">
-        <div class="wc-quiz-q">
-          <span><b>真四选一（答前无剧透）：</b>选出 <b>${esc(w.word)}</b> 在元宵稿中的准确含义</span>
-          <span>
-            ${answered ? `<button type="button" class="btn sm" onclick="wcResetOne('${w.id}')">↺ 重答</button>` : ''}
-            ${!showDetail ? `<button type="button" class="btn sm ghost" onclick="wcPeek('${w.id}')">直接看记忆钩子 ↓</button>` : ''}
-          </span>
-        </div>
-        <div class="q-opts">${optsHtml}</div>
-        ${answered ? `
-          <div class="strip ${st.ok ? 'ok' : 'bad'}" style="margin-top:12px">
-            <b>${st.ok ? '✓ 选对了！已记入掌握进度' : '✗ 选错了，已自动收入「错题复刷」队列'}</b>
-          </div>` : ''}
-      </div>
-
-      ${showDetail ? `
-        <div class="wc-reveal-area">
-          <div class="wc-sec-lbl">MEANING &amp; MEMORY HOOK · 拆解记忆钩子</div>
-          <div class="wc-mean-big">${esc(w.meaning)}</div>
-          <div class="strip">${esc(w.hook)}</div>
-          <div class="wc-sec-lbl">VERBATIM SENTENCE · 原稿第 ${line.idx} 句锚定</div>
-          <div class="wc-sent-en">${highlightWordInSent(line.en, w.word)}</div>
-          <div class="wc-sent-zh">${esc(line.zh)}</div>
-          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn sm" onclick="playLine('${w.lineId}','100',this)">🔊 再跟读一遍</button>
-            <button type="button" class="btn sm" onclick="jumpToLine('${w.lineId}')">跳到 Tab 1 查看该句 →</button>
-          </div>
-        </div>` : ''}
-
-      <div class="wc-foot-bar">
-        <button type="button" class="btn sm" onclick="wcStep(-1)" ${wcIdx === 0 ? 'disabled' : ''}>← 上一词</button>
-        <button type="button" class="btn sm pri" onclick="wcStep(1)" ${wcIdx >= list.length - 1 ? 'disabled' : ''}>下一题 →</button>
-      </div>
-    </div>`;
-}
-
-// =========================================================
-// TAB 3: 15 句真四选一防断片题流
-// =========================================================
-function setQFilter(f) { qFilter = f; qSessionKeep.clear(); renderTab3(); }
-
-function answerQuiz(qid, optIdx, isCorrect) {
-  const q = QUIZ.find(x => x.id === qid);
-  if (!q) return;
-  qSessionKeep.add(qid);
-  STATE.q[qid] = { pick: optIdx, ok: isCorrect, wrong: !isCorrect };
-  if (isCorrect) {
-    addReward('q:' + qid, 12, `✓ ${q.lineId} 衔接通关`);
-  } else {
-    resetCombo(`✗ ${q.lineId} 已标为错题，可点「只刷错题」复练`);
-  }
-  renderTab3();
-}
-
-function resetOneQuiz(qid) {
-  if (STATE.q[qid]) {
-    const keepWrong = STATE.q[qid].wrong;
-    STATE.q[qid] = keepWrong ? { wrong: true } : {};
-    saveState();
-  }
-  renderTab3();
-}
-
-function resetAllQuiz() {
-  STATE.q = {};
-  qSessionKeep.clear();
-  saveState();
-  updateMetrics();
-  renderTab3();
-  showToast('已重置 15 题作答记录');
-}
-
-function renderTab3() {
-  const root = document.getElementById('t3-root');
   const qOkCnt = QUIZ.filter(q => STATE.q[q.id] && STATE.q[q.id].ok).length;
   const qWrongCnt = QUIZ.filter(q => STATE.q[q.id] && STATE.q[q.id].wrong).length;
-  const qTodoCnt = QUIZ.filter(q => !(STATE.q[q.id] && typeof STATE.q[q.id].pick === 'number')).length;
-
   const list = QUIZ.filter(q => {
     if (qSessionKeep.has(q.id)) return true;
     const st = STATE.q[q.id] || {};
     if (qFilter === 'p1') return q.partKey === 'p1';
     if (qFilter === 'p2') return q.partKey === 'p2';
     if (qFilter === 'wrong') return !!st.wrong;
-    if (qFilter === 'todo') return typeof st.pick !== 'number';
     return true;
   });
 
-  let headHtml = `
-    <div class="strip">
-      <b>专治上台断片 · 15 句全覆盖四选一：</b>混合「🎧 听音补漏」「🔗 上句接下句」「🎯 细节精准表达」，答前绝无剧透；选错自动标红，点「只刷错题」集中清零。
-    </div>
-    <div class="filter-strip">
-      <button type="button" class="f-tab ${qFilter==='all'?'on':''}" onclick="setQFilter('all')">全部 15 题<span class="fc">${qOkCnt}/15</span></button>
-      <button type="button" class="f-tab ${qFilter==='p1'?'on':''}" onclick="setQFilter('p1')">Part 1<span class="fc">01–08</span></button>
-      <button type="button" class="f-tab ${qFilter==='p2'?'on':''}" onclick="setQFilter('p2')">Part 2<span class="fc">09–15</span></button>
-      <button type="button" class="f-tab ${qFilter==='wrong'?'on':''}" onclick="setQFilter('wrong')">📕 只刷错题<span class="fc">${qWrongCnt}</span></button>
-      <button type="button" class="f-tab ${qFilter==='todo'?'on':''}" onclick="setQFilter('todo')">未作答<span class="fc">${qTodoCnt}</span></button>
-      <button type="button" class="btn sm ghost" style="margin-left:auto" onclick="resetAllQuiz()">↺ 重置本题流</button>
-    </div>`;
+  let h = `<div class="filter-strip">
+    <button type="button" class="f-tab ${qFilter==='all'?'on':''}" onclick="setQFilter('all')">全部 15 题<span class="fc">${qOkCnt}/15</span></button>
+    <button type="button" class="f-tab ${qFilter==='p1'?'on':''}" onclick="setQFilter('p1')">Part 1<span class="fc">01–08</span></button>
+    <button type="button" class="f-tab ${qFilter==='p2'?'on':''}" onclick="setQFilter('p2')">Part 2<span class="fc">09–15</span></button>
+    <button type="button" class="f-tab ${qFilter==='wrong'?'on':''}" onclick="setQFilter('wrong')">📕 只刷错题<span class="fc">${qWrongCnt}</span></button>
+    <button type="button" class="btn ghost" style="margin-left:auto" onclick="resetAllQuiz()">↺ 重置</button>
+  </div>`;
 
   if (!list.length) {
-    root.innerHTML = headHtml + `<div class="strip ok">当前筛选下没有剩余题目！<button type="button" class="btn sm" style="margin-left:10px" onclick="setQFilter('all')">查看全部 15 题</button></div>`;
+    root.innerHTML = h + `<div class="strip">当前筛选下没有题目！<button type="button" class="btn" style="margin-left:10px" onclick="setQFilter('all')">看全部 15 题</button></div>`;
     return;
   }
 
   const letters = ['A', 'B', 'C', 'D'];
-  const itemsHtml = list.map(q => {
+  h += list.map(q => {
     const st = STATE.q[q.id] || {};
     const answered = typeof st.pick === 'number';
     const line = LINE_BY_ID[q.lineId];
     const rowCls = answered ? (st.ok ? 'is-ok' : 'is-bad') : (st.wrong ? 'is-bad' : '');
-
-    let preAudioHtml = '';
+    let preAudio = '';
     if (q.preAudioLine) {
-      const lbl = q.qType === 'listen' ? '🔊 听本句原声' : `🔊 听上一句 (${q.preAudioLine})`;
-      preAudioHtml = `<button type="button" class="btn sm pri" onclick="playLine('${q.preAudioLine}','100',this)">${lbl}</button>`
-        + (q.qType === 'listen' ? `<button type="button" class="btn sm" onclick="playLine('${q.preAudioLine}','085',this)">0.85×</button>` : '');
+      const lbl = q.qType === 'listen' ? '🔊 听这句' : `🔊 听上一句 (${q.preAudioLine})`;
+      preAudio = `<button type="button" class="btn pri" onclick="playLine('${q.preAudioLine}','100',this)">${lbl}</button>`;
     }
-
     const optsHtml = q.opts.map((op, i) => {
-      let cls = 'q-opt en-opt';
+      let cls = 'q-opt';
       if (answered) {
         if (op.correct) cls += ' correct';
         else if (st.pick === i) cls += ' wrong';
@@ -1252,302 +609,100 @@ function renderTab3() {
       return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz('${q.id}',${i},${op.correct ? 'true' : 'false'})"><b>${letters[i]}.</b> ${esc(op.text)}</button>`;
     }).join('');
 
-    const fbHtml = answered ? `
-      <div class="q-fb ${st.ok ? '' : 'bad'}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-          <b>${st.ok ? '✓ 回答正确！' : '✗ 答错了，已自动收入「只刷错题」'}</b>
-          <span style="display:flex;gap:6px">
-            <button type="button" class="btn sm" onclick="playLine('${q.lineId}','100',this)">🔊 听这句 1.0×</button>
-            <button type="button" class="btn sm" onclick="playLine('${q.lineId}','085',this)">0.85×</button>
-            <button type="button" class="btn sm" onclick="resetOneQuiz('${q.id}')">↺ 重答</button>
-          </span>
-        </div>
-        <div class="q-fb-en">${esc(line.en)}</div>
-        <div class="q-fb-zh">${esc(line.zh)}</div>
-        <div style="margin-top:4px;font-size:13px;color:var(--navy)">${esc(q.explain)}</div>
-      </div>` : '';
+    const fbHtml = answered ? `<div class="q-fb ${st.ok ? '' : 'bad'}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <b>${st.ok ? '✓ 对了！' : '✗ 错了，已收入错题'}</b>
+        <span style="display:flex;gap:6px">
+          <button type="button" class="btn" onclick="playLine('${q.lineId}','100',this)">🔊 听原声</button>
+          <button type="button" class="btn" onclick="resetOneQuiz('${q.id}')">↺ 重答</button>
+        </span>
+      </div>
+      <div class="q-fb-en">${esc(line.en)}</div>
+      <div style="color:var(--sub)">${esc(q.explain)}</div>
+    </div>` : '';
 
-    return `<div class="q-item ${rowCls}" id="q-${q.id}">
+    return `<div class="q-item ${rowCls}">
       <div class="q-meta">
-        <span class="tag">${q.id} · ${q.lineId}</span>
+        <span class="tag">${q.lineId}</span>
         <span class="tag ${q.qType==='chain'?'red':'warn'}">${esc(q.badge)}</span>
-        ${st.wrong ? '<span class="tag red">错题</span>' : ''}
-        ${preAudioHtml}
+        ${preAudio}
       </div>
       <div class="q-stem">${esc(q.stem)}</div>
       <div class="q-opts">${optsHtml}</div>
       ${fbHtml}
     </div>`;
   }).join('');
-
-  root.innerHTML = headHtml + itemsHtml;
+  root.innerHTML = h;
 }
 
-// =========================================================
-// TAB 4: 核心骨架手打拼写检验（.kw-chip 实时点亮）
-// =========================================================
-function normText(s) {
-  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
-
-function checkDrillHits(line, rawVal) {
-  const norm = ' ' + normText(rawVal) + ' ';
-  return line.kws.map(kw => {
-    const nk = normText(kw);
-    return norm.includes(' ' + nk + ' ') || normText(rawVal).includes(nk);
-  });
-}
-
-function maskKeywordHint(kw, idx) {
-  if (!drHintOn) return `骨架 ${idx + 1}`;
-  return kw.split(/(\s+|-)/).map(tok => {
-    if (/^[A-Za-z]+$/.test(tok)) {
-      return tok.length <= 2 ? tok[0] + '_' : tok[0] + '…' + tok[tok.length - 1];
-    }
-    return tok;
-  }).join('');
-}
-
-function onDrillInput(lid, val) {
-  const line = LINE_BY_ID[lid];
-  if (!line) return;
-  STATE.drillInputs[lid] = val;
-  const hits = checkDrillHits(line, val);
-  const allHit = hits.every(Boolean);
-
-  // Update chips & blanks live without losing input focus!
-  const chipWrap = document.getElementById('dr-chips-' + lid);
-  if (chipWrap) {
-    chipWrap.innerHTML = line.kws.map((kw, i) =>
-      `<span class="kw-chip ${hits[i] ? 'hit' : ''}">${hits[i] ? '✓ ' + esc(kw) : '· ' + esc(maskKeywordHint(kw, i))}</span>`
-    ).join('');
-  }
-  const row = document.getElementById('dr-row-' + lid);
-  if (row) {
-    row.querySelectorAll('.dr-blank').forEach((sp, i) => {
-      sp.classList.toggle('hit', !!hits[i]);
-      sp.textContent = hits[i] ? line.kws[i] : `[${i + 1}]`;
-    });
-    row.classList.toggle('is-pass', allHit);
-  }
-  const inp = document.getElementById('dr-inp-' + lid);
-  if (inp) inp.classList.toggle('pass', allHit);
-
-  if (allHit && !STATE.drillDone[lid]) {
-    STATE.drillDone[lid] = true;
-    addReward('dr:' + lid, 15, `✓ ${lid} 骨架全亮`);
-  } else if (!allHit && STATE.drillDone[lid]) {
-    delete STATE.drillDone[lid];
-    saveState();
-    updateMetrics();
-  } else {
-    saveState();
-  }
-}
-
-function onDrillKeydown(lid, ev) {
-  if (ev.key === 'Enter') {
-    ev.preventDefault();
-    const curIdx = LINES.findIndex(x => x.id === lid);
-    const next = LINES[curIdx + 1];
-    if (next) {
-      const nextInp = document.getElementById('dr-inp-' + next.id);
-      if (nextInp) nextInp.focus();
-    }
-  }
-}
-
-function toggleDrillAns(lid) {
-  drAnsOpen[lid] = !drAnsOpen[lid];
-  const el = document.getElementById('dr-ans-' + lid);
-  if (el) el.classList.toggle('open', !!drAnsOpen[lid]);
-}
-
-function toggleAllDrillAns() {
-  const anyClosed = LINES.some(x => !drAnsOpen[x.id]);
-  LINES.forEach(x => { drAnsOpen[x.id] = anyClosed; });
-  renderTab4();
-}
-
-function toggleDrillHint() {
-  drHintOn = !drHintOn;
-  renderTab4();
-}
-
-function clearAllDrill() {
-  STATE.drillInputs = {};
-  STATE.drillDone = {};
-  saveState();
-  updateMetrics();
-  renderTab4();
-  showToast('已清空全部手打记录');
-}
-
-function setDrFilter(f) { drFilter = f; renderTab4(); }
-
-function renderTab4() {
-  const root = document.getElementById('t4-root');
-  const passCnt = LINES.filter(x => STATE.drillDone[x.id]).length;
-  const list = LINES.filter(x => {
-    if (drFilter === 'p1') return x.partKey === 'p1';
-    if (drFilter === 'p2') return x.partKey === 'p2';
-    if (drFilter === 'todo') return !STATE.drillDone[x.id];
-    return true;
-  });
-
-  let headHtml = `
-    <div class="strip">
-      <b>化学英样式四 · 骨架手打实时点亮：</b>不用抄整句！在输入框里直接打出该句的 2–3 个核心英文骨架词（空格隔开即可），命中瞬间绿灯点亮；按 <b>Enter</b> 跳下一句，配合 <b>🔊 听这句</b> 锁死口腔肌肉记忆。
-    </div>
-    <div class="filter-strip">
-      <button type="button" class="f-tab ${drFilter==='all'?'on':''}" onclick="setDrFilter('all')">全部 15 句<span class="fc">${passCnt}/15</span></button>
-      <button type="button" class="f-tab ${drFilter==='p1'?'on':''}" onclick="setDrFilter('p1')">Part 1<span class="fc">01–08</span></button>
-      <button type="button" class="f-tab ${drFilter==='p2'?'on':''}" onclick="setDrFilter('p2')">Part 2<span class="fc">09–15</span></button>
-      <button type="button" class="f-tab ${drFilter==='todo'?'on':''}" onclick="setDrFilter('todo')">只看未通<span class="fc">${15 - passCnt}</span></button>
-      <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn sm ${drHintOn?'pri':''}" onclick="toggleDrillHint()">💡 首尾字母提示：${drHintOn?'开':'关'}</button>
-        <button type="button" class="btn sm" onclick="toggleAllDrillAns()">👁 全部答案</button>
-        <button type="button" class="btn sm ghost" onclick="clearAllDrill()">↺ 清空</button>
-      </span>
-    </div>`;
-
-  if (!list.length) {
-    root.innerHTML = headHtml + `<div class="strip ok">全部 15 句核心骨架已手打通关！可以去「05 上台盲背」整段脱稿验收啦。<button type="button" class="btn sm" style="margin-left:10px" onclick="setDrFilter('all')">查看全部</button></div>`;
-    return;
-  }
-
-  const rowsHtml = list.map(x => {
-    const val = STATE.drillInputs[x.id] || '';
-    const hits = checkDrillHits(x, val);
-    const allHit = hits.every(Boolean);
-    const chipsHtml = x.kws.map((kw, i) =>
-      `<span class="kw-chip ${hits[i] ? 'hit' : ''}">${hits[i] ? '✓ ' + esc(kw) : '· ' + esc(maskKeywordHint(kw, i))}</span>`
-    ).join('');
-    // Replace blanks with hit text if already hit
-    let frameHtml = x.frame;
-    x.kws.forEach((kw, i) => {
-      if (hits[i]) {
-        frameHtml = frameHtml.replace(
-          `<span class="dr-blank" data-idx="${i}">[${i + 1}]</span>`,
-          `<span class="dr-blank hit" data-idx="${i}">${esc(kw)}</span>`
-        );
-      }
-    });
-    return `<div class="drill-row ${allHit ? 'is-pass' : ''}" id="dr-row-${x.id}">
-      <div class="dr-head">
-        <div class="l-meta">
-          <span class="l-num">${String(x.idx).padStart(2, '0')}</span>
-          <span class="l-cue">${esc(x.cue)}</span>
-          ${allHit ? '<span class="tag ok">✓ 骨架通关</span>' : ''}
-        </div>
-        <div class="l-acts">
-          <button type="button" class="btn sm" onclick="playLine('${x.id}','100',this)">🔊 听这句</button>
-          <button type="button" class="btn sm" onclick="playLine('${x.id}','085',this)">0.85×</button>
-          <button type="button" class="btn sm" onclick="toggleDrillAns('${x.id}')">👁 答案</button>
-        </div>
-      </div>
-      <div class="dr-zh">${esc(x.zh)}</div>
-      <div class="dr-frame">${frameHtml}</div>
-      <div class="dr-chips" id="dr-chips-${x.id}">${chipsHtml}</div>
-      <div class="dr-inp-row">
-        <input type="text" class="dr-inp ${allHit ? 'pass' : ''}" id="dr-inp-${x.id}"
-          value="${esc(val)}" placeholder="输入本句核心骨架词（空格隔开，实时点亮）..."
-          autocomplete="off" autocapitalize="off" spellcheck="false"
-          oninput="onDrillInput('${x.id}', this.value)"
-          onkeydown="onDrillKeydown('${x.id}', event)">
-      </div>
-      <div class="dr-ans ${drAnsOpen[x.id] ? 'open' : ''}" id="dr-ans-${x.id}">
-        <div>${x.marked}</div>
-        <div style="font-family:var(--mono);font-size:12px;color:var(--teal);margin-top:4px">骨架答案：${x.kws.map(k => esc(k)).join(' ｜ ')}</div>
-      </div>
-    </div>`;
-  }).join('');
-
-  root.innerHTML = headHtml + rowsHtml;
-}
-
-// =========================================================
-// TAB 5: 上台盲背验收（纯中文提词 → 脱稿顺一遍）
-// =========================================================
+/* TAB 3: 纯中文盲背 */
 function toggleBlindLine(lid) {
   blindOpen[lid] = !blindOpen[lid];
   const box = document.getElementById('blind-en-' + lid);
   const tog = document.getElementById('blind-tog-' + lid);
   if (box) box.classList.toggle('open', !!blindOpen[lid]);
-  if (tog) tog.textContent = blindOpen[lid] ? '收起英文原文 ▲' : '轻点核对英文原文（脱稿先说出口再点）→';
+  if (tog) tog.textContent = blindOpen[lid] ? '收起英文 ▲' : '轻点看英文核对 →';
 }
-
 function toggleAllBlind() {
   const anyClosed = LINES.some(x => !blindOpen[x.id]);
   LINES.forEach(x => { blindOpen[x.id] = anyClosed; });
-  renderTab5();
+  renderTab3();
 }
-
 function fmtTimer(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
 }
-
-function toggleStageTimer() {
-  const btn = document.getElementById('btnStageTimer');
+function toggleTimer() {
+  const btn = document.getElementById('btnTimer');
   if (timerHandle) {
-    clearInterval(timerHandle);
-    timerHandle = null;
-    if (btn) { btn.classList.remove('red-on'); btn.textContent = '▶ 继续计时'; }
+    clearInterval(timerHandle); timerHandle = null;
+    if (btn) { btn.classList.remove('red-on'); btn.textContent = '▶ 继续'; }
   } else {
     timerHandle = setInterval(() => {
       timerSec += 1;
       const rd = document.getElementById('timerReadout');
       if (rd) rd.textContent = fmtTimer(timerSec);
     }, 1000);
-    if (btn) { btn.classList.add('red-on'); btn.textContent = '⏸ 暂停计时'; }
+    if (btn) { btn.classList.add('red-on'); btn.textContent = '⏸ 暂停'; }
   }
 }
-
-function resetStageTimer() {
+function resetTimer() {
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   timerSec = 0;
   const rd = document.getElementById('timerReadout');
-  const btn = document.getElementById('btnStageTimer');
+  const btn = document.getElementById('btnTimer');
   if (rd) rd.textContent = '00:00';
-  if (btn) { btn.classList.remove('red-on'); btn.textContent = '⏱ 模拟计时'; }
+  if (btn) { btn.classList.remove('red-on'); btn.textContent = '⏱ 计时'; }
 }
 
-function renderTab5() {
-  const root = document.getElementById('t5-root');
+function renderTab3() {
+  const root = document.getElementById('t3-root');
   const doneSet = new Set(STATE.doneLines);
-
-  let h = `
-    <div class="calm-bar">
-      <div class="bar-group">
-        <button type="button" class="btn sm pri" onclick="playClip(FULL_AUDIO.p1_100, this)">▶ 整段核对 P1 (0:42)</button>
-        <button type="button" class="btn sm" onclick="playClip(FULL_AUDIO.p1_085, this)">P1 慢 (0:50)</button>
-        <button type="button" class="btn sm pri" onclick="playClip(FULL_AUDIO.p2_100, this)">▶ 整段核对 P2 (0:56)</button>
-        <button type="button" class="btn sm" onclick="playClip(FULL_AUDIO.p2_085, this)">P2 慢 (1:06)</button>
-        <button type="button" class="btn sm ghost" onclick="stopAudio()">■ 停</button>
-      </div>
-      <div class="bar-group">
-        <button type="button" class="btn sm ${timerHandle ? 'red-on' : ''}" id="btnStageTimer" onclick="toggleStageTimer()">${timerHandle ? '⏸ 暂停计时' : '⏱ 模拟计时'}</button>
-        <span class="timer-readout" id="timerReadout">${fmtTimer(timerSec)}</span>
-        <button type="button" class="btn sm ghost" onclick="resetStageTimer()">↺</button>
-        <button type="button" class="btn sm" onclick="toggleAllBlind()">👁 全部翻开/合上</button>
-      </div>
-    </div>`;
+  let h = `<div class="calm-bar">
+    <div class="bar-group">
+      <button type="button" class="btn pri" onclick="playClip(FULL_AUDIO.p1_100, this)">▶ 整段 P1 (34s)</button>
+      <button type="button" class="btn" onclick="playClip(FULL_AUDIO.p1_085, this)">P1 慢 (${P1_SLOW})</button>
+      <button type="button" class="btn pri" onclick="playClip(FULL_AUDIO.p2_100, this)">▶ 整段 P2 (36s)</button>
+      <button type="button" class="btn" onclick="playClip(FULL_AUDIO.p2_085, this)">P2 慢 (${P2_SLOW})</button>
+      <button type="button" class="btn ghost" onclick="stopAudio()">■ 停</button>
+    </div>
+    <div class="bar-group">
+      <button type="button" class="btn ${timerHandle ? 'red-on' : ''}" id="btnTimer" onclick="toggleTimer()">${timerHandle ? '⏸ 暂停' : '⏱ 计时'}</button>
+      <span class="timer-readout" id="timerReadout">${fmtTimer(timerSec)}</span>
+      <button type="button" class="btn ghost" onclick="resetTimer()">↺</button>
+      <button type="button" class="btn" onclick="toggleAllBlind()">👁 全翻/全合</button>
+    </div>
+  </div>`;
 
   let curPart = '';
   for (const x of LINES) {
     const isDone = doneSet.has(x.id);
     if (x.partKey !== curPart) {
       curPart = x.partKey;
-      if (curPart === 'p1') {
-        h += `<div class="part-hd"><h2>Part 1 · 盲背验收（01–08 · 目标 42 秒）</h2><span>${esc(P1_CUE)}</span></div>`;
-      } else {
-        h += `<div class="part-hd"><h2>Part 2 · 盲背验收（09–15 · 目标 56 秒）</h2><span>${esc(P2_CUE)}</span></div>`;
-      }
+      h += curPart === 'p1'
+        ? `<div class="part-hd"><h2>Part 1 · 盲背（01–08 · 34s）</h2><span>${esc(P1_CUE)}</span></div>`
+        : `<div class="part-hd"><h2>Part 2 · 盲背（09–15 · 36s）</h2><span>${esc(P2_CUE)}</span></div>`;
     }
     const open = !!blindOpen[x.id];
-    const ipaHtml = x.ipa ? `<div class="l-ipa" style="margin-top:4px">${esc(x.ipa)}</div>` : '';
     h += `<div class="blind-row ${isDone ? 'is-mastered' : ''}" id="blind-row-${x.id}">
       <div class="l-top">
         <div class="l-meta">
@@ -1555,43 +710,20 @@ function renderTab5() {
           <span class="l-cue">${esc(x.cue)}</span>
         </div>
         <div class="l-acts">
-          <button type="button" class="act-btn play" onclick="playLine('${x.id}','100',this)">🔊 核对原声</button>
-          <button type="button" class="act-btn" onclick="playLine('${x.id}','085',this)">0.85×</button>
-          <button type="button" class="act-btn ${isDone ? 'is-on' : ''}" onclick="toggleDoneLine('${x.id}')">${isDone ? '✓ 盲背过关' : '○ 标记过关'}</button>
+          <button type="button" class="act-btn play" onclick="playLine('${x.id}','100',this)">🔊 原声</button>
+          <button type="button" class="act-btn ${isDone ? 'is-on' : ''}" onclick="toggleDoneLine('${x.id}')">${isDone ? '✓ 过关' : '○ 标熟'}</button>
         </div>
       </div>
       <div class="blind-zh">${esc(x.zh)}</div>
-      <div class="blind-hint">提词锚点：${esc(x.blindHint)}</div>
-      <div class="blind-toggle" id="blind-tog-${x.id}" onclick="toggleBlindLine('${x.id}')">${open ? '收起英文原文 ▲' : '轻点核对英文原文（脱稿先说出口再点）→'}</div>
+      <div class="blind-toggle" id="blind-tog-${x.id}" onclick="toggleBlindLine('${x.id}')">${open ? '收起英文 ▲' : '轻点看英文核对 →'}</div>
       <div class="blind-en ${open ? 'open' : ''}" id="blind-en-${x.id}">
         <div class="l-en" style="margin:0">${x.marked}</div>
-        ${ipaHtml}
+        ${x.ipa ? `<div class="l-ipa" style="margin-top:3px">${esc(x.ipa)}</div>` : ''}
       </div>
     </div>`;
   }
-
   root.innerHTML = h;
 }
-
-// Desktop keyboard shortcuts for Tab 2 WordCamp (disabled when typing in inputs)
-document.addEventListener('keydown', (e) => {
-  const tag = (e.target && e.target.tagName) || '';
-  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-  if (activeTab !== 't2' || wcView !== 'focus') return;
-  const list = getFilteredWC();
-  if (!list.length) return;
-  const w = list[wcIdx];
-  if (e.key === 'ArrowRight') { e.preventDefault(); wcStep(1); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); wcStep(-1); }
-  else if (e.key === ' ') { e.preventDefault(); playLine(w.lineId, '100', null); }
-  else if (['1', '2', '3', '4'].includes(e.key)) {
-    const st = STATE.wc[w.id] || {};
-    if (typeof st.pick !== 'number') {
-      const idx = parseInt(e.key, 10) - 1;
-      if (w.opts[idx]) wcAnswer(w.id, idx, w.opts[idx].correct);
-    }
-  }
-});
 
 updateMetrics();
 renderTab1();
