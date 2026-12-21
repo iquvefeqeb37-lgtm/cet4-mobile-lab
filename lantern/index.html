@@ -456,6 +456,7 @@ function setTab(tab) {
   if (tab === 't1') renderTab1();
   else if (tab === 't2') renderTab2();
   else if (tab === 't3') renderTab3();
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 /* TAB 1 */
