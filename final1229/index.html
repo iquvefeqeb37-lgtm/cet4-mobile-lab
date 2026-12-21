@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>12-29 期末 V3 真人 TED 初稿 · 逐字稿对照与试听</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2.5L24 8.2v11.6L14 25.5 4 19.8V8.2L14 2.5z' fill='%2314191E'/%3E%3Cpath d='M10.5 9.5v9M17.5 9.5v9M10.5 14h7' stroke='%23FFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FFFFFF; --ink: #14191E; --body: #24292F; --sec: #525B66; --muted: #717B86;
+    --red: #8C2D19; --teal: #0F766E; --line: #E5E7EB; --line-dark: #14191E;
+    --sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: Georgia, "Times New Roman", "Noto Serif SC", serif;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--body);
+    font-family: var(--sans); font-size: 16px; line-height: 1.72;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+  .xh-nav {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); height: 54px;
+  }
+  .xh-nav-inner {
+    max-width: 860px; height: 100%; margin: 0 auto; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .xh-nav-left { display: flex; align-items: center; gap: 24px; min-width: 0; }
+  .xh-brand {
+    display: inline-flex; align-items: center; gap: 7px;
+    text-decoration: none; color: var(--ink); font-weight: 800; font-size: 17px; flex-shrink: 0;
+  }
+  .xh-brand svg { width: 22px; height: 22px; display: block; }
+  .xh-tabs { display: flex; align-items: center; gap: 20px; height: 54px; }
+  .xh-tab {
+    appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent;
+    height: 54px; padding: 0 2px; font-family: var(--sans); font-size: 15px; font-weight: 500;
+    color: var(--muted); cursor: pointer; white-space: nowrap; transition: color 0.14s, border-color 0.14s;
+  }
+  .xh-tab:hover { color: var(--ink); }
+  .xh-tab.is-active { color: var(--ink); font-weight: 800; border-bottom-color: var(--ink); }
+  .nav-archive { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .nav-archive:hover { color: var(--ink); text-decoration: underline; }
+
+  .xh-main { max-width: 860px; margin: 0 auto; padding: 24px 20px 84px; }
+  .tab-panel { display: none; }
+  .tab-panel.is-active { display: block; }
+
+  .page-kicker {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.08em; color: var(--red); margin-bottom: 6px;
+  }
+  .page-title { margin: 0 0 8px; font-size: 24px; font-weight: 800; line-height: 1.32; color: var(--ink); }
+  .page-sub { margin: 0 0 18px; font-size: 14.5px; color: var(--sec); line-height: 1.68; }
+  .metric-line {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px;
+    padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; color: var(--sec); margin-bottom: 18px;
+  }
+  .metric-line strong { color: var(--ink); font-weight: 700; }
+  .metric-line .ok { color: var(--teal); font-weight: 700; }
+  .metric-line .hot { color: var(--red); font-weight: 700; }
+
+  .map-fig {
+    margin: 16px 0 22px; padding: 8px 0 6px;
+    border-top: 1.5px solid var(--line-dark); border-bottom: 1.5px solid var(--line-dark);
+    background: #FFFFFF;
+  }
+  .bus-svg { display: block; width: 100%; height: auto; background: #FFFFFF; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .bus-jump { cursor: pointer; }
+  .bus-jump:hover text { opacity: 0.72; }
+
+  .mobile-route { display: none; border-top: 1.5px solid var(--line-dark); border-bottom: 1.5px solid var(--line-dark); padding: 10px 0; margin: 12px 0 18px; font-size: 13.5px; }
+  .mobile-route summary { font-weight: 800; color: var(--ink); cursor: pointer; }
+  .mr-list { margin: 8px 0 0; padding: 0; list-style: none; }
+  .mr-list li { padding: 6px 0; border-top: 1px solid #F0F2F5; cursor: pointer; }
+  .mr-list li b { color: var(--red); font-family: var(--mono); margin-right: 6px; }
+
+  .calm-bar {
+    position: sticky; top: 54px; z-index: 40;
+    background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(6px);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 18px; padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 8px;
+  }
+  .mode-group, .audio-group { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+  .mode-tab {
+    appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent;
+    padding: 4px 2px; font-size: 14.5px; font-weight: 600; color: var(--muted); cursor: pointer; min-height: 36px;
+  }
+  .mode-tab:hover { color: var(--ink); }
+  .mode-tab.is-on { color: var(--red); border-bottom-color: var(--red); font-weight: 800; }
+
+  .tx-link {
+    appearance: none; background: transparent; border: 0; padding: 4px 2px;
+    font-size: 13.8px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 36px;
+    border-bottom: 1px solid transparent;
+  }
+  .tx-link:hover { color: var(--teal); border-bottom-color: var(--teal); }
+  .tx-link.is-playing { color: var(--red); border-bottom-color: var(--red); font-weight: 800; }
+  .tx-link.muted { color: var(--muted); font-weight: 500; }
+  .prog-txt { font-family: var(--mono); font-size: 13px; color: var(--teal); font-weight: 700; }
+
+  .part-hd {
+    margin: 26px 0 4px; padding-bottom: 6px; border-bottom: 1.5px solid var(--line-dark);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .part-hd h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+  .part-hd span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .l-row {
+    padding: 18px 0 16px; border-bottom: 1px solid var(--line);
+    transition: padding-left 0.14s ease, border-color 0.14s ease; scroll-margin-top: 118px;
+  }
+  .l-row.is-mastered { border-left: 2.5px solid var(--teal); padding-left: 14px; }
+  .l-row.is-mastered .l-en { color: #475569; }
+  .l-row.is-playing { border-left: 2.5px solid var(--red); padding-left: 14px; }
+  .l-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .l-meta { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .l-num { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--red); }
+  .l-cue { font-size: 13px; font-weight: 600; color: var(--sec); }
+  .l-acts { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .act-btn {
+    appearance: none; background: transparent; border: 0; padding: 6px 4px;
+    min-width: 34px; min-height: 36px; font-size: 13.5px; font-weight: 700; color: var(--sec); cursor: pointer;
+  }
+  .act-btn:hover { color: var(--ink); }
+  .act-btn.play { color: var(--ink); }
+  .act-btn.is-on { color: var(--teal); }
+  .act-btn.is-playing { color: var(--red); }
+
+  .l-en { font-family: var(--serif); font-size: 19.5px; line-height: 1.62; color: var(--ink); margin: 2px 0 7px; }
+  .l-en b { font-weight: 700; color: #0B1220; }
+  .blank {
+    display: inline; padding: 0 4px 1px; border-bottom: 1.5px dashed var(--red);
+    color: transparent; cursor: pointer; user-select: none;
+  }
+  .blank.is-rev { color: var(--red); border-bottom-style: solid; font-weight: 700; }
+  .blind-tap {
+    padding: 9px 0 9px 12px; border-left: 2px dashed var(--red);
+    color: var(--muted); font-size: 14.5px; cursor: pointer; user-select: none; margin: 4px 0 8px;
+  }
+  .l-zh { font-size: 14.5px; color: var(--sec); line-height: 1.6; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .l-ipa { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .sec-hd {
+    margin: 34px 0 12px; padding-top: 16px; border-top: 1px solid var(--line);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .sec-hd h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+  .sec-hd .idx { font-family: var(--mono); font-size: 13px; color: var(--red); margin-right: 8px; }
+  .sec-hd .note { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .aha-note {
+    border-left: 2.5px solid var(--red); padding: 2px 0 2px 16px; margin: 14px 0 22px;
+    font-size: 14.8px; line-height: 1.8; color: var(--body);
+  }
+  .aha-note p { margin: 0 0 10px; }
+  .aha-note p:last-child { margin-bottom: 0; }
+
+  /* 6 路老师与视频逐字稿抽屉（纯白细分隔线，零卡片） */
+  .src-drawer { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .src-drawer:first-of-type { border-top: 1.5px solid var(--line-dark); }
+  .src-drawer summary {
+    cursor: pointer; list-style: none; display: flex; flex-wrap: wrap;
+    align-items: baseline; gap: 6px 12px; padding: 4px 0;
+  }
+  .src-drawer summary::-webkit-details-marker { display: none; }
+  .src-drawer summary::before { content: "▸"; font-family: var(--mono); font-size: 12px; color: var(--red); width: 12px; display: inline-block; }
+  .src-drawer[open] summary::before { content: "▾"; }
+  .src-id { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--red); }
+  .src-name { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .src-meta { font-family: var(--mono); font-size: 11.8px; color: var(--muted); margin-left: auto; }
+  .q-orig { font-family: var(--serif); font-size: 13.8px; color: var(--ink); line-height: 1.56; margin-bottom: 4px; }
+  .q-zh { font-size: 13px; color: var(--sec); line-height: 1.55; }
+
+  /* 音频播放与复制单行条 */
+  .audio-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .audio-strip-lbl { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--teal); letter-spacing: 0.04em; }
+  .action-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    padding: 8px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px;
+  }
+  .tx-btn {
+    appearance: none; background: transparent; border: 1px solid #CBD5E1; color: var(--ink);
+    padding: 6px 13px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; transition: border-color 0.14s, color 0.14s, background 0.14s;
+  }
+  .tx-btn:hover { border-color: var(--ink); }
+  .tx-btn.solid { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .tx-btn.solid:hover { background: var(--teal); border-color: var(--teal); }
+
+  .f-group-hd {
+    margin: 22px 0 4px; padding-bottom: 5px; border-bottom: 1.5px solid var(--line-dark);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .f-group-hd span { font-size: 14.2px; font-weight: 800; color: var(--teal); }
+  .f-row { padding: 13px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+  .f-row.is-trans { padding: 9px 0 9px 12px; border-left: 2px solid var(--line); }
+  .f-row.lv-2 { padding-left: 16px; }
+  .f-row.lv-3 { padding-left: 32px; }
+  .f-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
+  .f-id { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--red); margin-right: 6px; }
+  .f-mk { font-family: var(--serif); font-size: 13px; font-weight: 800; color: var(--ink); margin-right: 8px; }
+  .f-role { font-size: 12.5px; font-weight: 700; color: var(--sec); }
+  .f-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .f-tag { font-family: var(--mono); font-size: 11px; color: var(--teal); border-bottom: 1px solid #B7DDD8; padding-bottom: 1px; }
+  .f-en { font-family: var(--serif); font-size: 18px; line-height: 1.62; color: var(--ink); margin: 3px 0 5px; }
+  .f-row.is-trans .f-en { font-style: italic; color: var(--sec); font-size: 15.5px; }
+  .f-zh { font-size: 14.5px; color: var(--sec); line-height: 1.66; }
+  .f-ref { font-size: 12.3px; color: var(--muted); line-height: 1.55; margin-top: 5px; }
+
+  .outline-wrap { margin: 14px 0 22px; text-align: center; }
+  .outline-img { display: block; max-width: 100%; width: 640px; height: auto; margin: 0 auto; border: 1px solid var(--line); cursor: zoom-in; }
+  .outline-cap { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+  .tbl-wrap { width: 100%; overflow-x: auto; margin: 10px 0 14px; }
+  table.clean-tbl {
+    width: 100%; border-collapse: collapse; font-size: 13.6px;
+    border-top: 1.5px solid var(--line-dark); border-bottom: 1.5px solid var(--line-dark);
+  }
+  table.clean-tbl th {
+    text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line-dark);
+    font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap;
+  }
+  table.clean-tbl td { padding: 8px 8px; border-bottom: 1px solid #F0F2F5; vertical-align: top; line-height: 1.58; }
+  table.clean-tbl tr:last-child td { border-bottom: 0; }
+  .t-cond { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .t-hit { color: var(--sec); }
+
+  .bib-list { margin: 8px 0 20px; padding: 0; list-style: none; }
+  .bib-list li {
+    padding: 7px 0 7px 22px; text-indent: -22px; border-bottom: 1px solid #F0F2F5;
+    font-size: 13px; color: var(--sec); line-height: 1.62; word-break: break-word;
+  }
+
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 120; background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px 0;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    width: 84vw; max-width: 1040px; max-height: 92vh; background: #FFFFFF;
+    border-top: 2px solid var(--line-dark); border-bottom: 2px solid var(--line-dark);
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 56px rgba(20, 25, 30, 0.14);
+  }
+  .modal-hd { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  .modal-hd strong { font-size: 15px; color: var(--ink); }
+  .modal-body { padding: 16px 20px 24px; overflow-y: auto; text-align: center; }
+  .modal-body img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 150;
+    background: var(--ink); color: #FFFFFF; padding: 8px 18px; font-size: 13.5px;
+    opacity: 0; pointer-events: none; transition: opacity 0.18s;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .xh-nav-inner { padding: 0 16px; }
+    .xh-main { padding: 18px 16px 76px; }
+    .page-title { font-size: 21px; }
+    .l-en { font-size: 18.5px; }
+    .modal-sheet { width: 94vw; }
+    .src-meta { margin-left: 0; }
+  }
+  @media (max-width: 560px) {
+    .cloud-page .map-fig { display: none; }
+    .cloud-page .mobile-route { display: block; }
+    .f-en { font-size: 17px; }
+    .f-row.lv-2 { padding-left: 10px; }
+    .f-row.lv-3 { padding-left: 20px; }
+  }
+</style>
+</head>
+<body class="cloud-page">
+<audio id="player" playsinline preload="none"></audio>
+
+<header class="xh-nav">
+  <div class="xh-nav-inner">
+    <div class="xh-nav-left">
+      <a class="xh-brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5L24 8.2v11.6L14 25.5 4 19.8V8.2L14 2.5z" stroke="#14191E" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M10.5 9.5v9M17.5 9.5v9M10.5 14h7" stroke="#14191E" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>学黑盒 · 期末初稿</span>
+      </a>
+    </div>
+    <a class="nav-archive" href="../lantern/">切回元宵脱稿</a>
+  </div>
+</header>
+
+<main class="xh-main" id="top">
+  
+    <div class="page-kicker">2026-12-29 FINAL 25% INFORMATIVE SPEECH · V3 REAL-TED DRAFT &amp; DEC 22 OUTLINE</div>
+    <h1 class="page-title">大脑为什么会对“高糖+高油”的食物组合一直念念不忘</h1>
+    <p class="page-sub"><strong>Why Our Brain Keeps Craving Sweet-and-Fatty Foods</strong> · 立足同济四平「小北苑二楼自选」实景，全文重读录课与 4 支视频逐字稿后由两路 TED 竞稿 + 双盲审 + 97/100 终极门禁融合定稿。</p>
+
+    <div class="metric-line">
+      <span><strong>365</strong> 实词</span>
+      <span>音频实测 <span class="hot">2:38 (-8%) / 2:51 (-15%)</span></span>
+      <span><span class="ok">0% Persuade</span> · 0 化学硬凑</span>
+      <span><strong>4 / 4</strong> 顶刊 APA DOI</span>
+      <span><strong>1 页</strong> 原生 I/A/1 A4</span>
+    </div>
+
+    <figure class="map-fig">
+      <svg class="bus-svg" viewBox="0 0 820 510" role="img" aria-label="图 0-2 期末 V3 真人 TED 初稿芯片总线架构图" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ic-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse"><path d="M 0.8 1.4 L 9 5 L 0.8 8.6 z" fill="#14191E"/></marker>
+    <marker id="ic-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse"><path d="M 0.8 1.4 L 9 5 L 0.8 8.6 z" fill="#8C2D19"/></marker>
+    <marker id="ic-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse"><path d="M 0.8 1.4 L 9 5 L 0.8 8.6 z" fill="#0F766E"/></marker>
+  </defs>
+  <rect width="820" height="510" fill="#FFFFFF"/>
+
+  <text x="16" y="22" font-size="10.5" font-weight="700" fill="#0F766E" letter-spacing="0.4">IC ARCHITECTURE BUS · 主讲老师全学期要件引脚 → V3「信号与音量」逻辑主芯 → 顶刊实证</text>
+  <text x="804" y="22" font-size="10.5" font-weight="600" fill="#64748B" text-anchor="end">365 实词 · 音频实测 2:38–2:51</text>
+  <line x1="16" y1="32" x2="804" y2="32" stroke="#14191E" stroke-width="1.6"/>
+
+  <text x="16" y="54" font-size="11" font-weight="800" fill="#64748B" letter-spacing="0.4">L1 · INPUT PINS（课程录课 + 4 支参考视频 + 往期风格引脚）</text>
+
+  <line x1="16" y1="68" x2="188" y2="68" stroke="#14191E" stroke-width="1.6"/>
+  <text x="16" y="84" font-size="12" font-weight="800" fill="#14191E">PIN-1 · Doris &amp; Shepherd</text>
+  <text x="16" y="100" font-size="11" fill="#475569">生活感官开场 + 温和拆谣类比</text>
+  <line x1="102" y1="108" x2="102" y2="146" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#ic-ink)"/>
+
+  <line x1="214" y1="68" x2="394" y2="68" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="214" y="84" font-size="12" font-weight="800" fill="#0F766E">PIN-2 · Securing 示范</text>
+  <text x="214" y="100" font-size="11" fill="#475569">排除老调 + 大学生绑定 + Full-ID</text>
+  <line x1="304" y1="108" x2="304" y2="146" stroke="#0F766E" stroke-width="1.4" marker-end="url(#ic-teal)"/>
+
+  <line x1="420" y1="68" x2="594" y2="68" stroke="#14191E" stroke-width="1.6"/>
+  <text x="420" y="84" font-size="12" font-weight="800" fill="#14191E">PIN-3 · 12-08 个人指纹</text>
+  <text x="420" y="100" font-size="11" fill="#475569">短问自答 + Yes/but + 对称金句</text>
+  <line x1="507" y1="108" x2="507" y2="146" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#ic-ink)"/>
+
+  <line x1="620" y1="68" x2="804" y2="68" stroke="#8C2D19" stroke-width="2.2"/>
+  <text x="620" y="84" font-size="12" font-weight="800" fill="#8C2D19">PIN-4 · 12-15 终极红线</text>
+  <text x="620" y="100" font-size="11" fill="#8C2D19">0%劝说 · 原生I/A/1 · 1页A4</text>
+  <line x1="712" y1="108" x2="712" y2="146" stroke="#8C2D19" stroke-width="1.8" marker-end="url(#ic-red)"/>
+
+  <!-- L2: Core Chip -->
+  <line x1="16" y1="152" x2="804" y2="152" stroke="#14191E" stroke-width="2.2"/>
+  <line x1="16" y1="156" x2="804" y2="156" stroke="#14191E" stroke-width="0.8"/>
+  <text x="16" y="175" font-size="11.5" font-weight="800" fill="#14191E" letter-spacing="0.3">L2 · CORE CHIP — V3「信号与音量 / Signal &amp; Volume」五级逻辑主总线（点击跳读）</text>
+
+  <line x1="36" y1="212" x2="784" y2="212" stroke="#CBD5E1" stroke-width="2.4"/>
+  <line x1="184" y1="212" x2="628" y2="212" stroke="#8C2D19" stroke-width="2.4"/>
+
+  <g class="bus-jump" onclick="jumpToFinal('S01')">
+    <circle cx="84" cy="212" r="6" fill="#14191E"/>
+    <text x="84" y="198" font-size="11.5" font-weight="800" fill="#14191E" text-anchor="middle">00 · 食堂钩子</text>
+    <text x="84" y="234" font-size="12" font-weight="800" fill="#14191E" text-anchor="middle">小北苑二楼</text>
+    <text x="84" y="251" font-size="10.5" fill="#475569" text-anchor="middle">白水鸡胸 vs 糖醋里脊</text>
+    <text x="84" y="266" font-size="10.5" fill="#64748B" text-anchor="middle">甩开意志力老调</text>
+    <text x="84" y="282" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">S01–S05 · 0:29</text>
+  </g>
+
+  <g class="bus-jump" onclick="jumpToFinal('S06')">
+    <circle cx="244" cy="212" r="6.5" fill="#8C2D19"/>
+    <text x="244" y="198" font-size="11.5" font-weight="800" fill="#8C2D19" text-anchor="middle">01 · 双重信号</text>
+    <text x="244" y="234" font-size="12" font-weight="800" fill="#14191E" text-anchor="middle">油糖分线撞车</text>
+    <text x="244" y="251" font-size="10.5" fill="#475569" text-anchor="middle">纯油算准·组合算偏</text>
+    <text x="244" y="266" font-size="10.5" fill="#8C2D19" text-anchor="middle">McDougle 24 + Small 18</text>
+    <text x="244" y="282" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">T01+S06–11 · 0:42</text>
+  </g>
+
+  <g class="bus-jump" onclick="jumpToFinal('S12')">
+    <circle cx="410" cy="212" r="6.5" fill="#8C2D19"/>
+    <text x="410" y="198" font-size="11.5" font-weight="800" fill="#8C2D19" text-anchor="middle">02 · 想要&gt;喜欢</text>
+    <text x="410" y="234" font-size="12" font-weight="800" fill="#14191E" text-anchor="middle">多巴胺=追逐开关</text>
+    <text x="410" y="251" font-size="10.5" fill="#475569" text-anchor="middle">第2口惊艳第8口发腻</text>
+    <text x="410" y="266" font-size="10.5" fill="#8C2D19" text-anchor="middle">Berridge 2016</text>
+    <text x="410" y="282" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">T02+S12–16 · 0:32</text>
+  </g>
+
+  <g class="bus-jump" onclick="jumpToFinal('S17')">
+    <circle cx="576" cy="212" r="6.5" fill="#8C2D19"/>
+    <text x="576" y="198" font-size="11.5" font-weight="800" fill="#8C2D19" text-anchor="middle">03 · 静默消音</text>
+    <text x="576" y="234" font-size="12" font-weight="800" fill="#14191E" text-anchor="middle">0增重却压低清淡</text>
+    <text x="576" y="251" font-size="10.5" fill="#475569" text-anchor="middle">大音量耳机盖住人声</text>
+    <text x="576" y="266" font-size="10.5" fill="#8C2D19" text-anchor="middle">Max Planck 2023</text>
+    <text x="576" y="282" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">T03+S17–21 · 0:33</text>
+  </g>
+
+  <g class="bus-jump" onclick="jumpToFinal('S22')">
+    <circle cx="736" cy="212" r="6" fill="#0F766E"/>
+    <text x="736" y="198" font-size="11.5" font-weight="800" fill="#0F766E" text-anchor="middle">04 · 闭环收官</text>
+    <text x="736" y="234" font-size="12" font-weight="800" fill="#14191E" text-anchor="middle">不只喊得更响</text>
+    <text x="736" y="251" font-size="10.5" fill="#475569" text-anchor="middle">还拧小别人的音量</text>
+    <text x="736" y="266" font-size="10.5" fill="#0F766E" text-anchor="middle">0% 劝说 + 回扣食堂</text>
+    <text x="736" y="282" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">S22–S25 · 0:22</text>
+  </g>
+
+  <line x1="16" y1="296" x2="804" y2="296" stroke="#14191E" stroke-width="0.8"/>
+  <line x1="16" y1="300" x2="804" y2="300" stroke="#14191E" stroke-width="2.2"/>
+
+  <!-- L3: Stepped orthogonal PCB traces terminating cleanly at y=335 above y=342 rail (ZERO text crossing!) -->
+  <path d="M 244 300 V 316 H 139 V 335" fill="none" stroke="#8C2D19" stroke-width="1.5" marker-end="url(#ic-red)"/>
+  <line x1="410" y1="300" x2="410" y2="335" stroke="#8C2D19" stroke-width="1.5" marker-end="url(#ic-red)"/>
+  <path d="M 576 300 V 316 H 686 V 335" fill="none" stroke="#8C2D19" stroke-width="1.5" marker-end="url(#ic-red)"/>
+
+  <line x1="16" y1="342" x2="804" y2="342" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="16" y="362" font-size="11.2" font-weight="800" fill="#64748B" letter-spacing="0.3">L3 · VERIFIED EVIDENCE PINS（4 篇 100% 切题顶刊 · 4/4 一一对应 · 零绕口姓氏）</text>
+
+  <line x1="16" y1="374" x2="262" y2="374" stroke="#8C2D19" stroke-width="1.4"/>
+  <text x="16" y="393" font-size="11.8" font-weight="800" fill="#14191E">① McDougle 2024 + Small 2018</text>
+  <text x="16" y="410" font-size="11" fill="#475569">Cell Metabolism · 小鼠双线 + 206/40 成人</text>
+  <text x="16" y="426" font-size="10.8" fill="#64748B">油糖独立迷走神经；等热量加价且组合算偏</text>
+
+  <line x1="286" y1="374" x2="544" y2="374" stroke="#8C2D19" stroke-width="1.4"/>
+  <text x="286" y="393" font-size="11.8" font-weight="800" fill="#14191E">② Berridge &amp; Robinson (2016)</text>
+  <text x="286" y="410" font-size="11" fill="#475569">American Psychologist · 密歇根大学</text>
+  <text x="286" y="426" font-size="10.8" fill="#64748B">多巴胺驱动“想要”而非“喜欢”，饱腹后仍重启</text>
+
+  <line x1="568" y1="374" x2="804" y2="374" stroke="#8C2D19" stroke-width="1.4"/>
+  <text x="568" y="393" font-size="11.8" font-weight="800" fill="#14191E">③ Max Planck &amp; Small (2023)</text>
+  <text x="568" y="410" font-size="11" fill="#475569">Cell Metabolism · N=49 成人 8 周 RCT</text>
+  <text x="568" y="426" font-size="10.8" fill="#64748B">体重血检纹丝未动，大脑奖赏升高·低脂喜好下降</text>
+
+  <line x1="16" y1="448" x2="804" y2="448" stroke="#14191E" stroke-width="1.4"/>
+  <text x="16" y="470" font-size="12" font-weight="800" fill="#0F766E">L4 · 红线总轨全绿：</text>
+  <text x="146" y="470" font-size="11.8" fill="#14191E">0 劝说禁词 ｜ 0 化学硬凑 ｜ 音频实测 <tspan font-weight="800" fill="#8C2D19">2:38 (-8%) / 2:51 (-15%)</tspan> ｜ 原生 I/A/1 单页 A4</text>
+  <text x="16" y="493" font-size="11.5" fill="#64748B">经两路竞稿 + 双盲审 + 终极零上下文门禁（97/100 PROMOTE），0 处 Blocker / P0 / P1 缺陷。</text>
+</svg>
+    </figure>
+
+    <details class="mobile-route">
+      <summary>展开 V3「信号与音量」五级架构路线（点击直跳）</summary>
+      <ul class="mr-list">
+        <li onclick="jumpToFinal('S01')"><b>00 · 0:29</b>小北苑二楼钩子：白水鸡胸青菜 vs 糖醋里脊，甩开意志力老调</li>
+        <li onclick="jumpToFinal('S06')"><b>01 · 0:42</b>双重信号：油糖分线撞车（McDougle 24 + Small 18，纯油算准·组合算偏）</li>
+        <li onclick="jumpToFinal('S12')"><b>02 · 0:32</b>想要&gt;喜欢：多巴胺=追逐开关（Berridge 16，第2口惊艳第8口发腻）</li>
+        <li onclick="jumpToFinal('S17')"><b>03 · 0:33</b>静默消音：0增重却拉低清淡喜爱（Max Planck 23，大音量耳机盖人声）</li>
+        <li onclick="jumpToFinal('S22')"><b>04 · 0:22</b>闭环收官：不只喊得更响，还拧小别人的音量（0% 劝说）</li>
+      </ul>
+    </details>
+
+    <div class="sec-hd">
+      <h2><span class="idx">01</span>为什么 V3 彻底推翻上一版</h2>
+      <span class="note">甩开电报腔与混杂隐喻 · 回归真人 TED 口语</span>
+    </div>
+    <div class="aha-note"><p>上一版（v2.2）被直接打回的病根非常清楚：为了硬塞四篇论文，把英文压成了新闻电报腔（例如 matched low-fat, low-sugar one），既不像真人在 TED 台上说话，也没把主讲老师 12-15 录课、4 支参考视频与你 12-08 获赞的个人语感一条条摊开对照。</p><p>这一版（v3.0）彻底重来：先全文重读主讲老师 12-15 录课、Doris Kim Sung《Metal that breathes》、Patricia Ryan《Don&#x27;t insist on English》、课堂示范《Securing Yourself Online》、11-17 Marshall Shepherd 视频以及你 12-08 获点名表扬的 Closing 原稿；再由两路独立 TED 执笔竞稿 + 两名零上下文盲审评委（口语语感 A + 评分量规/科学口径/大纲格式 B）交叉淘汰融合。</p><p>最终成品守住了四条铁线：① 讲透同济小北苑二楼“白水鸡胸青菜 vs 糖醋里脊”的真实生活认知跃迁（高糖高油不止自己喊得响，还会悄悄把清淡饭菜拧成静音）；② 全程用你最顺嘴的孟氏短问自答、Yes...but、not because...but because、But what&#x27;s more、All in all 骨架，配齐真人试听音频；③ 彻底清零“化学专业”越界、孤立编号与隐喻打架；④ 原生 Word `I. / A. / 1.` 排版 1 页 A4，明天坐第一排递给老师看直接过关。</p></div>
+
+    <div class="sec-hd">
+      <h2><span class="idx">02</span>课程录课、4 支参考视频原话与本稿一条条对照</h2>
+      <span class="note">点击展开每路一手逐字稿原话</span>
+    </div>
+    <details class='src-drawer' open><summary><span class='src-id'>SRC-01</span><span class='src-name'>主讲老师 12-15 录课（第 14 周 · 最高权重）</span><span class='src-meta'>期末 25% 核心量规 · 45:29 / 57:54 / 59:01 / 82:15–89:52 / 93:27 / 99:24</span></summary><div class='tbl-wrap'><table class='clean-tbl'><thead><tr><th>段落 / 时间</th><th>原话与要点提炼</th><th>本稿精确落点</th></tr></thead><tbody><tr><td class='t-cond'>#081–#083 [57:54–59:35]</td><td><div class='q-orig'>When you try to inform, don&#x27;t persuade... 只要你演讲里面听到任何一丝 persuaded 的倾向，你分数就低下来了，九分你是拿不到的。</div><div class='q-zh'>核心一票红线：绝对不劝说、不推动改变，只做中立客观的 Lecturer（说明者）。</div></td><td class='t-hit'>全篇 0 劝说禁词；S25 采用老师当堂盖章句式 &#x27;I hope you&#x27;ll find this information helpful at lunch.&#x27;</td></tr><tr><td class='t-cond'>#085–#087 [60:00–62:01]</td><td><div class='q-orig'>How can we evaluate whether this informative speech is successful? 1. Accuracy. 2. Clarity (convey clearly). 3. Interesting enough rather than boring.</div><div class='q-zh'>三大总评标尺：准确（Accuracy）+ 清晰（Clarity）+ 有趣不无聊（Interest）。</div></td><td class='t-hit'>S08 明确小鼠边界、S09 写清 then Professor 及 N=206/n=40、S20 客观写体重血检未变，全程生活画面零术语。</td></tr><tr><td class='t-cond'>#120 [82:47–83:23]</td><td><div class='q-orig'>Should, ought to, you&#x27;re supposed to, must 这种词尽量不要用……不要喊你应该怎样、一定要怎样、你最好怎样。</div><div class='q-zh'>禁用词清单 + 必须始终站在教室中间（always standing in the middle）。</div></td><td class='t-hit'>自动审计 0 命中 should / must / ought / supposed / need to / have to / avoid / cut down。</td></tr><tr><td class='t-cond'>#124–#129 [85:25–89:52]</td><td><div class='q-orig'>大纲写好了，你的演讲就成功了 90%。Intro 五要素：Hook / Topic / Credibility / Purpose / Preview；Body 三点+段首主题句+细节+承上启下；Conclusion：回顾+意义+难忘结语+不劝说。</div><div class='q-zh'>结构逐条硬指标：明天（12-22）带 1 页大纲给老师把关就是冲着这 90% 去的。</div></td><td class='t-hit'>严格按 A Sample Outline.doc 原生 I./A./1. 层级排入 1 页 A4；Intro S01–S05、Body I–III、Conc S22–S25 逐项对号入座。</td></tr><tr><td class='t-cond'>#137 [93:27–94:03]</td><td><div class='q-orig'>里面要 quote 的时候，一定要告诉我他的 ID。David Tatter, Manager of Wisconsin&#x27;s Consumer Office of Privacy Protection. 很权威。</div><div class='q-zh'>引用权威人物/机构必须说清完整头衔 ID，不能光丢一个姓氏。</div></td><td class='t-hit'>S09 耶鲁前教授 Dr. Dana Small、S14 密歇根教授 Dr. Kent Berridge、S18 德国马普代谢研究所。</td></tr><tr><td class='t-cond'>#061 [41:26–41:59]</td><td><div class='q-orig'>期末你再把手机拿上来，我就可以在教室里直接告诉你，我就给你不及格了！</div><div class='q-zh'>上台禁带手机或电子产品，必须真脱稿。</div></td><td class='t-hit'>全篇刻意剔除 de Lartigue / DiFeliceantonio / Tittgemeyer 等绕口姓氏，并配音频方便脱稿练熟。</td></tr></tbody></table></div></details>
+<details class='src-drawer'><summary><span class='src-id'>SRC-02</span><span class='src-name'>正面 TED 样板 · Doris Kim Sung《Metal that breathes》</span><span class='src-meta'>12-12 微信群视频 · Lecturer 标杆 · 00:00–00:47 / 02:22–02:28 / 08:06–08:36</span></summary><div class='tbl-wrap'><table class='clean-tbl'><thead><tr><th>段落 / 时间</th><th>原话与要点提炼</th><th>本稿精确落点</th></tr></thead><tbody><tr><td class='t-cond'>[00:00–00:13]</td><td><div class='q-orig'>I was one of those kids that, every time I got in the car, I basically had to roll down the window. It was usually too hot, too stuffy or just too smelly...</div><div class='q-zh'>完全不背词典定义，直接用童年坐车闷热的生活感官一幕拉听众入戏。</div></td><td class='t-hit'>S01 直接走进同济小北苑二楼自选窗口：白水鸡胸青菜 vs 酥脆糖醋里脊。</td></tr><tr><td class='t-cond'>[00:30–00:41]</td><td><div class='q-orig'>Things have changed now... So there&#x27;s no more signal for us to tell us to stop.</div><div class='q-zh'>极短口语转折句 &#x27;Things have changed now.&#x27;，把过去自然常态与现代打破一刀切开。</div></td><td class='t-hit'>S07 原味化用：&#x27;In nature, fruit gives sugar and nuts give fat—they rarely meet. Things have changed now.&#x27;</td></tr><tr><td class='t-cond'>[08:06–08:36]</td><td><div class='q-orig'>Even at the end of her speech, she didn&#x27;t try a little to persuade us... (主讲老师 #067 评语)</div><div class='q-zh'>通篇只分享原理与发现，到最后一秒都保持优雅客观的观察者姿态。</div></td><td class='t-hit'>S24–S25 只留下“拧小其他食物音量”的清醒洞察，零劝诫、零推销。</td></tr></tbody></table></div></details>
+<details class='src-drawer'><summary><span class='src-id'>SRC-03</span><span class='src-name'>反面 TED 参照 · Patricia Ryan《Don&#x27;t insist on English》</span><span class='src-meta'>12-12 微信群视频 · Advocate 避坑警示 · 12-15 录课 #071–#081 [51:47–58:26]</span></summary><div class='tbl-wrap'><table class='clean-tbl'><thead><tr><th>段落 / 时间</th><th>原话与要点提炼</th><th>本稿精确落点</th></tr></thead><tbody><tr><td class='t-cond'>#071 &amp; #080 [51:47 / 57:13]</td><td><div class='q-orig'>She was not only about the status quo, but also persuaded us to do something different, to make some changes... So the second speaker is obviously an advocate.</div><div class='q-zh'>反面教材示范：用 4 个论据号召听众“改变做法/捍卫母语”，属于劝说型 Advocate，期末绝不可踩。</div></td><td class='t-hit'>避坑核查：本稿绝不号召“少吃油炸/多吃鸡胸/远离糖油”，只客观拆解大脑为什么会这样反应。</td></tr></tbody></table></div></details>
+<details class='src-drawer'><summary><span class='src-id'>SRC-04</span><span class='src-name'>课堂完整示范 · 美国大学生《Securing Yourself Online》</span><span class='src-meta'>12-15 课堂逐句暂停精讲样板 · 12-15 录课 #131–#149 [90:00–99:53]</span></summary><div class='tbl-wrap'><table class='clean-tbl'><thead><tr><th>段落 / 时间</th><th>原话与要点提炼</th><th>本稿精确落点</th></tr></thead><tbody><tr><td class='t-cond'>#132–#133 [90:50–92:01]</td><td><div class='q-orig'>You&#x27;re at risk. All of us are at risk. And I&#x27;m not talking about STDs, global warming, or terrorism. I&#x27;m talking about your life online.</div><div class='q-zh'>排他转折起手：先排除大家脑子里默认的老套路，再把真正主题亮出来。</div></td><td class='t-hit'>S02 直接镜像：&#x27;And I&#x27;m not talking about willpower—I&#x27;m talking about why our brain keeps craving sweet-and-fatty foods.&#x27;</td></tr><tr><td class='t-cond'>#136 [92:58–93:27]</td><td><div class='q-orig'>As college students, we are particularly vulnerable because we spend so much time online.</div><div class='q-zh'>主讲老师停下来大赞的“听众绑定神来之笔”：直接点出在座大学生的切身处境。</div></td><td class='t-hit'>S03 直接镜像：&#x27;As college students, we pass those trays every day.&#x27;</td></tr><tr><td class='t-cond'>#148–#149 [98:55–99:53]</td><td><div class='q-orig'>At the beginning of this speech, I said... I&#x27;ve shared three proven ways... I hope you&#x27;ll find this information helpful...</div><div class='q-zh'>主讲老师下课前最后盖章的完美结尾：首尾呼应 + 三点复盘 + 只说“希望对你有用”。</div></td><td class='t-hit'>S22 + S25 完整镜像：&#x27;At the beginning, we pictured Xiaobeiyuan...&#x27; + &#x27;I hope you&#x27;ll find this information helpful at lunch. Thank you.&#x27;</td></tr></tbody></table></div></details>
+<details class='src-drawer'><summary><span class='src-id'>SRC-05</span><span class='src-name'>11-17 微信科普视频 · Dr. Marshall Shepherd（TEDxUGA）</span><span class='src-meta'>早期群发科学传播标杆 · 03:16–04:47 / 08:50–09:21</span></summary><div class='tbl-wrap'><table class='clean-tbl'><thead><tr><th>段落 / 时间</th><th>原话与要点提炼</th><th>本稿精确落点</th></tr></thead><tbody><tr><td class='t-cond'>[03:16–03:48]</td><td><div class='q-orig'>Now, these sound like big, fancy academic terms, and they are, but when I describe them, you&#x27;re going to be like, oh, I recognize that.</div><div class='q-zh'>口语词 &#x27;Now,&#x27; 轻松起头，把大块学术概念翻译成听众一听就点头“我经历过！”的生活共鸣。</div></td><td class='t-hit'>S13 &#x27;Now, everyone calls dopamine the &quot;happy chemical,&quot; until you check the science.&#x27; + S15 第二口惊艳/第八口发腻体感。</td></tr><tr><td class='t-cond'>[04:20–04:47]</td><td><div class='q-orig'>Weather is your mood, and climate is your personality. Think about that.</div><div class='q-zh'>用一个听众秒懂的日常感官类比，把复杂科学机制压进一句话。</div></td><td class='t-hit'>S21 &#x27;like loud headphones muting normal talk&#x27; + S24 声音大小对比收尾（统一成单一“信号与音量”主线，不混杂类比）。</td></tr></tbody></table></div></details>
+<details class='src-drawer'><summary><span class='src-id'>SRC-06</span><span class='src-name'>本人 12-08 Closing 原稿（12-15 #053 获点名表扬）</span><span class='src-meta'>本人真实舞台语感指纹 · 12-08 舞台版 P01–P05 &amp; 12-15 #053 [36:36]</span></summary><div class='tbl-wrap'><table class='clean-tbl'><thead><tr><th>段落 / 时间</th><th>原话与要点提炼</th><th>本稿精确落点</th></tr></thead><tbody><tr><td class='t-cond'>P02–P03 原稿</td><td><div class='q-orig'>So first: what can never be cut? Those are the core steps. Yes, alcohol kills fast, but only where it touches... Second: what stops busy teams...? not because they lack care, but because thirty seconds is too much.</div><div class='q-zh'>本人最顺嘴、最有气场的四件套：短问自答立论 + Yes..., but... 让步转折 + not because..., but because... 归因。</div></td><td class='t-hit'>S06 / S12 / S17 三段对称短问自答 + S15 &#x27;Yes, bite two..., but bite eight...&#x27; + S16 &#x27;not because..., but because...&#x27;。</td></tr><tr><td class='t-cond'>P04–P05 原稿</td><td><div class='q-orig'>But what&#x27;s more? ... All in all, what is good science? ... good science earns trust in the lab, and smart design earns survival in the ward!</div><div class='q-zh'>本人招牌升维过桥 &#x27;But what&#x27;s more?&#x27; + &#x27;All in all,&#x27; 提纯 + 结尾对称金句。</div></td><td class='t-hit'>T03 &#x27;But what&#x27;s more?&#x27; + S23 &#x27;All in all, appetite rewires...&#x27; + S24 &#x27;do not just shout louder; they turn down the volume on everything else.&#x27;</td></tr></tbody></table></div></details>
+
+    <div class="sec-hd">
+      <h2><span class="idx">03</span>V3 真人 TED 口语中英对照初稿 + 试听音频</h2>
+      <span class="note">Edge Neural Andrew · 手机/平板直接点播</span>
+    </div>
+    <div class="audio-strip">
+      <span class="audio-strip-lbl">实测试听</span>
+      <button type="button" class="tx-link" onclick="playClip('audio/full_v3_092.mp3', this)">▶ 整篇自然语速 (2:38)</button>
+      <button type="button" class="tx-link" onclick="playClip('audio/full_v3_085.mp3', this)">▶ 慢速稳妥版 (2:51)</button>
+      <button type='button' class='tx-link' onclick="playClip('audio/sec_intro_092.mp3', this)">▶ Introduction (0:29)</button><button type='button' class='tx-link' onclick="playClip('audio/sec_b1_092.mp3', this)">▶ Body I (0:42)</button><button type='button' class='tx-link' onclick="playClip('audio/sec_b2_092.mp3', this)">▶ Body II (0:32)</button><button type='button' class='tx-link' onclick="playClip('audio/sec_b3_092.mp3', this)">▶ Body III (0:33)</button><button type='button' class='tx-link' onclick="playClip('audio/sec_conc_092.mp3', this)">▶ Conclusion (0:22)</button>
+      <button type="button" class="tx-link muted" onclick="stopAudio()">■ 停</button>
+    </div>
+    <div class="action-strip">
+      <button type="button" class="tx-btn solid" onclick="copyText('outline')">复制原生 Outline</button>
+      <button type="button" class="tx-btn" onclick="copyText('en')">复制纯英文口播</button>
+      <button type="button" class="tx-btn" onclick="copyText('bi')">复制中英对照</button>
+      
+    </div>
+    <div id="finalList"></div>
+
+    <div class="sec-hd">
+      <h2><span class="idx">04</span>12-22 明天第一排面谈：1 页纸原生编号 A4 大纲实拍</h2>
+      <span class="note">匿名预览版（1 页 A4 · 点图居中放大）</span>
+    </div>
+    <div class="outline-wrap">
+      <img class="outline-img" id="outlinePreview" src="outline_v3_public_page_01.png?v=184639" alt="12-22 面谈 1 页纸原生编号 A4 Outline 实拍" onclick="openModal()">
+      <div class="outline-cap">1:1 复刻 A Sample Outline.doc 原生多级编号（I. / A. / 1. 无孤立子项、括号斜体 Transition、4 条斜体 APA DOI），单页 A4 直接打印。</div>
+    </div>
+
+    <div class="sec-hd">
+      <h2><span class="idx">05</span>多 Agent 竞稿与双盲审纠偏记录 · APA 7th 书目</h2>
+      <span class="note">97/100 终极盲审 PROMOTE · 4/4 DOI</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="clean-tbl">
+        <thead><tr><th>阶段</th><th>执行角色</th><th>真实淘汰与修正产出</th></tr></thead>
+        <tbody><tr><td class='t-cond'>R1 · 两路真人 TED 竞稿</td><td>TED Writer #1（孟氏问答 + Securing 骨架） vs TED Writer #2（Doris + Shepherd 叙事）</td><td>放弃电报压缩体，全文对照 12-15 录课 + 4 支视频 + 12-08 讲者本人原稿各写一版完整口语初稿（355w / 356w）。</td></tr><tr><td class='t-cond'>R2 · 零上下文盲审 A</td><td>Blind Judge A（TED 口语呼吸感、孟氏语感与隐喻统一审计）</td><td>裁定 Writer #1 骨架胜出（81 vs 74）；拦截两版均偷带的“化学专业”红线；砍掉天气/气候与盲算器等混杂隐喻，统一收敛到单一「信号与音量」主线并肃清翻译腔。</td></tr><tr><td class='t-cond'>R2 · 零上下文盲审 B</td><td>Blind Judge B（主讲老师 12-15 量规、4 篇顶刊口径与 Sample Outline 格式审计）</td><td>裁定 Writer #1 胜出（84 vs 71）；拦截 Writer #2 三处孤立 `1.` 编号与三处科学细节缺失；修正 `mouse studies` 复数为单数 `a 2024 mouse study` 实现 4/4 一一对应，修正统计过满表述。</td></tr><tr><td class='t-cond'>R3 · 音频实测 &amp; 终极盲审</td><td>Edge Neural TTS（en-US-AndrewNeural）实测 + Final Blind Gate</td><td>实测全篇 365 词：默认语速 2:25，自然舞台语速（-8%）2:38，慢速稳妥版（-15%）2:51；零劝说词、零绕口姓氏、4/4 APA DOI 全齐。</td></tr></tbody>
+      </table>
+    </div>
+    <ol class="bib-list" id="bibList"></ol>
+    
+</main>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal-sheet">
+    <div class="modal-hd">
+      <strong>12-22 面谈 Outline（原生 I./A./1. 单页 A4 · 365 实词）</strong>
+      <button type="button" class="tx-btn" onclick="closeModal()">返回 / 关闭</button>
+    </div>
+    <div class="modal-body"><img src="outline_v3_public_page_01.png?v=184639" alt="12-22 A4 Outline 预览"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const APP = {"ver": "184639", "final": {"version": "v3.0_TED_DoubleBlind_Fused", "title_en": "Why Our Brain Keeps Craving Sweet-and-Fatty Foods", "title_zh": "大脑为什么会对“高糖+高油”的食物组合一直念念不忘", "subtitle_en": "Double Signal · Wanting Without Liking · Plain Food Going Quiet", "specific_purpose": "To inform my audience about how sweet-and-fatty foods scramble calorie sense, separate wanting from liking, and quietly turn down the brain's response to plain meals.", "central_idea": "Cravings for sweet-and-fatty foods come from three biological shifts: colliding fat-and-sugar signals that scramble calorie judgment, dopamine-driven wanting that outlives liking, and a silent volume drop on plain food before body weight changes.", "metrics": {"raw_words": 365, "expanded_words": 386, "persuade_hits": 0, "chemistry_hits": 0, "surname_trap_hits": 0, "outline_orphan_sublevels": 0, "tts_voice": "en-US-AndrewNeural", "tts_durations_sec": {"full_v3_100.mp3": 145.2, "full_v3_092.mp3": 157.9, "full_v3_085.mp3": 170.9, "sec_intro_092.mp3": 29.1, "sec_b1_092.mp3": 41.9, "sec_b2_092.mp3": 32.4, "sec_b3_092.mp3": 33.0, "sec_conc_092.mp3": 21.9}, "tts_full_100": "2:25", "tts_full_092": "2:38", "tts_full_085": "2:51"}, "why_v3_better_zh": "上一版（v2.2）被直接打回的病根非常清楚：为了硬塞四篇论文，把英文压成了新闻电报腔（例如 matched low-fat, low-sugar one），既不像真人在 TED 台上说话，也没把主讲老师 12-15 录课、4 支参考视频与你 12-08 获赞的个人语感一条条摊开对照。\n这一版（v3.0）彻底重来：先全文重读主讲老师 12-15 录课、Doris Kim Sung《Metal that breathes》、Patricia Ryan《Don't insist on English》、课堂示范《Securing Yourself Online》、11-17 Marshall Shepherd 视频以及你 12-08 获点名表扬的 Closing 原稿；再由两路独立 TED 执笔竞稿 + 两名零上下文盲审评委（口语语感 A + 评分量规/科学口径/大纲格式 B）交叉淘汰融合。\n最终成品守住了四条铁线：① 讲透同济小北苑二楼“白水鸡胸青菜 vs 糖醋里脊”的真实生活认知跃迁（高糖高油不止自己喊得响，还会悄悄把清淡饭菜拧成静音）；② 全程用你最顺嘴的孟氏短问自答、Yes...but、not because...but because、But what's more、All in all 骨架，配齐真人试听音频；③ 彻底清零“化学专业”越界、孤立编号与隐喻打架；④ 原生 Word `I. / A. / 1.` 排版 1 页 A4，明天坐第一排递给老师看直接过关。", "section_audio": [{"slug": "sec_intro", "label": "Introduction", "file": "audio_final_1229_v3/sec_intro_092.mp3", "dur": "0:29"}, {"slug": "sec_b1", "label": "Body I · 双重信号", "file": "audio_final_1229_v3/sec_b1_092.mp3", "dur": "0:42"}, {"slug": "sec_b2", "label": "Body II · 想要与喜欢", "file": "audio_final_1229_v3/sec_b2_092.mp3", "dur": "0:32"}, {"slug": "sec_b3", "label": "Body III · 静默消音", "file": "audio_final_1229_v3/sec_b3_092.mp3", "dur": "0:33"}, {"slug": "sec_conc", "label": "Conclusion · 闭环收官", "file": "audio_final_1229_v3/sec_conc_092.mp3", "dur": "0:22"}], "blocks": [{"id": "S01", "section": "Introduction", "outline_group": "Introduction", "level": 1, "marker": "I.", "en": "Picture Xiaobeiyuan's second floor tonight: plain chicken and greens beside crispy sweet-and-sour pork.", "zh": "想象一下今晚站在小北苑二楼自选窗口前：白水鸡胸和青菜，正紧挨着酥脆油亮的糖醋里脊。", "role": "具象校园场景钩子", "shadows": ["12-15 Intro① Hook", "Doris感官起手", "Shepherd贴近听众"], "technique_mirror": "零术语同济实景画面 + 二元感官反差，5 秒把全班带回今晚食堂餐盘前。", "teacher_video_ref": "① 12-15 主讲老师 #125（Intro ① Attention Grabber）& #087（有趣不枯燥）；② Metal that breathes [00:00–00:11] 日常感官场景起手；③ 11-17 Marshall Shepherd [08:50–09:05] 'come very close to home'；④ 本人 12-08 Closing P01 标志性二元对比开场。", "ipa_watch": "crispy /ˈkrɪspi/"}, {"id": "S02", "section": "Introduction", "outline_group": "Introduction", "level": 1, "marker": "II.", "en": "And I'm not talking about willpower—I'm talking about why our brain keeps craving sweet-and-fatty foods.", "zh": "我今天聊的不是意志力够不够强——而是我们的大脑，为什么总对高糖高油的食物念念不忘。", "role": "排除老调 + 引出主题", "shadows": ["12-15 Intro② Topic", "Securing排除法"], "technique_mirror": "直接复刻《Securing Yourself Online》高分排他句式，一刀甩开“多巴胺+意志力”营销号套路，干净亮明主题。", "teacher_video_ref": "① 12-15 #132–#133 示范视频原句 'And I'm not talking about STDs, global warming, or terrorism. I'm talking about your life online.'；② 12-15 #125（Intro ② Introduce the topic）& #100–#101（避开陈词滥调、选独特视角）。", "ipa_watch": "craving /ˈkreɪvɪŋ/"}, {"id": "S03", "section": "Introduction", "outline_group": "Introduction", "level": 1, "marker": "III.", "en": "As college students, we pass those trays every day.", "zh": "作为大学生，我们每天都会从这一排排餐盘前经过。", "role": "听众强绑定", "shadows": ["12-15 听众关联", "Securing同龄视角"], "technique_mirror": "9 词拉满在场相关性，直接把话题锁死在每位同济听众的日常三餐里。", "teacher_video_ref": "① 12-15 #136 示范视频原句 'As college students, we are particularly vulnerable...'（主讲老师当堂点夸：把话题跟观众紧密联系在一起，这个小伙子很聪明）；② 12-15 #123（Know your audience）。", "ipa_watch": ""}, {"id": "S04", "section": "Introduction", "outline_group": "Introduction", "level": 1, "marker": "IV.", "en": "Eating there myself, I got curious and read four peer-reviewed neuroscience studies.", "zh": "我自己天天去那儿吃饭，越想越好奇，于是精读了四项同行评审的神经科学研究。", "role": "同龄人可信度（零化学硬凑）", "shadows": ["12-15 Intro③ Credibility", "同龄真实调研"], "technique_mirror": "自然交代“亲身吃食堂 + 查四篇顶刊”的双重可信度，不硬扯专业，真诚得体。", "teacher_video_ref": "① 12-15 #125（Intro ③ Establish credibility：说明你凭什么有资格讲）；② 12-15 #134–#135（Securing Yourself Online 亲身经历建信）；③ 12-15 #122（先做扎实研究）。", "ipa_watch": "neuroscience /ˈnjʊroʊˌsaɪəns/"}, {"id": "S05", "section": "Introduction", "outline_group": "Introduction", "level": 1, "marker": "V.", "en": "Today, I'll explain three shifts: a double signal, wanting without liking, and plain food going quiet.", "zh": "今天我会讲清三个变化：双重信号、没有喜欢的“想要”，以及清淡饭菜悄悄变“静音”。", "role": "目的陈述 + 三点路标", "shadows": ["12-15 Intro④⑤ Purpose+Preview", "12-01三点路标"], "technique_mirror": "纯客观 Lecturer 动词 explain + 三个极短白话意象，与主体 I/II/III 和结尾复盘逐词闭环。", "teacher_video_ref": "① 12-15 #126–#127（Intro ④ State purpose + ⑤ Preview main points）；② 12-15 #139–#140（Securing 'Today I'd like to explain three...'）；③ 12-01 录课（无字幕也要让听众听清三点结构）。", "ipa_watch": ""}, {"id": "T01", "section": "Transition 1", "outline_group": "Transition", "level": 0, "marker": "(Transition)", "en": "Let's start with the first bite.", "zh": "我们先从第一口说起。", "role": "过渡 1（导言→主体一）", "shadows": ["Sample Outline括号体例", "12-15 承上启下"], "technique_mirror": "6 词极简口语过桥，严格对齐范本 `(Transition: Let's start with...)`。", "teacher_video_ref": "① A Sample Outline.doc 原句 `(Transition: Let's start with the history of the festival.)`；② 12-15 #128（transitional devices 承上启下）。", "ipa_watch": ""}, {"id": "S06", "section": "Body I · 双重信号与热量错算", "outline_group": "Body 1", "level": 1, "marker": "I.", "en": "So first: why do fat and sugar scramble our calorie sense? Two signals collide.", "zh": "先看第一个问题：为什么油和糖一碰头，大脑估算热量就乱了套？因为两条信号撞在了一起。", "role": "主体一主题句（孟氏自问自答）", "shadows": ["孟12-08 So first问句", "12-15 段首Topic Sentence"], "technique_mirror": "复刻本人 12-08 招牌 'So first: ...?' 短问短答节奏，把主论点直接钉进听众耳朵。", "teacher_video_ref": "① 本人 12-08 Closing P02（'So first: what can never be cut? Those are the core steps.'）；② 12-15 #127–#128（我就去听那个主题句）；③ 12-15 #140（Securing 内部设问 'What makes a strong password?'）。", "ipa_watch": "scramble /ˈskræmbəl/"}, {"id": "S07", "section": "Body I · 双重信号与热量错算", "outline_group": "Body 1", "level": 2, "marker": "A.", "en": "In nature, fruit gives sugar and nuts give fat—they rarely meet. Things have changed now.", "zh": "自然界里，水果给糖、坚果给油，两者极少碰头。可如今，一切都变了。", "role": "自然常态 vs 现代转折", "shadows": ["Doris原句节奏", "零术语铺垫"], "technique_mirror": "化用 Doris Kim Sung 标志性转折 'Things have changed now.'，一句话交代演化背景，口语呼吸感极佳。", "teacher_video_ref": "① Metal that breathes [00:30–00:38] Doris 原句 'Things have changed now.' 与自然/现代反差；② 12-15 #086（Clarity 清晰易懂）。", "ipa_watch": ""}, {"id": "S08", "section": "Body I · 双重信号与热量错算", "outline_group": "Body 1", "level": 2, "marker": "B.", "en": "A 2024 mouse study found separate gut nerves: one for fat, one for sugar.", "zh": "2024 年一项小鼠研究发现，肠道里藏着两条独立的神经通路：一条专认油，一条专认糖。", "role": "实证 1：肠道独立双线（1:1 对应 2024 论文）", "shadows": ["12-15 Accuracy物种边界", "零法语拗口姓氏"], "technique_mirror": "单数精确标注 'A 2024 mouse study'（1:1 映射 McDougle 2024），严谨守住小鼠边界，跳过迷走神经节术语和难读姓氏 de Lartigue。", "teacher_video_ref": "① 12-15 #085（评分第一铁律 Accuracy：严守动物模型口径）；② Metal that breathes [03:19–03:36] 用极简物理/生物分工讲透机理；③ 文献：McDougle et al. (2024), Cell Metabolism。", "ipa_watch": ""}, {"id": "S09", "section": "Body I · 双重信号与热量错算", "outline_group": "Body 1", "level": 2, "marker": "C.", "en": "In 2018, Dr. Dana Small, then Professor of Psychiatry at Yale University, studied 206 adults and scanned 40 in a cash auction.", "zh": "2018 年，时任耶鲁大学精神病学教授的达娜·斯莫尔博士研究了 206 名成年人，并在真钱拍卖中扫描了其中 40 人的大脑。", "role": "实证 2：Full-ID 权威引用（精确样本口径）", "shadows": ["12-15 Quote必报ID", "Accuracy分层样本"], "technique_mirror": "完整报出姓名、时效精准职务（then Professor）与大学，同时分清总样本 206 与扫描 40，零绕口姓氏。", "teacher_video_ref": "① 12-15 #137–#138（主讲老师暂停强调：里面要 quote 的时候，一定要告诉我他的 ID，很权威）；② 12-15 #085（Accuracy）；③ 文献：DiFeliceantonio, Small et al. (2018), Cell Metabolism。", "ipa_watch": "Psychiatry /saɪˈkaɪətri/ · auction /ˈɔːkʃən/"}, {"id": "S10", "section": "Body I · 双重信号与热量错算", "outline_group": "Body 1", "level": 3, "marker": "1.", "en": "With equal calories, brain reward spiked and people paid more real money for fat-and-carb combos.", "zh": "在热量完全相同的情况下，大脑奖赏信号飙升，受试者也愿为油碳组合掏出更多真钱。", "role": "子证据 1：等热量却出更高真钱", "shadows": ["12-15 丰满细节", "零压缩电报腔"], "technique_mirror": "用自然顺口的 'With equal calories' 讲透等热量控制，突出“花真钱加价”的硬实证反差。", "teacher_video_ref": "① 12-15 #128（supporting details, examples and evidence）；② 文献：DiFeliceantonio, Small et al. (2018)。", "ipa_watch": ""}, {"id": "S11", "section": "Body I · 双重信号与热量错算", "outline_group": "Body 1", "level": 3, "marker": "2.", "en": "They judged pure fat accurately, yet miscounted the calories in combos.", "zh": "他们估算纯油食物的热量其实挺准，可一旦遇上混合菜，脑子就算偏了。", "role": "子证据 2：纯油算准 vs 混合算偏", "shadows": ["12-15 认知反转", "隐喻统一"], "technique_mirror": "保留纯脂肪对照精度的关键科学事实，用动词 miscounted 呼应主题句 scramble，告别混杂隐喻。", "teacher_video_ref": "① 12-15 #085（Accuracy：保留纯油基线对照）& #087（Interest 反直觉亮点）；② 文献：DiFeliceantonio, Small et al. (2018)。", "ipa_watch": "accurately /ˈækjərətli/"}, {"id": "T02", "section": "Transition 2", "outline_group": "Transition", "level": 0, "marker": "(Transition)", "en": "Why does craving linger?", "zh": "那为什么这股馋意还散不去呢？", "role": "过渡 2（主体一→主体二）", "shadows": ["设问式自然转场", "12-15 承上启下"], "technique_mirror": "4 词短问句顺着第一口估值，自然追问吃饱后的念念不忘。", "teacher_video_ref": "① 12-15 #128（承上启下）；② Metal that breathes [02:14] & Marshall Shepherd [02:41] 设问推进。", "ipa_watch": "linger /ˈlɪŋɡər/"}, {"id": "S12", "section": "Body II · “想要”活得比“喜欢”久", "outline_group": "Body 2", "level": 1, "marker": "II.", "en": "Second: what keeps cravings alive? Wanting outlives liking.", "zh": "第二：到底是什么让嘴馋一直关不掉？因为“想要”比“喜欢”更持久。", "role": "主体二主题句（孟氏自问自答）", "shadows": ["孟12-08 Second问句", "12-15 段首Topic Sentence"], "technique_mirror": "与第一段对称的 8 词短问短答，3 个词 'Wanting outlives liking' 瞬间立住整段记忆锚点。", "teacher_video_ref": "① 本人 12-08 Closing P03（'Second: what stops busy teams from finishing them? That's time.'）；② 12-15 #127–#128（Topic Sentence）。", "ipa_watch": ""}, {"id": "S13", "section": "Body II · “想要”活得比“喜欢”久", "outline_group": "Body 2", "level": 2, "marker": "A.", "en": "Now, everyone calls dopamine the \"happy chemical,\" until you check the science.", "zh": "平时人人都把多巴胺叫成“快乐分子”，直到你真正去翻科学结论。", "role": "Shepherd 式温和拆谣", "shadows": ["11-17 Shepherd语感", "打破刻板常识"], "technique_mirror": "复刻 Marshall Shepherd 轻松亲和的口语开场词 'Now,'，零说教拆解“多巴胺=快乐”的流行误解。", "teacher_video_ref": "① 11-17 Marshall Shepherd TEDxUGA [03:16–04:20] 温和幽默拆解科学误区；② 12-15 #087（Interest）& #100–#101（让人眼前一亮的新视角）。", "ipa_watch": "dopamine /ˈdoʊpəmiːn/"}, {"id": "S14", "section": "Body II · “想要”活得比“喜欢”久", "outline_group": "Body 2", "level": 2, "marker": "B.", "en": "In 2016, Dr. Kent Berridge, Professor of Psychology and Neuroscience at the University of Michigan, explained that dopamine drives wanting, not liking.", "zh": "2016 年，密歇根大学心理学与神经科学教授肯特·贝里奇博士阐明：多巴胺驱动的是“想要”，而不是“喜欢”。", "role": "实证 3：Full-ID 权威引用（理论综述精准动词）", "shadows": ["12-15 Quote必报ID", "术语前后统一"], "technique_mirror": "年份 + 完整头衔大学 ID + 对综述论文最精准的动词 explained，且全文锁定 wanting / liking 零换词困惑。", "teacher_video_ref": "① 12-15 #137–#138（Quote 必报完整 ID）；② 12-15 #085（Accuracy）；③ 文献：Berridge & Robinson (2016), American Psychologist。", "ipa_watch": "Berridge /ˈberɪdʒ/"}, {"id": "S15", "section": "Body II · “想要”活得比“喜欢”久", "outline_group": "Body 2", "level": 2, "marker": "C.", "en": "Yes, bite two feels electric, but bite eight feels heavy once you're full.", "zh": "没错，第二口确实惊艳，可吃到第八口、肚子已经饱了，其实早就有发腻的负担感了。", "role": "听众体感共鸣（孟氏 Yes..., but...）", "shadows": ["孟12-08 Yes...but", "Shepherd体感共振"], "technique_mirror": "用讲者本人招牌 'Yes..., but...' 节奏，唤醒每个人吃糖醋里脊“头两口上头、第八口发腻”的真实记忆。", "teacher_video_ref": "① 本人 12-08 Closing P02（'Yes, alcohol kills fast, but only where it touches...'）；② 11-17 Marshall Shepherd [03:16–03:48]（'you're going to be like, oh, I recognize that'）。", "ipa_watch": ""}, {"id": "S16", "section": "Body II · “想要”活得比“喜欢”久", "outline_group": "Body 2", "level": 2, "marker": "D.", "en": "Tomorrow's smell restarts the chase—not because pleasure lasted, but because wanting stayed on.", "zh": "可明天一闻到那股香味，想吃的冲动照样瞬间点着——不是因为愉悦感还在，而是因为“想要”的开关压根没关。", "role": "因果定锤（孟氏 not because..., but because...）", "shadows": ["孟12-08招牌句型", "信号开关隐喻"], "technique_mirror": "精准复用本人 12-08 核心因果对照句式，收束第二段，为第三段“长期音量重塑”蓄力。", "teacher_video_ref": "① 本人 12-08 Closing P03（'not because they lack care, but because thirty seconds is too much.'）；② 12-15 #086（Clarity 逻辑极清）。", "ipa_watch": ""}, {"id": "T03", "section": "Transition 3", "outline_group": "Transition", "level": 0, "marker": "(Transition)", "en": "But what's more?", "zh": "不仅如此，更深一层呢？", "role": "过渡 3（孟氏 12-08 招牌升维桥）", "shadows": ["孟12-08 But what's more", "12-15 承上启下"], "technique_mirror": "3 词原味复用本人 12-08 高光转折，停顿半秒自然拉升到“八周长期改写”。", "teacher_video_ref": "① 本人 12-08 Closing P04 原句（'But what's more?'）；② 12-15 #128（transitional devices 承上启下）。", "ipa_watch": ""}, {"id": "S17", "section": "Body III · 清淡食物被“拧小音量”", "outline_group": "Body 3", "level": 1, "marker": "III.", "en": "Third: what happens over weeks? Plain food loses volume.", "zh": "第三：拉长到几周来看，清淡食物会怎样？它的“音量”会被悄悄拧小。", "role": "主体三主题句（点亮统一“音量”隐喻）", "shadows": ["孟氏三段对称问句", "音量隐喻伏笔"], "technique_mirror": "补齐三段式自问自答骨架，正面铺设“音量（volume）”线索，让结尾金句水到渠成。", "teacher_video_ref": "① 12-15 #127–#128（第三点明确 Topic Sentence）；② 本人 12-08 Q&A 骨架。", "ipa_watch": ""}, {"id": "S18", "section": "Body III · 清淡食物被“拧小音量”", "outline_group": "Body 3", "level": 2, "marker": "A.", "en": "In 2023, Germany's Max Planck Institute for Metabolism Research and Dr. Small tracked 49 normal-weight adults for eight weeks.", "zh": "2023 年，德国马普代谢研究所联合斯莫尔博士，连续八周追踪了 49 名正常体重的成年人。", "role": "实证 4：顶级机构 Full-ID（零德语拗口姓氏）", "shadows": ["12-15 权威机构ID", "衔接熟面孔Dr. Small"], "technique_mirror": "报出权威机构全称并回扣前文 Dr. Small，把拗口姓氏（Edwin Thanarajah / Tittgemeyer）留在书目里，脱稿极稳。", "teacher_video_ref": "① 12-15 #137–#138（权威机构 ID）& #142（Securing 援引 Microsoft 权威机构）；② 文献：Edwin Thanarajah et al. (2023), Cell Metabolism。", "ipa_watch": "Metabolism /məˈtæbəlɪzəm/"}, {"id": "S19", "section": "Body III · 清淡食物被“拧小音量”", "outline_group": "Body 3", "level": 3, "marker": "1.", "en": "Half added a daily sweet-and-fatty pudding; the other half got a low-fat, low-sugar one with equal calories.", "zh": "一半人每天多吃一份高糖高油布丁，另一半人吃同等热量的低脂低糖布丁。", "role": "子证据 1：人话讲透严谨对照臂", "shadows": ["12-15 Clarity一听就懂", "零电报压缩腔"], "technique_mirror": "彻底消灭 `matched low-fat, low-sugar one` 压缩怪句，一句平实口语讲清等热量随机对照设计。", "teacher_video_ref": "① 12-15 #085–#086（Accuracy + Clarity）；② Metal that breathes [07:44] 清晰双组对照；③ 文献：Edwin Thanarajah et al. (2023)。", "ipa_watch": ""}, {"id": "S20", "section": "Body III · 清淡食物被“拧小音量”", "outline_group": "Body 3", "level": 3, "marker": "2.", "en": "Body weight and blood tests never budged.", "zh": "八周下来，体重和血检指标纹丝未动。", "role": "子证据 2：零增重高能铺垫（统计严谨）", "shadows": ["12-15 Accuracy无夸大", "TED短句悬念"], "technique_mirror": "7 词鲜活口语短句（never budged）既精准符合统计零显著差异，又为下一句大脑反转蓄满张力。", "teacher_video_ref": "① 12-15 #085（Accuracy：避免绝对化“没有任何人”）& #087（Interest 反差张力）；② 文献：Edwin Thanarajah et al. (2023)。", "ipa_watch": "budged /bʌdʒd/"}, {"id": "S21", "section": "Body III · 清淡食物被“拧小音量”", "outline_group": "Body 3", "level": 2, "marker": "B.", "en": "Yet in the rich-pudding group, brain reward responses to treats rose while liking for low-fat food fell—like loud headphones muting normal talk.", "zh": "可吃高糖高油布丁的那组，大脑对浓重甜食的奖赏反应明显增强，对低脂食物的喜爱度却掉了下来——就像大音量耳机直接把旁边的正常交谈盖成了静音。", "role": "核心科学反转 + 耳机静音类比", "shadows": ["12-15 精准神经机制", "11-17 生活类比"], "technique_mirror": "精准说出脑奖赏反应升高与低脂喜爱下降，用“大音量耳机盖住人声”一秒解释开场白水鸡胸变寡的真相。", "teacher_video_ref": "① 12-15 #067/#081（纯客观呈现实验结果不劝说）；② 11-17 Marshall Shepherd [04:20] 直观日常类比；③ 文献：Edwin Thanarajah et al. (2023)。", "ipa_watch": "muting /ˈmjuːtɪŋ/"}, {"id": "S22", "section": "Conclusion · 闭环收官（0% 劝说）", "outline_group": "Conclusion", "level": 1, "marker": "I.", "en": "At the beginning, we pictured Xiaobeiyuan—now we see a double signal, wanting without liking, and plain food going quiet.", "zh": "演讲一开始，我们站在小北苑窗口前——现在答案清楚了：双重信号、没有喜欢的“想要”，以及清淡饭菜变静音。", "role": "首尾回扣 + 1:1 复盘三点", "shadows": ["12-15 Conc① Recap", "Securing首尾回扣"], "technique_mirror": "直接拉回开场小北苑画面，并逐词复盘 Intro V 预告过的三步路标，闭环严丝合缝。", "teacher_video_ref": "① 12-15 #129（Conclusion ① run over main points）；② 12-15 #148（Securing 原句 'At the beginning of this speech...'）；③ 12-01 [18:11]（回扣开头是完美闭环）。", "ipa_watch": ""}, {"id": "S23", "section": "Conclusion · 闭环收官（0% 劝说）", "outline_group": "Conclusion", "level": 1, "marker": "II.", "en": "All in all, appetite rewires long before weight moves.", "zh": "总而言之，早在体重秤数字跳动之前，食欲就已经悄悄改写了。", "role": "提炼客观意义（孟氏 All in all）", "shadows": ["12-15 Conc② Significance", "孟12-08 All in all"], "technique_mirror": "9 词冷静提炼整篇科学意义，零恐吓、零说教，稳守中立 Lecturer 站位。", "teacher_video_ref": "① 12-15 #129（Conclusion ② explain the significance）；② 12-15 #119（always standing in the middle... You are only a lecturer）；③ 本人 12-08 P05（'All in all...'）。", "ipa_watch": "appetite /ˈæpətaɪt/"}, {"id": "S24", "section": "Conclusion · 闭环收官（0% 劝说）", "outline_group": "Conclusion", "level": 1, "marker": "III.", "en": "Sweet-and-fatty dishes do not just shout louder; they turn down the volume on everything else.", "zh": "高糖高油菜不只是自己喊得更响，它们还会悄悄把桌上其他食物的音量拧小。", "role": "对称高光金句（水到渠成）", "shadows": ["12-15 Conc③ Memorable", "孟12-08对称金句"], "technique_mirror": "直接承接 Body III 耳机音量意象，复刻本人 12-08 对称收尾气场，一句带走整场记忆点。", "teacher_video_ref": "① 12-15 #129（Conclusion ③ end with a memorable closing statement）；② Metal that breathes [08:06] 留一个纯粹画面印象；③ 本人 12-08 P05 对称金句。", "ipa_watch": ""}, {"id": "S25", "section": "Conclusion · 闭环收官（0% 劝说）", "outline_group": "Conclusion", "level": 1, "marker": "IV.", "en": "I hope you'll find this information helpful at lunch. Thank you.", "zh": "希望这些信息在你吃午饭时能带来一点启发。谢谢大家。", "role": "0% 劝说黄金落句 + 干脆致谢", "shadows": ["12-15 Conc④ 0% Persuade", "Securing满分结语"], "technique_mirror": "一字不差守住主讲老师当堂盖章“完全没劝我们、用不用随你便”的满分结语，零 That's all 赘词。", "teacher_video_ref": "① 12-15 #148–#149（Securing 原句 'I hope you'll find this information helpful...' 及老师点赞：他有没有劝我们？没有，只是希望对你有用，用不用随你便！）；② 12-15 #083/#120（禁劝说红线）。", "ipa_watch": ""}], "outline_en": "Why Our Brain Keeps Craving Sweet-and-Fatty Foods\n\nSpecific purpose: To inform my audience about how sweet-and-fatty foods scramble calorie sense, separate wanting from liking, and quietly turn down the brain's response to plain meals.\nCentral Idea: Cravings for sweet-and-fatty foods come from three biological shifts: colliding fat-and-sugar signals that scramble calorie judgment, dopamine-driven wanting that outlives liking, and a silent volume drop on plain food before body weight changes.\n\nIntroduction:\nI. Picture Xiaobeiyuan's second floor tonight: plain chicken and greens beside crispy sweet-and-sour pork.\nII. And I'm not talking about willpower—I'm talking about why our brain keeps craving sweet-and-fatty foods.\nIII. As college students, we pass those trays every day.\nIV. Eating there myself, I got curious and read four peer-reviewed neuroscience studies.\nV. Today, I'll explain three shifts: a double signal, wanting without liking, and plain food going quiet.\n(Transition: Let's start with the first bite.)\n\nBody\nI. So first: why do fat and sugar scramble our calorie sense? Two signals collide.\n   A. In nature, fruit gives sugar and nuts give fat—they rarely meet. Things have changed now.\n   B. A 2024 mouse study found separate gut nerves: one for fat, one for sugar.\n   C. In 2018, Dr. Dana Small, then Professor of Psychiatry at Yale University, studied 206 adults and scanned 40 in a cash auction.\n      1. With equal calories, brain reward spiked and people paid more real money for fat-and-carb combos.\n      2. They judged pure fat accurately, yet miscounted the calories in combos.\n(Transition: Why does craving linger?)\n\nII. Second: what keeps cravings alive? Wanting outlives liking.\n   A. Now, everyone calls dopamine the \"happy chemical,\" until you check the science.\n   B. In 2016, Dr. Kent Berridge, Professor of Psychology and Neuroscience at the University of Michigan, explained that dopamine drives wanting, not liking.\n   C. Yes, bite two feels electric, but bite eight feels heavy once you're full.\n   D. Tomorrow's smell restarts the chase—not because pleasure lasted, but because wanting stayed on.\n(Transition: But what's more?)\n\nIII. Third: what happens over weeks? Plain food loses volume.\n   A. In 2023, Germany's Max Planck Institute for Metabolism Research and Dr. Small tracked 49 normal-weight adults for eight weeks.\n      1. Half added a daily sweet-and-fatty pudding; the other half got a low-fat, low-sugar one with equal calories.\n      2. Body weight and blood tests never budged.\n   B. Yet in the rich-pudding group, brain reward responses to treats rose while liking for low-fat food fell—like loud headphones muting normal talk.\n\nConclusion:\nI. At the beginning, we pictured Xiaobeiyuan—now we see a double signal, wanting without liking, and plain food going quiet.\nII. All in all, appetite rewires long before weight moves.\nIII. Sweet-and-fatty dishes do not just shout louder; they turn down the volume on everything else.\nIV. I hope you'll find this information helpful at lunch. Thank you.\n\nBibliography\nBerridge, K. C., & Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. American Psychologist, 71(8), 670–679. https://doi.org/10.1037/amp0000059\nDiFeliceantonio, A. G., Coppin, G., Rigoux, L., Edwin Thanarajah, S., Dagher, A., Tittgemeyer, M., & Small, D. M. (2018). Supra-additive effects of combining fat and carbohydrate on food reward. Cell Metabolism, 28(1), 33–44.e3. https://doi.org/10.1016/j.cmet.2018.05.018\nEdwin Thanarajah, S., DiFeliceantonio, A. G., Albus, K., Kuzmanovic, B., Rigoux, L., Iglesias, S., Hanßen, R., Schlamann, M., Cornely, O. A., Brüning, J. C., Tittgemeyer, M., & Small, D. M. (2023). Habitual daily intake of a sweet and fatty snack modulates reward processing in humans. Cell Metabolism, 35(4), 571–584.e6. https://doi.org/10.1016/j.cmet.2023.02.015\nMcDougle, M., de Araujo, A., Singh, A., Yang, M., Braga, I., Paille, V., Mendez-Hernandez, R., Vergara, M., Woodie, L. N., Gour, A., Sharma, A., Urs, N., Warren, B., & de Lartigue, G. (2024). Separate gut-brain circuits for fat and sugar reinforcement combine to promote overeating. Cell Metabolism, 36(2), 393–407.e7. https://doi.org/10.1016/j.cmet.2023.12.014", "source_dossier": [{"id": "SRC-01", "source": "主讲老师 12-15 录课（第 14 周 · 最高权重）", "tag": "期末 25% 核心量规", "time": "45:29 / 57:54 / 59:01 / 82:15–89:52 / 93:27 / 99:24", "quotes": [{"ts": "#081–#083 [57:54–59:35]", "orig": "When you try to inform, don't persuade... 只要你演讲里面听到任何一丝 persuaded 的倾向，你分数就低下来了，九分你是拿不到的。", "zh": "核心一票红线：绝对不劝说、不推动改变，只做中立客观的 Lecturer（说明者）。", "mapped": "全篇 0 劝说禁词；S25 采用老师当堂盖章句式 'I hope you'll find this information helpful at lunch.'"}, {"ts": "#085–#087 [60:00–62:01]", "orig": "How can we evaluate whether this informative speech is successful? 1. Accuracy. 2. Clarity (convey clearly). 3. Interesting enough rather than boring.", "zh": "三大总评标尺：准确（Accuracy）+ 清晰（Clarity）+ 有趣不无聊（Interest）。", "mapped": "S08 明确小鼠边界、S09 写清 then Professor 及 N=206/n=40、S20 客观写体重血检未变，全程生活画面零术语。"}, {"ts": "#120 [82:47–83:23]", "orig": "Should, ought to, you're supposed to, must 这种词尽量不要用……不要喊你应该怎样、一定要怎样、你最好怎样。", "zh": "禁用词清单 + 必须始终站在教室中间（always standing in the middle）。", "mapped": "自动审计 0 命中 should / must / ought / supposed / need to / have to / avoid / cut down。"}, {"ts": "#124–#129 [85:25–89:52]", "orig": "大纲写好了，你的演讲就成功了 90%。Intro 五要素：Hook / Topic / Credibility / Purpose / Preview；Body 三点+段首主题句+细节+承上启下；Conclusion：回顾+意义+难忘结语+不劝说。", "zh": "结构逐条硬指标：明天（12-22）带 1 页大纲给老师把关就是冲着这 90% 去的。", "mapped": "严格按 A Sample Outline.doc 原生 I./A./1. 层级排入 1 页 A4；Intro S01–S05、Body I–III、Conc S22–S25 逐项对号入座。"}, {"ts": "#137 [93:27–94:03]", "orig": "里面要 quote 的时候，一定要告诉我他的 ID。David Tatter, Manager of Wisconsin's Consumer Office of Privacy Protection. 很权威。", "zh": "引用权威人物/机构必须说清完整头衔 ID，不能光丢一个姓氏。", "mapped": "S09 耶鲁前教授 Dr. Dana Small、S14 密歇根教授 Dr. Kent Berridge、S18 德国马普代谢研究所。"}, {"ts": "#061 [41:26–41:59]", "orig": "期末你再把手机拿上来，我就可以在教室里直接告诉你，我就给你不及格了！", "zh": "上台禁带手机或电子产品，必须真脱稿。", "mapped": "全篇刻意剔除 de Lartigue / DiFeliceantonio / Tittgemeyer 等绕口姓氏，并配音频方便脱稿练熟。"}]}, {"id": "SRC-02", "source": "正面 TED 样板 · Doris Kim Sung《Metal that breathes》", "tag": "12-12 微信群视频 · Lecturer 标杆", "time": "00:00–00:47 / 02:22–02:28 / 08:06–08:36", "quotes": [{"ts": "[00:00–00:13]", "orig": "I was one of those kids that, every time I got in the car, I basically had to roll down the window. It was usually too hot, too stuffy or just too smelly...", "zh": "完全不背词典定义，直接用童年坐车闷热的生活感官一幕拉听众入戏。", "mapped": "S01 直接走进同济小北苑二楼自选窗口：白水鸡胸青菜 vs 酥脆糖醋里脊。"}, {"ts": "[00:30–00:41]", "orig": "Things have changed now... So there's no more signal for us to tell us to stop.", "zh": "极短口语转折句 'Things have changed now.'，把过去自然常态与现代打破一刀切开。", "mapped": "S07 原味化用：'In nature, fruit gives sugar and nuts give fat—they rarely meet. Things have changed now.'"}, {"ts": "[08:06–08:36]", "orig": "Even at the end of her speech, she didn't try a little to persuade us... (主讲老师 #067 评语)", "zh": "通篇只分享原理与发现，到最后一秒都保持优雅客观的观察者姿态。", "mapped": "S24–S25 只留下“拧小其他食物音量”的清醒洞察，零劝诫、零推销。"}]}, {"id": "SRC-03", "source": "反面 TED 参照 · Patricia Ryan《Don't insist on English》", "tag": "12-12 微信群视频 · Advocate 避坑警示", "time": "12-15 录课 #071–#081 [51:47–58:26]", "quotes": [{"ts": "#071 & #080 [51:47 / 57:13]", "orig": "She was not only about the status quo, but also persuaded us to do something different, to make some changes... So the second speaker is obviously an advocate.", "zh": "反面教材示范：用 4 个论据号召听众“改变做法/捍卫母语”，属于劝说型 Advocate，期末绝不可踩。", "mapped": "避坑核查：本稿绝不号召“少吃油炸/多吃鸡胸/远离糖油”，只客观拆解大脑为什么会这样反应。"}]}, {"id": "SRC-04", "source": "课堂完整示范 · 美国大学生《Securing Yourself Online》", "tag": "12-15 课堂逐句暂停精讲样板", "time": "12-15 录课 #131–#149 [90:00–99:53]", "quotes": [{"ts": "#132–#133 [90:50–92:01]", "orig": "You're at risk. All of us are at risk. And I'm not talking about STDs, global warming, or terrorism. I'm talking about your life online.", "zh": "排他转折起手：先排除大家脑子里默认的老套路，再把真正主题亮出来。", "mapped": "S02 直接镜像：'And I'm not talking about willpower—I'm talking about why our brain keeps craving sweet-and-fatty foods.'"}, {"ts": "#136 [92:58–93:27]", "orig": "As college students, we are particularly vulnerable because we spend so much time online.", "zh": "主讲老师停下来大赞的“听众绑定神来之笔”：直接点出在座大学生的切身处境。", "mapped": "S03 直接镜像：'As college students, we pass those trays every day.'"}, {"ts": "#148–#149 [98:55–99:53]", "orig": "At the beginning of this speech, I said... I've shared three proven ways... I hope you'll find this information helpful...", "zh": "主讲老师下课前最后盖章的完美结尾：首尾呼应 + 三点复盘 + 只说“希望对你有用”。", "mapped": "S22 + S25 完整镜像：'At the beginning, we pictured Xiaobeiyuan...' + 'I hope you'll find this information helpful at lunch. Thank you.'"}]}, {"id": "SRC-05", "source": "11-17 微信科普视频 · Dr. Marshall Shepherd（TEDxUGA）", "tag": "早期群发科学传播标杆", "time": "03:16–04:47 / 08:50–09:21", "quotes": [{"ts": "[03:16–03:48]", "orig": "Now, these sound like big, fancy academic terms, and they are, but when I describe them, you're going to be like, oh, I recognize that.", "zh": "口语词 'Now,' 轻松起头，把大块学术概念翻译成听众一听就点头“我经历过！”的生活共鸣。", "mapped": "S13 'Now, everyone calls dopamine the \"happy chemical,\" until you check the science.' + S15 第二口惊艳/第八口发腻体感。"}, {"ts": "[04:20–04:47]", "orig": "Weather is your mood, and climate is your personality. Think about that.", "zh": "用一个听众秒懂的日常感官类比，把复杂科学机制压进一句话。", "mapped": "S21 'like loud headphones muting normal talk' + S24 声音大小对比收尾（统一成单一“信号与音量”主线，不混杂类比）。"}]}, {"id": "SRC-06", "source": "本人 12-08 Closing 原稿（12-15 #053 获点名表扬）", "tag": "本人真实舞台语感指纹", "time": "12-08 舞台版 P01–P05 & 12-15 #053 [36:36]", "quotes": [{"ts": "P02–P03 原稿", "orig": "So first: what can never be cut? Those are the core steps. Yes, alcohol kills fast, but only where it touches... Second: what stops busy teams...? not because they lack care, but because thirty seconds is too much.", "zh": "本人最顺嘴、最有气场的四件套：短问自答立论 + Yes..., but... 让步转折 + not because..., but because... 归因。", "mapped": "S06 / S12 / S17 三段对称短问自答 + S15 'Yes, bite two..., but bite eight...' + S16 'not because..., but because...'。"}, {"ts": "P04–P05 原稿", "orig": "But what's more? ... All in all, what is good science? ... good science earns trust in the lab, and smart design earns survival in the ward!", "zh": "本人招牌升维过桥 'But what's more?' + 'All in all,' 提纯 + 结尾对称金句。", "mapped": "T03 'But what's more?' + S23 'All in all, appetite rewires...' + S24 'do not just shout louder; they turn down the volume on everything else.'"}]}], "multi_agent_log": [{"stage": "R1 · 两路真人 TED 竞稿", "agent": "TED Writer #1（孟氏问答 + Securing 骨架） vs TED Writer #2（Doris + Shepherd 叙事）", "result": "放弃电报压缩体，全文对照 12-15 录课 + 4 支视频 + 12-08 讲者本人原稿各写一版完整口语初稿（355w / 356w）。"}, {"stage": "R2 · 零上下文盲审 A", "agent": "Blind Judge A（TED 口语呼吸感、孟氏语感与隐喻统一审计）", "result": "裁定 Writer #1 骨架胜出（81 vs 74）；拦截两版均偷带的“化学专业”红线；砍掉天气/气候与盲算器等混杂隐喻，统一收敛到单一「信号与音量」主线并肃清翻译腔。"}, {"stage": "R2 · 零上下文盲审 B", "agent": "Blind Judge B（主讲老师 12-15 量规、4 篇顶刊口径与 Sample Outline 格式审计）", "result": "裁定 Writer #1 胜出（84 vs 71）；拦截 Writer #2 三处孤立 `1.` 编号与三处科学细节缺失；修正 `mouse studies` 复数为单数 `a 2024 mouse study` 实现 4/4 一一对应，修正统计过满表述。"}, {"stage": "R3 · 音频实测 & 终极盲审", "agent": "Edge Neural TTS（en-US-AndrewNeural）实测 + Final Blind Gate", "result": "实测全篇 365 词：默认语速 2:25，自然舞台语速（-8%）2:38，慢速稳妥版（-15%）2:51；零劝说词、零绕口姓氏、4/4 APA DOI 全齐。"}], "bibliography_apa": ["Berridge, K. C., & Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. American Psychologist, 71(8), 670–679. https://doi.org/10.1037/amp0000059", "DiFeliceantonio, A. G., Coppin, G., Rigoux, L., Edwin Thanarajah, S., Dagher, A., Tittgemeyer, M., & Small, D. M. (2018). Supra-additive effects of combining fat and carbohydrate on food reward. Cell Metabolism, 28(1), 33–44.e3. https://doi.org/10.1016/j.cmet.2018.05.018", "Edwin Thanarajah, S., DiFeliceantonio, A. G., Albus, K., Kuzmanovic, B., Rigoux, L., Iglesias, S., Hanßen, R., Schlamann, M., Cornely, O. A., Brüning, J. C., Tittgemeyer, M., & Small, D. M. (2023). Habitual daily intake of a sweet and fatty snack modulates reward processing in humans. Cell Metabolism, 35(4), 571–584.e6. https://doi.org/10.1016/j.cmet.2023.02.015", "McDougle, M., de Araujo, A., Singh, A., Yang, M., Braga, I., Paille, V., Mendez-Hernandez, R., Vergara, M., Woodie, L. N., Gour, A., Sharma, A., Urs, N., Warren, B., & de Lartigue, G. (2024). Separate gut-brain circuits for fat and sugar reinforcement combine to promote overeating. Cell Metabolism, 36(2), 393–407.e7. https://doi.org/10.1016/j.cmet.2023.12.014"]}};
+const player = document.getElementById('player');
+let curBtn = null, curSrc = '';
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 1700);
+}
+function stopAudio() {
+  try { player.pause(); player.currentTime = 0; } catch(e) {}
+  if (curBtn) { curBtn.classList.remove('is-playing'); curBtn = null; }
+  curSrc = '';
+}
+player.addEventListener('ended', stopAudio);
+player.addEventListener('error', () => { if (curSrc) { stopAudio(); toast('音频加载失败，请重试'); } });
+
+function playClip(rel, btn) {
+  const src = rel + '?v=' + APP.ver;
+  if (curBtn === btn && !player.paused) { stopAudio(); return; }
+  stopAudio();
+  curBtn = btn; curSrc = src;
+  if (btn) btn.classList.add('is-playing');
+  player.src = src;
+  player.play().catch(() => { stopAudio(); toast('请轻点屏幕允许播放声音'); });
+}
+function jumpToFinal(id) {
+  const el = document.getElementById('f-' + id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function renderFinal() {
+  const wrap = document.getElementById('finalList');
+  let out = '', lastSec = '';
+  for (const b of APP.final.blocks) {
+    const isTrans = b.outline_group === 'Transition';
+    if (!isTrans && b.section !== lastSec) {
+      lastSec = b.section;
+      out += `<div class="f-group-hd"><span>${esc(b.section)}</span></div>`;
+    }
+    const tags = (b.shadows || []).map(t => `<span class="f-tag">${esc(t)}</span>`).join('');
+    const ipa = b.ipa_watch ? ` <span class="l-ipa">· ${esc(b.ipa_watch)}</span>` : '';
+    const lvCls = !isTrans && b.level === 2 ? ' lv-2' : (!isTrans && b.level === 3 ? ' lv-3' : '');
+    const enTxt = isTrans ? '(Transition: ' + b.en + ')' : b.en;
+    out += `<div class="f-row ${isTrans ? 'is-trans' : ''}${lvCls}" id="f-${b.id}">
+      <div class="f-top">
+        <div><span class="f-id">${b.id}</span><span class="f-mk">${esc(b.marker)}</span><span class="f-role">${esc(b.role)}</span>${ipa}</div>
+        <div class="f-tags">${tags}</div>
+      </div>
+      <div class="f-en">${esc(enTxt)}</div>
+      <div class="f-zh">${esc(b.zh)}</div>
+      <div class="f-ref">对照：${esc(b.teacher_video_ref)}</div>
+    </div>`;
+  }
+  wrap.innerHTML = out;
+  document.getElementById('bibList').innerHTML = APP.final.bibliography_apa.map(r => `<li>${esc(r)}</li>`).join('');
+}
+function copyText(kind) {
+  let txt = '';
+  if (kind === 'outline') txt = APP.final.outline_en;
+  else if (kind === 'en') txt = APP.final.blocks.map(b => b.en).join(' ');
+  else txt = APP.final.blocks.map(b => `[${b.id} ${b.marker}] ${b.en}\n${b.zh}`).join('\n\n');
+  const done = () => toast('已复制到剪贴板');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, cb) {
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); document.body.removeChild(ta); cb();
+}
+function openModal() { document.getElementById('modalBg').classList.add('open'); }
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+renderFinal();
+</script>
+</body>
+</html>
