@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Informative Speech Outline · 中英对照大纲</title>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --ink: #14191E;
+    --sub: #475569;
+    --muted: #64748B;
+    --line: #E5E7EB;
+    --dark: #14191E;
+    --navy: #12346B;
+    --red: #8C2D19;
+    --tint: #F4F8FF;
+    --sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", -apple-system, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 15.5px; line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+    border-top: 3px solid var(--navy); border-bottom: 1px solid var(--line);
+  }
+  .bar-in {
+    max-width: 880px; margin: 0 auto; padding: 9px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+  }
+  .bar-title { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+  .bar-acts { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--ink);
+    font: inherit; font-size: 12.8px; font-weight: 600; padding: 5px 11px; min-height: 33px;
+    border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .btn:hover { border-color: var(--navy); color: var(--navy); background: var(--tint); }
+  .btn.pri { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  .btn.pri:hover { background: #1B4587; color: #FFFFFF; }
+
+  main { max-width: 880px; margin: 0 auto; padding: 20px 18px 64px; }
+  .doc-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .doc-title { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); margin: 0 0 3px; line-height: 1.3; }
+  .doc-title-zh { font-size: 15px; color: var(--sub); margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1.8px solid var(--dark); }
+
+  .meta-row { padding: 8px 0 8px 12px; border-left: 2.5px solid var(--navy); margin-bottom: 10px; background: var(--tint); }
+  .meta-row.central { border-left-color: var(--red); background: #FDF6F5; }
+  .meta-lbl { font-family: var(--serif); font-weight: 700; color: var(--navy); margin-right: 4px; }
+  .meta-row.central .meta-lbl { color: var(--red); }
+
+  .sec { margin-top: 20px; }
+  .sec-hd {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    border-bottom: 1.5px solid var(--dark); padding-bottom: 4px; margin-bottom: 8px;
+  }
+  .sec-hd h2 { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--navy); }
+  .zh-note { font-size: 12.6px; color: var(--muted); }
+
+  .item {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid #F1F5F9;
+  }
+  .item.lvl-1 { padding-left: 24px; }
+  .item.lvl-2 { padding-left: 50px; }
+  .num {
+    flex: 0 0 24px; font-family: var(--serif); font-weight: 700; font-size: 15.5px; color: var(--red);
+  }
+  .item.lvl-1 .num { color: var(--navy); }
+  .item.lvl-2 .num { color: var(--sub); font-family: var(--mono); font-size: 13.5px; }
+  .txt { flex: 1; min-width: 0; }
+  .en { font-family: var(--serif); font-size: 16.8px; line-height: 1.56; color: var(--ink); }
+  .zh { font-size: 13.8px; color: var(--sub); line-height: 1.58; margin-top: 3px; }
+
+  .tr-row {
+    margin: 10px 0; padding: 7px 0 7px 12px; border-left: 2px dashed #94A3B8;
+  }
+  .tr-en { font-style: italic; color: #334155; font-size: 15.5px; }
+
+  .bib-list { margin: 8px 0 0; padding-left: 18px; }
+  .bib-item {
+    font-family: var(--serif); font-size: 13.8px; line-height: 1.62; color: #334155;
+    margin-bottom: 8px; word-break: break-word;
+  }
+
+  /* 纯英文给老师审阅模式 */
+  body.en-only .zh, body.en-only .zh-note, body.en-only .doc-title-zh { display: none; }
+  body.en-only .item { padding: 5px 0; border-bottom-color: transparent; }
+  body.en-only .en { font-size: 16px; line-height: 1.5; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    background: var(--navy); color: #FFFFFF; font-family: var(--mono); font-size: 12.6px;
+    padding: 7px 16px; border-radius: 2px; opacity: 0; pointer-events: none; transition: opacity 0.16s;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 600px) {
+    main { padding: 14px 14px 56px; }
+    .item.lvl-1 { padding-left: 16px; }
+    .item.lvl-2 { padding-left: 34px; }
+    .doc-title { font-size: 20px; }
+    .en { font-size: 15.8px; }
+  }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="bar-in">
+    <span class="bar-title">Informative Speech Outline · 12-22 课堂审阅版</span>
+    <div class="bar-acts">
+      <button type="button" class="btn pri" id="btnMode" onclick="toggleMode()">切换：纯英文（给老师看）</button>
+      <button type="button" class="btn" onclick="copyText('en')">复制纯英文</button>
+      <button type="button" class="btn" onclick="copyText('bi')">复制中英对照</button>
+      <a class="btn" href="../final1229/">看学黑盒详版 →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="doc-sub">Group 1 · Food · Informative Speech Outline (Sample Outline Format)</div>
+  <h1 class="doc-title">Why Our Brain Prefers Sweet-and-Fatty Foods</h1>
+  <p class="doc-title-zh">为什么我们的大脑更偏爱高糖高油的食物</p>
+
+  <div class="meta-row">
+    <div class="en"><span class="meta-lbl">Specific purpose:</span> To inform my audience about three ways sweet-and-fatty foods affect the brain: mixing fat and sugar signals, separating wanting from liking, and lowering our interest in plain food.</div>
+    <div class="zh"><b>具体目的：</b>向听众介绍高糖高油食物影响大脑的三个机制：混合油脂与糖分信号、让“想要”和“喜欢”分离，以及降低我们对清淡食物的兴趣。</div>
+  </div>
+  <div class="meta-row central">
+    <div class="en"><span class="meta-lbl">Central Idea:</span> Sweet-and-fatty foods strongly attract our brain because fat and sugar trigger two pathways at once, dopamine keeps us wanting them even after we feel full, and eating them regularly makes plain food taste less appealing.</div>
+    <div class="zh"><b>核心主旨：</b>高糖高油食物之所以对大脑吸引力很强，是因为脂肪和糖会同时触发两条通路、多巴胺在吃饱后仍会维持“想要”的冲动，而且经常吃这类食物会让清淡饭菜显得没那么好吃。</div>
+  </div>
+
+  <section class="sec">  <div class="sec-hd"><h2>Introduction:</h2><span class="zh-note">开场（五要素齐全：场景引入 / 定题 / 关联听众 / 调研依据 / 三点预告）</span></div>  <div class="item lvl-0">  <span class="num">I.</span>  <div class="txt">    <div class="en">Think about standing in front of the second-floor counter at Xiaobeiyuan tonight: plain boiled chicken and vegetables on one side, and sweet-and-sour pork right next to them.</div>    <div class="zh">想想今晚站在小北苑二楼自选窗口前的画面：一边是清淡的白水鸡胸肉和青菜，旁边紧挨着糖醋里脊。</div>  </div></div><div class="item lvl-0">  <span class="num">II.</span>  <div class="txt">    <div class="en">Most people blame willpower when they reach for the pork, but I want to look at what actually happens in the brain.</div>    <div class="zh">伸手去选糖醋里脊时，大多数人会怪自己意志力不够，但我想聊聊大脑里到底发生了什么。</div>  </div></div><div class="item lvl-0">  <span class="num">III.</span>  <div class="txt">    <div class="en">As college students eating in the cafeteria every day, we all run into this choice.</div>    <div class="zh">作为每天在食堂吃饭的大学生，我们天天都会碰到这个选择。</div>  </div></div><div class="item lvl-0">  <span class="num">IV.</span>  <div class="txt">    <div class="en">Out of curiosity, I read four peer-reviewed neuroscience studies on how the brain reacts to foods high in both fat and sugar.</div>    <div class="zh">出于好奇，我查了四篇同行评审的神经科学论文，专门看大脑怎么应对既高油又高糖的食物。</div>  </div></div><div class="item lvl-0">  <span class="num">V.</span>  <div class="txt">    <div class="en">Today, I will share three findings: how fat and sugar trigger a double signal, why wanting lasts longer than liking, and how regular intake makes plain food seem less appealing.</div>    <div class="zh">今天我主要分享三个发现：油和糖如何触发双重信号、为什么“想要”比“喜欢”更持久，以及经常吃这类食物为什么会让清淡菜显得没那么有吸引力。</div>  </div></div><div class="tr-row">  <div class="en tr-en">(Transition: Let's start with what happens on the first bite.)</div>  <div class="zh">（过渡：我们先从第一口说起。）</div></div></section><section class="sec">  <div class="sec-hd"><h2>Body</h2><span class="zh-note">主体（三点时间递进：第一口 → 吃饱到次日 → 连续八周）</span></div>  <div class="item lvl-0">  <span class="num">I.</span>  <div class="txt">    <div class="en">First, combining fat and sugar sends two separate signals to the brain at the same time, which also makes it harder to judge calories.</div>    <div class="zh">第一，把油和糖混在一起会同时向大脑发送两条独立信号，而且会让人更难估准热量。</div>  </div></div><div class="item lvl-1">  <span class="num">A.</span>  <div class="txt">    <div class="en">In natural foods, high fat and high sugar almost never appear together. Fruit gives sugar and nuts give fat, with breast milk being a rare exception.</div>    <div class="zh">天然食物里，高油和高糖几乎不会同时出现。水果主要提供糖，坚果主要提供油，只有母乳是罕见的例外。</div>  </div></div><div class="item lvl-1">  <span class="num">B.</span>  <div class="txt">    <div class="en">A 2024 mouse study in Cell Metabolism showed that the gut has two separate nerve pathways, one for fat and one for sugar. When both are active at once, the brain's reward response jumps much higher than with equal calories of either one alone.</div>    <div class="zh">2024 年发表在《细胞·代谢》的一项小鼠研究发现，肠道里有两条独立的神经通路，分别识别脂肪和糖；两条同时激活时，哪怕总热量相同，大脑的奖赏反应也比单吃油或单吃糖高得多。</div>  </div></div><div class="item lvl-1">  <span class="num">C.</span>  <div class="txt">    <div class="en">Human data shows a similar pattern. In 2018, Dr. Dana Small, then Professor of Psychiatry at Yale University, studied 206 adults and scanned 40 of them during a real-money food auction.</div>    <div class="zh">人类实验也看到了类似现象。2018 年，时任耶鲁大学精神病学教授的达娜·斯莫尔博士研究了 206 名成年人，并让其中 40 人在脑扫描仪里用真钱竞拍零食。</div>  </div></div><div class="item lvl-2">  <span class="num">1.</span>  <div class="txt">    <div class="en">Even when calories and liking scores were matched, people paid more money for fat-and-carb foods and showed stronger activity in brain reward areas.</div>    <div class="zh">哪怕食物的热量和受试者自己打的好吃程度完全一样，大家还是愿意为油和碳水混合的食物花更多钱，大脑奖赏区的活动也更强。</div>  </div></div><div class="item lvl-2">  <span class="num">2.</span>  <div class="txt">    <div class="en">People could estimate the calories of high-fat foods fairly well, but their estimates dropped off when fat and carbs were mixed.</div>    <div class="zh">受试者估算纯高脂食物的热量还算准，可一旦脂肪和碳水混在一起，估算的准确度就明显下降了。</div>  </div></div><div class="tr-row">  <div class="en tr-en">(Transition: Now that we see what happens on the first bite, why do we still crave these foods even after we feel full?)</div>  <div class="zh">（过渡：看完了第一口发生的变化，那为什么就算已经吃饱、甚至觉得腻了，回头还是会想吃？）</div></div><div class="item lvl-0">  <span class="num">II.</span>  <div class="txt">    <div class="en">Second, the brain handles &quot;wanting&quot; and &quot;liking&quot; through two different systems, so wanting often lasts longer than pleasure.</div>    <div class="zh">第二，大脑是用两套不同的系统分别处理“想要”和“喜欢”的，所以想吃的冲动往往比愉悦感持续得更久。</div>  </div></div><div class="item lvl-1">  <span class="num">A.</span>  <div class="txt">    <div class="en">Online videos often call dopamine the &quot;pleasure chemical,&quot; which makes it sound like we keep eating simply because every bite feels great.</div>    <div class="zh">网上视频常把多巴胺叫做“快乐物质”，听起来好像我们停不下来只是因为每一口都很爽。</div>  </div></div><div class="item lvl-1">  <span class="num">B.</span>  <div class="txt">    <div class="en">In a 2016 review in American Psychologist, Dr. Kent Berridge, Professor of Psychology and Neuroscience at the University of Michigan, explained that dopamine mainly drives &quot;wanting,&quot; while actual &quot;liking&quot; comes from a separate, smaller brain system.</div>    <div class="zh">2016 年密歇根大学心理学与神经科学教授肯特·贝里奇博士在《美国心理学家》的综述里指出，多巴胺主要驱动的是“想要”，而真正的“喜欢”来自大脑里另一套更小的独立系统。</div>  </div></div><div class="item lvl-1">  <span class="num">C.</span>  <div class="txt">    <div class="en">That explains a common cafeteria experience: the first two bites of sweet-and-sour pork taste great, and by the eighth bite it already feels greasy.</div>    <div class="zh">这就解释了食堂里很常见的一种体验：糖醋里脊头两口确实很好吃，但吃到第八口其实已经发腻了。</div>  </div></div><div class="item lvl-1">  <span class="num">D.</span>  <div class="txt">    <div class="en">Still, the next evening, smelling the dish at the counter brings the craving right back, because the wanting system responds strongly to food cues even after the pleasure fades.</div>    <div class="zh">可到了第二天傍晚，在窗口一闻到那股香味，想吃的念头还是会立刻回来——因为即便快感退了，“想要”这套系统对食物气味和画面的反应依然很强。</div>  </div></div><div class="tr-row">  <div class="en tr-en">(Transition: Those changes happen within a day or two. What happens if someone eats sweet-and-fatty snacks every day for several weeks?)</div>  <div class="zh">（过渡：上面这些是在一两天里发生的变化。如果连续好几周每天都吃一点高糖高油的零食，又会怎样？）</div></div><div class="item lvl-0">  <span class="num">III.</span>  <div class="txt">    <div class="en">Third, regular intake of sweet-and-fatty foods can lower our preference for plain, low-fat foods, even without any weight gain.</div>    <div class="zh">第三，哪怕体重完全没增加，经常摄入高糖高油食物也会拉低我们对清淡低脂食物的偏好。</div>  </div></div><div class="item lvl-1">  <span class="num">A.</span>  <div class="txt">    <div class="en">In 2023, researchers at Germany's Max Planck Institute for Metabolism Research, working with Dr. Small, ran an eight-week trial with 49 normal-weight adults.</div>    <div class="zh">2023 年，德国马普代谢研究所的团队联合斯莫尔博士，对 49 名体重正常的成年人做了一项为期八周的试验。</div>  </div></div><div class="item lvl-2">  <span class="num">1.</span>  <div class="txt">    <div class="en">Half of the group ate a small high-fat, high-sugar pudding each day, while the other half ate a low-fat, low-sugar pudding with the exact same calories.</div>    <div class="zh">一半人每天额外吃一小份高油高糖的布丁，另一半人吃热量完全相同的低脂低糖布丁。</div>  </div></div><div class="item lvl-2">  <span class="num">2.</span>  <div class="txt">    <div class="en">After eight weeks, neither group showed significant changes in body weight or blood test results.</div>    <div class="zh">八周结束后，两组人的体重和抽血指标都没有出现明显变化。</div>  </div></div><div class="item lvl-1">  <span class="num">B.</span>  <div class="txt">    <div class="en">However, brain scans showed stronger reward responses to rich treats in the high-fat, high-sugar group, and their liking for low-fat foods dropped.</div>    <div class="zh">但是脑扫描显示，高油高糖组对高糖高油食物的奖赏反应变强了，同时他们对低脂清淡食物的喜爱度下降了。</div>  </div></div><div class="item lvl-1">  <span class="num">C.</span>  <div class="txt">    <div class="en">It works a bit like listening to music at high volume for weeks: when you take the headphones off, normal conversation sounds much softer than before.</div>    <div class="zh">这有点像连续几周把耳机音量开得很大：摘下耳机时，旁边正常音量的说话声听起来就会比以前轻很多。</div>  </div></div></section><section class="sec">  <div class="sec-hd"><h2>Conclusion:</h2><span class="zh-note">结尾（首尾回扣 + 客观收束 + 零劝说落句）</span></div>  <div class="item lvl-0">  <span class="num">I.</span>  <div class="txt">    <div class="en">To sum up, standing in front of Xiaobeiyuan's counter, three brain mechanisms are at work: fat and sugar trigger a double signal, dopamine keeps wanting active after liking drops, and weeks of rich snacks make plain food seem less appealing.</div>    <div class="zh">总结一下，站在小北苑窗口前时，大脑里有三个机制在同时起作用：油和糖触发双重信号，多巴胺在喜欢减退后仍维持着“想要”，而连续几周吃高糖高油零食会让清淡饭菜显得没那么吸引人。</div>  </div></div><div class="item lvl-0">  <span class="num">II.</span>  <div class="txt">    <div class="en">In short, our food preferences can shift well before we ever notice a change on the scale.</div>    <div class="zh">简而言之，早在体重秤出现变化之前，我们对食物的偏好其实就已经在改变了。</div>  </div></div><div class="item lvl-0">  <span class="num">III.</span>  <div class="txt">    <div class="en">I hope you find this information interesting the next time you walk past the cafeteria counter. Thank you.</div>    <div class="zh">希望下次路过食堂窗口时，这些内容能给大家带来一点有意思的参考。谢谢大家。</div>  </div></div></section>
+
+  <section class="sec">
+    <div class="sec-hd"><h2>Bibliography</h2><span class="zh-note">APA 7th 标准文献（与正文 4 处研究严格对应）</span></div>
+    <ol class="bib-list"><li class="bib-item">Berridge, K. C., &amp; Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. American Psychologist, 71(8), 670-679. https://doi.org/10.1037/amp0000059</li><li class="bib-item">DiFeliceantonio, A. G., Coppin, G., Rigoux, L., Edwin Thanarajah, S., Dagher, A., Tittgemeyer, M., &amp; Small, D. M. (2018). Supra-additive effects of combining fat and carbohydrate on food reward. Cell Metabolism, 28(1), 33-44.e3. https://doi.org/10.1016/j.cmet.2018.05.018</li><li class="bib-item">Edwin Thanarajah, S., DiFeliceantonio, A. G., Albus, K., Kuzmanovic, B., Rigoux, L., Iglesias, S., Hanßen, R., Schlamann, M., Cornely, O. A., Brüning, J. C., Tittgemeyer, M., &amp; Small, D. M. (2023). Habitual daily intake of a sweet and fatty snack modulates reward processing in humans. Cell Metabolism, 35(4), 571-584.e6. https://doi.org/10.1016/j.cmet.2023.02.015</li><li class="bib-item">McDougle, M., de Araujo, A., Singh, A., Yang, M., Braga, I., Paille, V., Mendez-Hernandez, R., Vergara, M., Woodie, L. N., Gour, A., Sharma, A., Urs, N., Warren, B., &amp; de Lartigue, G. (2024). Separate gut-brain circuits for fat and sugar reinforcement combine to promote overeating. Cell Metabolism, 36(2), 393-407.e7. https://doi.org/10.1016/j.cmet.2023.12.014</li></ol>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PLAIN_EN = "Why Our Brain Prefers Sweet-and-Fatty Foods\n\nSpecific purpose: To inform my audience about three ways sweet-and-fatty foods affect the brain: mixing fat and sugar signals, separating wanting from liking, and lowering our interest in plain food.\nCentral Idea: Sweet-and-fatty foods strongly attract our brain because fat and sugar trigger two pathways at once, dopamine keeps us wanting them even after we feel full, and eating them regularly makes plain food taste less appealing.\n\nIntroduction:\nI. Think about standing in front of the second-floor counter at Xiaobeiyuan tonight: plain boiled chicken and vegetables on one side, and sweet-and-sour pork right next to them.\nII. Most people blame willpower when they reach for the pork, but I want to look at what actually happens in the brain.\nIII. As college students eating in the cafeteria every day, we all run into this choice.\nIV. Out of curiosity, I read four peer-reviewed neuroscience studies on how the brain reacts to foods high in both fat and sugar.\nV. Today, I will share three findings: how fat and sugar trigger a double signal, why wanting lasts longer than liking, and how regular intake makes plain food seem less appealing.\n(Transition: Let's start with what happens on the first bite.)\n\nBody\nI. First, combining fat and sugar sends two separate signals to the brain at the same time, which also makes it harder to judge calories.\n  A. In natural foods, high fat and high sugar almost never appear together. Fruit gives sugar and nuts give fat, with breast milk being a rare exception.\n  B. A 2024 mouse study in Cell Metabolism showed that the gut has two separate nerve pathways, one for fat and one for sugar. When both are active at once, the brain's reward response jumps much higher than with equal calories of either one alone.\n  C. Human data shows a similar pattern. In 2018, Dr. Dana Small, then Professor of Psychiatry at Yale University, studied 206 adults and scanned 40 of them during a real-money food auction.\n    1. Even when calories and liking scores were matched, people paid more money for fat-and-carb foods and showed stronger activity in brain reward areas.\n    2. People could estimate the calories of high-fat foods fairly well, but their estimates dropped off when fat and carbs were mixed.\n(Transition: Now that we see what happens on the first bite, why do we still crave these foods even after we feel full?)\nII. Second, the brain handles \"wanting\" and \"liking\" through two different systems, so wanting often lasts longer than pleasure.\n  A. Online videos often call dopamine the \"pleasure chemical,\" which makes it sound like we keep eating simply because every bite feels great.\n  B. In a 2016 review in American Psychologist, Dr. Kent Berridge, Professor of Psychology and Neuroscience at the University of Michigan, explained that dopamine mainly drives \"wanting,\" while actual \"liking\" comes from a separate, smaller brain system.\n  C. That explains a common cafeteria experience: the first two bites of sweet-and-sour pork taste great, and by the eighth bite it already feels greasy.\n  D. Still, the next evening, smelling the dish at the counter brings the craving right back, because the wanting system responds strongly to food cues even after the pleasure fades.\n(Transition: Those changes happen within a day or two. What happens if someone eats sweet-and-fatty snacks every day for several weeks?)\nIII. Third, regular intake of sweet-and-fatty foods can lower our preference for plain, low-fat foods, even without any weight gain.\n  A. In 2023, researchers at Germany's Max Planck Institute for Metabolism Research, working with Dr. Small, ran an eight-week trial with 49 normal-weight adults.\n    1. Half of the group ate a small high-fat, high-sugar pudding each day, while the other half ate a low-fat, low-sugar pudding with the exact same calories.\n    2. After eight weeks, neither group showed significant changes in body weight or blood test results.\n  B. However, brain scans showed stronger reward responses to rich treats in the high-fat, high-sugar group, and their liking for low-fat foods dropped.\n  C. It works a bit like listening to music at high volume for weeks: when you take the headphones off, normal conversation sounds much softer than before.\n\nConclusion:\nI. To sum up, standing in front of Xiaobeiyuan's counter, three brain mechanisms are at work: fat and sugar trigger a double signal, dopamine keeps wanting active after liking drops, and weeks of rich snacks make plain food seem less appealing.\nII. In short, our food preferences can shift well before we ever notice a change on the scale.\nIII. I hope you find this information interesting the next time you walk past the cafeteria counter. Thank you.\n\nBibliography\nBerridge, K. C., & Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. American Psychologist, 71(8), 670-679. https://doi.org/10.1037/amp0000059\nDiFeliceantonio, A. G., Coppin, G., Rigoux, L., Edwin Thanarajah, S., Dagher, A., Tittgemeyer, M., & Small, D. M. (2018). Supra-additive effects of combining fat and carbohydrate on food reward. Cell Metabolism, 28(1), 33-44.e3. https://doi.org/10.1016/j.cmet.2018.05.018\nEdwin Thanarajah, S., DiFeliceantonio, A. G., Albus, K., Kuzmanovic, B., Rigoux, L., Iglesias, S., Hanßen, R., Schlamann, M., Cornely, O. A., Brüning, J. C., Tittgemeyer, M., & Small, D. M. (2023). Habitual daily intake of a sweet and fatty snack modulates reward processing in humans. Cell Metabolism, 35(4), 571-584.e6. https://doi.org/10.1016/j.cmet.2023.02.015\nMcDougle, M., de Araujo, A., Singh, A., Yang, M., Braga, I., Paille, V., Mendez-Hernandez, R., Vergara, M., Woodie, L. N., Gour, A., Sharma, A., Urs, N., Warren, B., & de Lartigue, G. (2024). Separate gut-brain circuits for fat and sugar reinforcement combine to promote overeating. Cell Metabolism, 36(2), 393-407.e7. https://doi.org/10.1016/j.cmet.2023.12.014";
+const PLAIN_BI = "Why Our Brain Prefers Sweet-and-Fatty Foods\n为什么我们的大脑更偏爱高糖高油的食物\n\nSpecific purpose: To inform my audience about three ways sweet-and-fatty foods affect the brain: mixing fat and sugar signals, separating wanting from liking, and lowering our interest in plain food.\n具体目的：向听众介绍高糖高油食物影响大脑的三个机制：混合油脂与糖分信号、让“想要”和“喜欢”分离，以及降低我们对清淡食物的兴趣。\nCentral Idea: Sweet-and-fatty foods strongly attract our brain because fat and sugar trigger two pathways at once, dopamine keeps us wanting them even after we feel full, and eating them regularly makes plain food taste less appealing.\n核心主旨：高糖高油食物之所以对大脑吸引力很强，是因为脂肪和糖会同时触发两条通路、多巴胺在吃饱后仍会维持“想要”的冲动，而且经常吃这类食物会让清淡饭菜显得没那么好吃。\n\nIntroduction:（开场（五要素齐全：场景引入 / 定题 / 关联听众 / 调研依据 / 三点预告））\nI. Think about standing in front of the second-floor counter at Xiaobeiyuan tonight: plain boiled chicken and vegetables on one side, and sweet-and-sour pork right next to them.\n   想想今晚站在小北苑二楼自选窗口前的画面：一边是清淡的白水鸡胸肉和青菜，旁边紧挨着糖醋里脊。\nII. Most people blame willpower when they reach for the pork, but I want to look at what actually happens in the brain.\n   伸手去选糖醋里脊时，大多数人会怪自己意志力不够，但我想聊聊大脑里到底发生了什么。\nIII. As college students eating in the cafeteria every day, we all run into this choice.\n   作为每天在食堂吃饭的大学生，我们天天都会碰到这个选择。\nIV. Out of curiosity, I read four peer-reviewed neuroscience studies on how the brain reacts to foods high in both fat and sugar.\n   出于好奇，我查了四篇同行评审的神经科学论文，专门看大脑怎么应对既高油又高糖的食物。\nV. Today, I will share three findings: how fat and sugar trigger a double signal, why wanting lasts longer than liking, and how regular intake makes plain food seem less appealing.\n   今天我主要分享三个发现：油和糖如何触发双重信号、为什么“想要”比“喜欢”更持久，以及经常吃这类食物为什么会让清淡菜显得没那么有吸引力。\n(Transition: Let's start with what happens on the first bite.)\n（过渡：我们先从第一口说起。）\n\nBody（主体（三点时间递进：第一口 → 吃饱到次日 → 连续八周））\nI. First, combining fat and sugar sends two separate signals to the brain at the same time, which also makes it harder to judge calories.\n   第一，把油和糖混在一起会同时向大脑发送两条独立信号，而且会让人更难估准热量。\n  A. In natural foods, high fat and high sugar almost never appear together. Fruit gives sugar and nuts give fat, with breast milk being a rare exception.\n     天然食物里，高油和高糖几乎不会同时出现。水果主要提供糖，坚果主要提供油，只有母乳是罕见的例外。\n  B. A 2024 mouse study in Cell Metabolism showed that the gut has two separate nerve pathways, one for fat and one for sugar. When both are active at once, the brain's reward response jumps much higher than with equal calories of either one alone.\n     2024 年发表在《细胞·代谢》的一项小鼠研究发现，肠道里有两条独立的神经通路，分别识别脂肪和糖；两条同时激活时，哪怕总热量相同，大脑的奖赏反应也比单吃油或单吃糖高得多。\n  C. Human data shows a similar pattern. In 2018, Dr. Dana Small, then Professor of Psychiatry at Yale University, studied 206 adults and scanned 40 of them during a real-money food auction.\n     人类实验也看到了类似现象。2018 年，时任耶鲁大学精神病学教授的达娜·斯莫尔博士研究了 206 名成年人，并让其中 40 人在脑扫描仪里用真钱竞拍零食。\n    1. Even when calories and liking scores were matched, people paid more money for fat-and-carb foods and showed stronger activity in brain reward areas.\n       哪怕食物的热量和受试者自己打的好吃程度完全一样，大家还是愿意为油和碳水混合的食物花更多钱，大脑奖赏区的活动也更强。\n    2. People could estimate the calories of high-fat foods fairly well, but their estimates dropped off when fat and carbs were mixed.\n       受试者估算纯高脂食物的热量还算准，可一旦脂肪和碳水混在一起，估算的准确度就明显下降了。\n(Transition: Now that we see what happens on the first bite, why do we still crave these foods even after we feel full?)\n（过渡：看完了第一口发生的变化，那为什么就算已经吃饱、甚至觉得腻了，回头还是会想吃？）\nII. Second, the brain handles \"wanting\" and \"liking\" through two different systems, so wanting often lasts longer than pleasure.\n   第二，大脑是用两套不同的系统分别处理“想要”和“喜欢”的，所以想吃的冲动往往比愉悦感持续得更久。\n  A. Online videos often call dopamine the \"pleasure chemical,\" which makes it sound like we keep eating simply because every bite feels great.\n     网上视频常把多巴胺叫做“快乐物质”，听起来好像我们停不下来只是因为每一口都很爽。\n  B. In a 2016 review in American Psychologist, Dr. Kent Berridge, Professor of Psychology and Neuroscience at the University of Michigan, explained that dopamine mainly drives \"wanting,\" while actual \"liking\" comes from a separate, smaller brain system.\n     2016 年密歇根大学心理学与神经科学教授肯特·贝里奇博士在《美国心理学家》的综述里指出，多巴胺主要驱动的是“想要”，而真正的“喜欢”来自大脑里另一套更小的独立系统。\n  C. That explains a common cafeteria experience: the first two bites of sweet-and-sour pork taste great, and by the eighth bite it already feels greasy.\n     这就解释了食堂里很常见的一种体验：糖醋里脊头两口确实很好吃，但吃到第八口其实已经发腻了。\n  D. Still, the next evening, smelling the dish at the counter brings the craving right back, because the wanting system responds strongly to food cues even after the pleasure fades.\n     可到了第二天傍晚，在窗口一闻到那股香味，想吃的念头还是会立刻回来——因为即便快感退了，“想要”这套系统对食物气味和画面的反应依然很强。\n(Transition: Those changes happen within a day or two. What happens if someone eats sweet-and-fatty snacks every day for several weeks?)\n（过渡：上面这些是在一两天里发生的变化。如果连续好几周每天都吃一点高糖高油的零食，又会怎样？）\nIII. Third, regular intake of sweet-and-fatty foods can lower our preference for plain, low-fat foods, even without any weight gain.\n   第三，哪怕体重完全没增加，经常摄入高糖高油食物也会拉低我们对清淡低脂食物的偏好。\n  A. In 2023, researchers at Germany's Max Planck Institute for Metabolism Research, working with Dr. Small, ran an eight-week trial with 49 normal-weight adults.\n     2023 年，德国马普代谢研究所的团队联合斯莫尔博士，对 49 名体重正常的成年人做了一项为期八周的试验。\n    1. Half of the group ate a small high-fat, high-sugar pudding each day, while the other half ate a low-fat, low-sugar pudding with the exact same calories.\n       一半人每天额外吃一小份高油高糖的布丁，另一半人吃热量完全相同的低脂低糖布丁。\n    2. After eight weeks, neither group showed significant changes in body weight or blood test results.\n       八周结束后，两组人的体重和抽血指标都没有出现明显变化。\n  B. However, brain scans showed stronger reward responses to rich treats in the high-fat, high-sugar group, and their liking for low-fat foods dropped.\n     但是脑扫描显示，高油高糖组对高糖高油食物的奖赏反应变强了，同时他们对低脂清淡食物的喜爱度下降了。\n  C. It works a bit like listening to music at high volume for weeks: when you take the headphones off, normal conversation sounds much softer than before.\n     这有点像连续几周把耳机音量开得很大：摘下耳机时，旁边正常音量的说话声听起来就会比以前轻很多。\n\nConclusion:（结尾（首尾回扣 + 客观收束 + 零劝说落句））\nI. To sum up, standing in front of Xiaobeiyuan's counter, three brain mechanisms are at work: fat and sugar trigger a double signal, dopamine keeps wanting active after liking drops, and weeks of rich snacks make plain food seem less appealing.\n   总结一下，站在小北苑窗口前时，大脑里有三个机制在同时起作用：油和糖触发双重信号，多巴胺在喜欢减退后仍维持着“想要”，而连续几周吃高糖高油零食会让清淡饭菜显得没那么吸引人。\nII. In short, our food preferences can shift well before we ever notice a change on the scale.\n   简而言之，早在体重秤出现变化之前，我们对食物的偏好其实就已经在改变了。\nIII. I hope you find this information interesting the next time you walk past the cafeteria counter. Thank you.\n   希望下次路过食堂窗口时，这些内容能给大家带来一点有意思的参考。谢谢大家。\n\nBibliography\nBerridge, K. C., & Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. American Psychologist, 71(8), 670-679. https://doi.org/10.1037/amp0000059\nDiFeliceantonio, A. G., Coppin, G., Rigoux, L., Edwin Thanarajah, S., Dagher, A., Tittgemeyer, M., & Small, D. M. (2018). Supra-additive effects of combining fat and carbohydrate on food reward. Cell Metabolism, 28(1), 33-44.e3. https://doi.org/10.1016/j.cmet.2018.05.018\nEdwin Thanarajah, S., DiFeliceantonio, A. G., Albus, K., Kuzmanovic, B., Rigoux, L., Iglesias, S., Hanßen, R., Schlamann, M., Cornely, O. A., Brüning, J. C., Tittgemeyer, M., & Small, D. M. (2023). Habitual daily intake of a sweet and fatty snack modulates reward processing in humans. Cell Metabolism, 35(4), 571-584.e6. https://doi.org/10.1016/j.cmet.2023.02.015\nMcDougle, M., de Araujo, A., Singh, A., Yang, M., Braga, I., Paille, V., Mendez-Hernandez, R., Vergara, M., Woodie, L. N., Gour, A., Sharma, A., Urs, N., Warren, B., & de Lartigue, G. (2024). Separate gut-brain circuits for fat and sugar reinforcement combine to promote overeating. Cell Metabolism, 36(2), 393-407.e7. https://doi.org/10.1016/j.cmet.2023.12.014";
+let enOnly = false;
+function toggleMode() {
+  enOnly = !enOnly;
+  document.body.classList.toggle('en-only', enOnly);
+  document.getElementById('btnMode').textContent = enOnly ? '切回：中英对照' : '切换：纯英文（给老师看）';
+}
+let tmr = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove('show'), 1600);
+}
+function copyText(kind) {
+  const txt = kind === 'en' ? PLAIN_EN : PLAIN_BI;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast(kind === 'en' ? '已复制纯英文大纲' : '已复制中英对照大纲')).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('已复制到剪贴板'); } catch (e) { toast('请长按页面手动复制'); }
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
